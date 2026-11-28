@@ -92,13 +92,35 @@ def save(im, path, max_w=None, quality=90):
     return im
 
 
+def background(name, out, x_offset=110):
+    """3:2 -> 4:3 crop."""
+    bg = Image.open(SRC / name).convert("RGB")
+    w43 = round(bg.height * 4 / 3)
+    x0 = min(bg.width - w43, x_offset)
+    return save(bg.crop((x0, 0, x0 + w43, bg.height)), out, quality=86)
+
+
+def cutout(name, out, max_w=700):
+    """Transparent, trimmed object or character."""
+    im = remove_white(rgba(SRC / name))
+    return save(im.crop(bbox(im)), out, max_w=max_w)
+
+
 def main():
     p04 = OUT / "raster" / "p04"
-    # --- background: 3:2 -> 4:3 crop (keep the sun on the right)
-    bg = Image.open(SRC / "background-meadow.png").convert("RGB")
-    w43 = round(bg.height * 4 / 3)
-    x0 = min(bg.width - w43, 110)
-    save(bg.crop((x0, 0, x0 + w43, bg.height)), p04 / "background.webp", quality=86)
+    shared = OUT / "raster" / "shared"
+    background("background-meadow.png", shared / "background-meadow.webp")
+    background("background-path.png", shared / "background-path.webp", x_offset=171)
+    # houses and props (round 2)
+    cutout("house-straw.png", shared / "house-straw.webp", 900)
+    cutout("house-stick.png", shared / "house-stick.webp", 900)
+    cutout("straw-bundle.png", shared / "straw-bundle.webp", 500)
+    cutout("sticks-pile.png", shared / "sticks-pile.webp", 700)
+    cutout("house-brick.png", shared / "house-brick.webp", 900)
+    # characters (front poses from the character sheets, the lilac wolf)
+    chars = OUT / "raster" / "characters"
+    for name in ("pig-yellow", "pig-green", "pig-blue"):
+        cutout(f"{name}-front.png", chars / f"{name}-front.webp", 560)
 
     # --- pig in the blue cap holding a brick + eyes-closed overlay (same crop)
     base = remove_white(rgba(SRC / "pig-blue-brick.png"))
@@ -111,7 +133,6 @@ def main():
     save(blink, p04 / "pig-blue-blink.webp", max_w=640)
 
     # --- props
-    save(remove_white(rgba(SRC / "house-brick.png")).crop(bbox(remove_white(rgba(SRC / "house-brick.png")))), p04 / "house-brick.webp", max_w=900)
     bricks = remove_white(rgba(SRC / "bricks.png"))
     save(bricks.crop(bbox(bricks)), p04 / "bricks.webp", max_w=700)
 

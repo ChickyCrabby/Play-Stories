@@ -223,12 +223,12 @@
     "pig-green": "assets/images/three-little-pigs/items/pig-green.webp",
     "pig-blue": "assets/images/three-little-pigs/items/pig-blue.webp",
     "wolf": "assets/images/three-little-pigs/items/wolf.webp",
-    "straw-house": "assets/images/three-little-pigs/items/straw-house.svg",
-    "stick-house": "assets/images/three-little-pigs/items/stick-house.svg",
-    "brick-house": "assets/images/three-little-pigs/items/brick-house.svg",
-    "straw": "assets/images/three-little-pigs/items/straw.svg",
-    "sticks": "assets/images/three-little-pigs/items/sticks.svg",
-    "bricks": "assets/images/three-little-pigs/items/bricks.svg"
+    "straw-house": "assets/images/three-little-pigs/raster/shared/house-straw.webp",
+    "stick-house": "assets/images/three-little-pigs/raster/shared/house-stick.webp",
+    "brick-house": "assets/images/three-little-pigs/raster/shared/house-brick.webp",
+    "straw": "assets/images/three-little-pigs/raster/shared/straw-bundle.webp",
+    "sticks": "assets/images/three-little-pigs/raster/shared/sticks-pile.webp",
+    "bricks": "assets/images/three-little-pigs/raster/p04/bricks.webp"
   },
   "items_label": {
     "pig-yellow": {
@@ -393,7 +393,7 @@
           "pinyin": "xiǎo zhū",
           "hotspot": {
             "x": 50,
-            "y": 60,
+            "y": 63,
             "r": 11
           },
           "target": "pig-green"
@@ -555,6 +555,63 @@
           "en": "Let's count together: one, two, three!",
           "zh": "我们一起数：一、二、三！"
         }
+      },
+      "scene": {
+        "enabled": true,
+        "status": "ChatGPT artwork (draft). Character poses from the character sheets until page-specific poses arrive.",
+        "size": [
+          800,
+          600
+        ],
+        "layers": [
+          {
+            "type": "image",
+            "src": "assets/images/three-little-pigs/raster/shared/background-meadow.webp",
+            "x": 0,
+            "y": 0,
+            "w": 800,
+            "h": 600
+          },
+          {
+            "type": "char",
+            "id": "pig-yellow",
+            "tap": "pig",
+            "kind": "pig",
+            "src": "assets/images/three-little-pigs/raster/characters/pig-yellow-front.webp",
+            "feet": [
+              190,
+              560
+            ],
+            "w": 205,
+            "h": 272
+          },
+          {
+            "type": "char",
+            "id": "pig-green",
+            "tap": "pig",
+            "kind": "pig",
+            "src": "assets/images/three-little-pigs/raster/characters/pig-green-front.webp",
+            "feet": [
+              400,
+              572
+            ],
+            "w": 196,
+            "h": 308
+          },
+          {
+            "type": "char",
+            "id": "pig-blue",
+            "tap": "pig",
+            "kind": "pig",
+            "src": "assets/images/three-little-pigs/raster/characters/pig-blue-front.webp",
+            "feet": [
+              610,
+              560
+            ],
+            "w": 197,
+            "h": 290
+          }
+        ]
       }
     },
     {
@@ -577,9 +634,9 @@
           },
           "pinyin": "dàocǎo",
           "hotspot": {
-            "x": 86,
-            "y": 80,
-            "r": 10
+            "x": 90,
+            "y": 84,
+            "r": 9
           },
           "target": "straw"
         },
@@ -591,9 +648,9 @@
           },
           "pinyin": "fángzi",
           "hotspot": {
-            "x": 59,
+            "x": 69,
             "y": 50,
-            "r": 13
+            "r": 15
           },
           "target": "straw-house"
         }
@@ -690,6 +747,59 @@
           "en": "The straw is yellow, next to the house.",
           "zh": "稻草是黄色的，在房子旁边。"
         }
+      },
+      "scene": {
+        "enabled": true,
+        "status": "ChatGPT artwork (draft). Character poses from the character sheets until page-specific poses arrive.",
+        "size": [
+          800,
+          600
+        ],
+        "layers": [
+          {
+            "type": "image",
+            "src": "assets/images/three-little-pigs/raster/shared/background-meadow.webp",
+            "x": 0,
+            "y": 0,
+            "w": 800,
+            "h": 600
+          },
+          {
+            "type": "build",
+            "id": "straw-house",
+            "tap": "straw-house",
+            "src": "assets/images/three-little-pigs/raster/shared/house-straw.webp",
+            "x": 395,
+            "y": 134,
+            "w": 320,
+            "h": 336,
+            "bands": 7
+          },
+          {
+            "type": "image",
+            "id": "straw",
+            "tap": "straw",
+            "kind": "prop",
+            "src": "assets/images/three-little-pigs/raster/shared/straw-bundle.webp",
+            "x": 670,
+            "y": 433,
+            "w": 96,
+            "h": 145
+          },
+          {
+            "type": "char",
+            "id": "pig-yellow",
+            "tap": "pig",
+            "kind": "pig",
+            "src": "assets/images/three-little-pigs/raster/characters/pig-yellow-front.webp",
+            "feet": [
+              190,
+              578
+            ],
+            "w": 226,
+            "h": 300
+          }
+        ]
       }
     },
     {
@@ -712,9 +822,9 @@
           },
           "pinyin": "mùgùn",
           "hotspot": {
-            "x": 85,
-            "y": 84,
-            "r": 10
+            "x": 88,
+            "y": 90,
+            "r": 9
           },
           "target": "sticks"
         },
@@ -726,9 +836,9 @@
           },
           "pinyin": "fángzi",
           "hotspot": {
-            "x": 59,
-            "y": 52,
-            "r": 13
+            "x": 69,
+            "y": 50,
+            "r": 15
           },
           "target": "stick-house"
         }
@@ -825,6 +935,59 @@
           "en": "The sticks are brown, on the grass.",
           "zh": "木棍是棕色的，在草地上。"
         }
+      },
+      "scene": {
+        "enabled": true,
+        "status": "ChatGPT artwork (draft). Character poses from the character sheets until page-specific poses arrive.",
+        "size": [
+          800,
+          600
+        ],
+        "layers": [
+          {
+            "type": "image",
+            "src": "assets/images/three-little-pigs/raster/shared/background-meadow.webp",
+            "x": 0,
+            "y": 0,
+            "w": 800,
+            "h": 600
+          },
+          {
+            "type": "build",
+            "id": "stick-house",
+            "tap": "stick-house",
+            "src": "assets/images/three-little-pigs/raster/shared/house-stick.webp",
+            "x": 395,
+            "y": 146,
+            "w": 320,
+            "h": 324,
+            "bands": 7
+          },
+          {
+            "type": "image",
+            "id": "sticks",
+            "tap": "sticks",
+            "kind": "prop",
+            "src": "assets/images/three-little-pigs/raster/shared/sticks-pile.webp",
+            "x": 625,
+            "y": 490,
+            "w": 160,
+            "h": 88
+          },
+          {
+            "type": "char",
+            "id": "pig-green",
+            "tap": "pig",
+            "kind": "pig",
+            "src": "assets/images/three-little-pigs/raster/characters/pig-green-front.webp",
+            "feet": [
+              190,
+              580
+            ],
+            "w": 210,
+            "h": 330
+          }
+        ]
       }
     },
     {
@@ -980,7 +1143,7 @@
         "layers": [
           {
             "type": "image",
-            "src": "assets/images/three-little-pigs/raster/p04/background.webp",
+            "src": "assets/images/three-little-pigs/raster/shared/background-meadow.webp",
             "x": 0,
             "y": 0,
             "w": 800,
@@ -990,7 +1153,7 @@
             "type": "build",
             "id": "brick-house",
             "tap": "brick-house",
-            "src": "assets/images/three-little-pigs/raster/p04/house-brick.webp",
+            "src": "assets/images/three-little-pigs/raster/shared/house-brick.webp",
             "x": 372,
             "y": 122,
             "w": 372,
@@ -1045,9 +1208,9 @@
           },
           "pinyin": "láng",
           "hotspot": {
-            "x": 29,
-            "y": 56,
-            "r": 13
+            "x": 27,
+            "y": 62,
+            "r": 14
           },
           "target": "wolf"
         }
@@ -1141,6 +1304,70 @@
           "en": "The wolf is grey, with a purple scarf.",
           "zh": "狼是灰色的，戴着紫色的围巾。"
         }
+      },
+      "scene": {
+        "enabled": true,
+        "status": "ChatGPT artwork (draft). Character poses from the character sheets until page-specific poses arrive.",
+        "size": [
+          800,
+          600
+        ],
+        "layers": [
+          {
+            "type": "image",
+            "src": "assets/images/three-little-pigs/raster/shared/background-path.webp",
+            "x": 0,
+            "y": 0,
+            "w": 800,
+            "h": 600
+          },
+          {
+            "type": "image",
+            "id": "straw-house",
+            "tap": "straw-house",
+            "kind": "prop",
+            "src": "assets/images/three-little-pigs/raster/shared/house-straw.webp",
+            "x": 470,
+            "y": 218,
+            "w": 78,
+            "h": 82
+          },
+          {
+            "type": "image",
+            "id": "stick-house",
+            "tap": "stick-house",
+            "kind": "prop",
+            "src": "assets/images/three-little-pigs/raster/shared/house-stick.webp",
+            "x": 560,
+            "y": 215,
+            "w": 80,
+            "h": 81
+          },
+          {
+            "type": "image",
+            "id": "brick-house",
+            "tap": "brick-house",
+            "kind": "prop",
+            "src": "assets/images/three-little-pigs/raster/shared/house-brick.webp",
+            "x": 650,
+            "y": 207,
+            "w": 92,
+            "h": 85
+          },
+          {
+            "type": "char",
+            "id": "wolf",
+            "tap": "wolf",
+            "kind": "wolf",
+            "src": "assets/images/three-little-pigs/raster/characters/wolf-34.webp",
+            "feet": [
+              215,
+              575
+            ],
+            "w": 199,
+            "h": 330
+          }
+        ]
       }
     },
     {
@@ -1163,9 +1390,9 @@
           },
           "pinyin": "chuī",
           "hotspot": {
-            "x": 22,
-            "y": 57,
-            "r": 13
+            "x": 23,
+            "y": 66,
+            "r": 14
           },
           "target": "wolf"
         },
@@ -1176,11 +1403,6 @@
             "zh": "风"
           },
           "pinyin": "fēng",
-          "hotspot": {
-            "x": 42,
-            "y": 50,
-            "r": 10
-          },
           "target": "wind"
         }
       ],
@@ -1324,6 +1546,48 @@
           "en": "Tap the wolf.",
           "zh": "点一点狼。"
         }
+      },
+      "scene": {
+        "enabled": true,
+        "status": "ChatGPT artwork (draft). Character poses from the character sheets until page-specific poses arrive.",
+        "size": [
+          800,
+          600
+        ],
+        "layers": [
+          {
+            "type": "image",
+            "src": "assets/images/three-little-pigs/raster/shared/background-meadow.webp",
+            "x": 0,
+            "y": 0,
+            "w": 800,
+            "h": 600
+          },
+          {
+            "type": "build",
+            "id": "brick-house",
+            "tap": "brick-house",
+            "src": "assets/images/three-little-pigs/raster/shared/house-brick.webp",
+            "x": 440,
+            "y": 173,
+            "w": 320,
+            "h": 297,
+            "bands": 7
+          },
+          {
+            "type": "char",
+            "id": "wolf",
+            "tap": "wolf",
+            "kind": "wolf",
+            "src": "assets/images/three-little-pigs/raster/characters/wolf-blow.webp",
+            "feet": [
+              200,
+              578
+            ],
+            "w": 265,
+            "h": 290
+          }
+        ]
       }
     },
     {

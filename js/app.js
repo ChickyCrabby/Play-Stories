@@ -10,7 +10,7 @@ import { learnView } from "./learn.js";
 import { gamesView } from "./views.js";
 import { sfx } from "./sfx.js";
 
-export const APP_VERSION = "0.5.0";
+export const APP_VERSION = "0.5.1";
 const root = document.getElementById("app");
 let current = null;      // { unmount?, onLangChange? }
 

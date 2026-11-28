@@ -45,6 +45,11 @@
 .char.raster.act-talk .c-sway { animation: talkNod .45s ease-in-out 4 alternate; }
 .char.raster.act-nod .c-sway { animation: talkNod .5s ease-in-out 2 alternate; }
 @keyframes talkNod { from { transform: rotate(-1.6deg); } to { transform: rotate(1.6deg); } }
+.char.raster.act-blow .c-sway { animation: blowLean 2.9s ease-in-out both; }
+.char.raster.act-blow .c-breathe { animation: puffBody .95s ease-in-out 3; }
+@keyframes puffBody { 0%, 100% { transform: scale(1, 1); } 50% { transform: scale(1.05, 1.02); } }
+.char.raster.act-wiggle .c-sway { animation: wiggle 1.2s ease-in-out both; }
+.char.raster.act-bob .c-move { animation: bob 1.6s ease-in-out both; }
 @keyframes breathe { 0%, 100% { transform: scale(1, 1); } 50% { transform: scale(1.012, 1.025); } }
 @keyframes sway { 0%, 100% { transform: rotate(-1.1deg); } 50% { transform: rotate(1.1deg); } }
 @keyframes tilt { 0%, 30%, 100% { transform: rotate(0); } 45%, 60% { transform: rotate(-4deg); } 75% { transform: rotate(2deg); } }

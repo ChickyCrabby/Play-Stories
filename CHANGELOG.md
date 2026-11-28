@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.5.1 — 2026-11-28 — Pages 1–6 painted (ChatGPT art)
+- Painted scenes now on **pages 1, 2, 3, 4, 5 and 6**: meadow and path backgrounds, straw / stick / brick houses (built band by band in time with the narration), straw bundle, stick pile, brick stack, the three pigs (from the character sheet) and the lilac wolf (3/4 view walking in, blowing pose).
+- Game picture choices now all use the painted art (houses, straw, sticks, bricks, pigs, wolf).
+- Painted wolf: whole-body blow, wiggle and bob motions.
+- Not used (inconsistent with the character sheets): yellow pig in a cap, pigs with bricks in caps, the grey wolf with a red bandana, the collapsing stick house. Pages 7–8 keep the vector art until their images arrive.
+
 ## v0.5.0 — 2026-11-28 — First ChatGPT artwork (page 4)
 - **Page 4 now uses the owner's ChatGPT illustrations** as a layered scene: meadow background, brick house (built band by band in time with "built" / 盖), brick stack, and the pig in the blue cap (breathing, swaying, **blinking** with the eyes-closed version).
 - `tools/process_art.py`: keeps originals in `art-source/`, removes white backgrounds (including pale floor shadows), trims, makes face-only blink overlays that line up exactly, crops backgrounds to 4:3, writes compact WebP.
