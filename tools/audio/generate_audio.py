@@ -3,7 +3,7 @@
 Play Stories - narration generator (Edge TTS, no API key, no paid service).
 
 Generates real MP3 files for narration (one per sentence), vocabulary, activity prompts,
-learning-game prompts, feedback and titles, in English (en-GB) and Mandarin (zh-CN),
+learning-game prompts, feedback, titles and the Bedtime narration (type "bedtime"), in English (en-GB) and Mandarin (zh-CN),
 using the voices in tools/audio/voices.json. It also records Edge TTS word boundaries and:
 
   * writes word timings to data/timings/<story>.json
@@ -44,6 +44,11 @@ def save(p, data):
 
 
 # ---------------------------------------------------------------- clip list
+def bedtime_file(path, sid):
+    """assets/audio/en/<story>/page-01-s1.mp3 -> assets/audio/en/<story>/bedtime/page-01-s1.mp3"""
+    return path.replace(f"/{sid}/", f"/{sid}/bedtime/", 1)
+
+
 def collect(story, phrases, pages, types, langs):
     """Return [{file, lang, text, speaker, kind, page, sentence}] for the requested selection."""
     sid = story["id"]
@@ -68,6 +73,14 @@ def collect(story, phrases, pages, types, langs):
                     if part in p["activity"]:
                         clips.append(dict(file=f"assets/audio/{lang}/{sid}/activity-{n:02d}-{part}.mp3", lang=lang,
                                           text=p["activity"][part][lang], speaker="narrator", kind="prompt"))
+            if "bedtime" in types:                  # bedtime: the narrator reads every line, slower
+                for s in p["sentences"]:
+                    clips.append(dict(file=bedtime_file(s["audio"][lang], sid), lang=lang, text=s["text"][lang],
+                                      speaker="bedtime", kind="bedtime", page=p["id"], sentence=s["id"]))
+        if "bedtime" in types and story.get("bedtime"):
+            for part in ("intro", "goodnight"):
+                clips.append(dict(file=f"assets/audio/{lang}/{sid}/bedtime/{part}.mp3", lang=lang,
+                                  text=story["bedtime"][part][lang], speaker="bedtime", kind="bedtime"))
         if "glossary" in types:
             for gid, g in story.get("glossary", {}).items():
                 clips.append(dict(file=f"assets/audio/{lang}/vocab/{gid}.mp3", lang=lang, text=g[lang], speaker="narrator", kind="vocab"))

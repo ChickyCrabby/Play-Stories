@@ -2383,5 +2383,16 @@
         ]
       }
     }
-  ]
+  ],
+  "bedtime": {
+    "note": "Bedtime narration: one gentle narrator for every line, slower. Files: assets/audio/{lang}/<story>/bedtime/page-NN-sN.mp3, intro.mp3, goodnight.mp3",
+    "intro": {
+      "en": "It's time for a bedtime story. The Three Little Pigs.",
+      "zh": "睡前故事时间到啦。三只小猪。"
+    },
+    "goodnight": {
+      "en": "The end. Good night, little one. Sweet dreams.",
+      "zh": "故事讲完啦。晚安，宝贝，做个甜甜的梦。"
+    }
+  }
 }

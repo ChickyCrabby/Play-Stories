@@ -100,6 +100,14 @@ def main():
                     if part in a:
                         add(f"assets/audio/{lang}/{sid}/activity-{n:02d}-{part}.mp3", lang, "prompt", a[part][lang],
                             vdir("narrator"), story=sid, page=p["id"])
+            if story.get("bedtime"):
+                for p in story["pages"]:
+                    for sen in p["sentences"]:
+                        add(sen["audio"][lang].replace(f"/{sid}/", f"/{sid}/bedtime/", 1), lang, "bedtime", sen["text"][lang],
+                            "Bedtime: one soft, slow narrator for every line", story=sid, page=p["id"], sentence=sen["id"])
+                for part in ("intro", "goodnight"):
+                    add(f"assets/audio/{lang}/{sid}/bedtime/{part}.mp3", lang, "bedtime", story["bedtime"][part][lang],
+                        "Bedtime: soft and slow", story=sid)
             for q in story.get("learn", []):
                 add(f"assets/audio/{lang}/{sid}/learn-{q['id']}.mp3", lang, "prompt", q["prompt"][lang], vdir("narrator"), story=sid)
     for lang in ("en", "zh"):

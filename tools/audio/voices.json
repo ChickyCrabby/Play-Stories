@@ -31,6 +31,11 @@
       "voice": "en-GB-RyanNeural",
       "rate": "-12%",
       "pitch": "-4Hz"
+    },
+    "bedtime": {
+      "voice": "en-GB-SoniaNeural",
+      "rate": "-20%",
+      "pitch": "-2Hz"
     }
   },
   "zh": {
@@ -63,6 +68,11 @@
       "voice": "zh-CN-YunxiNeural",
       "rate": "-12%",
       "pitch": "-4Hz"
+    },
+    "bedtime": {
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-22%",
+      "pitch": "-2Hz"
     }
   },
   "auditions": {
@@ -188,5 +198,6 @@
       ]
     }
   },
-  "chosen": "2026-11-28 by project owner: pigs EN Libby -4% +20Hz, pigs ZH Xiaoxiao -6% +30Hz, wolf EN Ryan -12% -4Hz, wolf ZH Yunxi -12% -4Hz (each pig varies slightly around these). Narrator: Sonia / Xiaoxiao."
+  "chosen": "2026-11-28 by project owner: pigs EN Libby -4% +20Hz, pigs ZH Xiaoxiao -6% +30Hz, wolf EN Ryan -12% -4Hz, wolf ZH Yunxi -12% -4Hz (each pig varies slightly around these). Narrator: Sonia / Xiaoxiao.",
+  "bedtimeNote": "Bedtime mode: the narrator reads every line (no character voices), slower and a little lower."
 }
