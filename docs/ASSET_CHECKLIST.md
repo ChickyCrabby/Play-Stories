@@ -1,4 +1,4 @@
-# Asset Checklist — The Three Little Pigs (v0.7.0)
+# Asset Checklist — The Three Little Pigs (v0.8.0)
 
 Status key: ✅ done & reviewed · 🟡 draft (exists, needs your review) · ⬜ missing
 
@@ -30,6 +30,8 @@ Pages without MP3s still use the device voice, clearly labelled "Preview voice �
 3. Open `tools/cue-timer.html` on the website, play each sentence and tap each cue word as you hear it. Then download the updated story JSON and replace `data/stories/three-little-pigs.json`. This gives exact animation timing for both languages.
 4. After listening checks, set `status` to `approved` and fill in `reviewer` in the manifest.
 5. Run `python3 tools/export_audio_script.py` to refresh the script status columns.
+
+**Bedtime narration (v0.8):** 🟡 50 draft clips in `assets/audio/{en,zh}/three-little-pigs/bedtime/`: 23 sentences ×2, intro ×2, good night ×2, one narrator voice. Needs a listening review.
 
 ## B. Sound effects — 🟡 12 draft files (synthesised, original)
 

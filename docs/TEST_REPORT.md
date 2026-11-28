@@ -1,3 +1,27 @@
+# Test Report — v0.8.0 (2026-11-28) · Bedtime mode
+
+**Environment:** headless desktop Chrome (iPad landscape size) and Chrome emulating iPhone screens (844×390, 390×844). **No real iPhone / Safari.**
+
+| Check | Result |
+|---|---|
+| GitHub Actions: 50 bedtime clips generated (EN + 中文), all draft | ✅ |
+| Story page Bedtime button opens the player; start-screen settings remembered | ✅ |
+| Calm profile + dimmed picture; bedtime files at normal speed (parent "slow" restored on exit) | ✅ |
+| Intro, then bedtime narration only, all MP3, narrator voice | ✅ |
+| Auto page turn (4 s) and address update | ✅ |
+| No sound effects, no story actions, no blinking, no quizzes during bedtime | ✅ 0 / 0 / 0 |
+| Pause holds (no page turn), resume | ✅ |
+| Sleep timer (clock advanced 6 min): sentence finishes, "Good night", no new page | ✅ |
+| Listen only: no picture, moon screen; keeps reading when the page is hidden (simulated) | ✅ in Chrome; **iPhone screen-lock behaviour untested** |
+| Last page → good-night screen | ✅ |
+| Auto turn off: waits, next arrow glows, Play goes on | ✅ |
+| Leaving Bedtime: normal colours back | ✅ |
+| v0.7 checks 19/19 · feature suite 53/54 · regression 12/13 · layouts OK | ✅ The two "fails" are the old checks that Bedtime shows "coming soon" (intended change) |
+
+**Not done:** real iPhone/iPad; listening review of the 50 bedtime recordings.
+
+---
+
 # Test Report — v0.7.0 (2026-11-28)
 
 **How it was tested:** automated browser tests in **desktop Chrome (headless)** at iPad landscape size, plus Chrome **emulating iPhone screens** (844×390 landscape and 390×844 portrait, 3× pixels, touch, iPhone user agent). **No real iPhone or iPad and no Safari/WebKit were available**, so Safari-specific behaviour (audio unlock, toolbars, safe areas, background audio) is unverified and needs a real-device check.

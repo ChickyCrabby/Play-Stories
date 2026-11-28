@@ -13,9 +13,9 @@
 //
 // Cue timing inside its sentence (each language separately):
 //   1. recorded MP3 + `at` seconds   2. device-voice word boundary   3. word position × sentence length
-import { ver } from "./version.js?v=0.7.0";
-import { audio } from "./audio.js?v=0.7.0";
-import { sfx } from "./sfx.js?v=0.7.0";
+import { ver } from "./version.js?v=0.8.0";
+import { audio } from "./audio.js?v=0.8.0";
+import { sfx } from "./sfx.js?v=0.8.0";
 
 export const ANIM_LEVELS = ["off", "gentle", "interactive"];
 
@@ -65,6 +65,7 @@ export class SceneAnimator {
     this.pageId = page.id;
     this.level = effectiveLevel(level);
     this.touch = !!opts.touch || this.level === "interactive";
+    this.quiet = !!opts.quiet;              // Bedtime: no ambience and no sound effects at all
     this.timers = new Set();
     this.raf = 0;
     this.pending = [];
@@ -88,7 +89,7 @@ export class SceneAnimator {
       if (this.level !== "calm") svg.querySelectorAll(".char").forEach(ch => this.scheduleBlink(ch, rand([600, 4000])));
       this.wake();
     }
-    if (this.cfg.ambience) this.later(() => sfx.play(this.cfg.ambience, { volume: 0.55 }), 900);
+    if (this.cfg.ambience && !this.quiet) this.later(() => sfx.play(this.cfg.ambience, { volume: 0.55 }), 900);
   }
 
   get storyActions() { return this.level === "gentle" || this.level === "interactive"; }
@@ -260,6 +261,7 @@ export class SceneAnimator {
   }
 
   sound(action, el, override) {
+    if (this.quiet) return;
     let name = override || ACTIONS[action]?.sfx;
     if (action === "build") name = override || BUILD_SFX[el?.dataset.id];
     if (action === "build") return;                 // build sounds are played per piece in run()

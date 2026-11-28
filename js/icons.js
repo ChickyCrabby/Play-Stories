@@ -3,6 +3,9 @@ const s = (body, vb = "0 0 48 48") =>
   `<svg class="icon" viewBox="${vb}" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">${body}</svg>`;
 
 export const icons = {
+  headphones: s('<path d="M10 31v-5a14 14 0 0 1 28 0v5"/><rect x="8" y="29" width="8" height="12" rx="3"/><rect x="32" y="29" width="8" height="12" rx="3"/>'),
+  picture: s('<rect x="7" y="11" width="34" height="26" rx="4"/><circle cx="17" cy="20" r="3"/><path d="M9 34l10-9 6 6 5-5 9 8"/>'),
+  timer:  s('<circle cx="24" cy="27" r="13"/><path d="M24 20v7l5 3"/><path d="M19 8h10"/>'),
   home:   s('<path d="M8 23 24 9l16 14"/><path d="M13 20v18h22V20"/><path d="M21 38V28h6v10"/>'),
   back:   s('<path d="M29 10 15 24l14 14"/>'),
   next:   s('<path d="M19 10l14 14-14 14"/>'),

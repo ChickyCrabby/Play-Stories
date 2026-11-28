@@ -7,8 +7,8 @@
 // • Publishes a timeline (start / pause / resume / end / stop per sentence) for text highlighting
 //   and animation sync.
 // • Mobile browsers only allow sound after a tap: unlock() runs on the first touch.
-import { ver } from "./version.js?v=0.7.0";
-import { sfx } from "./sfx.js?v=0.7.0";
+import { ver } from "./version.js?v=0.8.0";
+import { sfx } from "./sfx.js?v=0.8.0";
 
 const SILENT_WAV = "data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=";
 const PLAYABLE = new Set(["draft", "review", "approved"]);
@@ -29,6 +29,7 @@ class AudioManager {
     this.token = 0;
     this.unlocked = false;
     this.speed = "normal";
+    this.keepInBackground = false;   // Bedtime "listen only": don't pause when the page is hidden
     this.previewVoice = true;
     this.listeners = new Set();
     this.clipListeners = new Set();

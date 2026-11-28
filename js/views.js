@@ -1,11 +1,11 @@
 // Play Stories – Home (story library), Story detail, Parents, Coming-soon and Not-found screens.
-import { ver } from "./version.js?v=0.7.0";
-import { T, t, L, esc, activeLangs, getMode } from "./i18n.js?v=0.7.0";
-import { getPrefs, setPref, getProgress, resetProgress } from "./storage.js?v=0.7.0";
-import { audio } from "./audio.js?v=0.7.0";
-import { sfx } from "./sfx.js?v=0.7.0";
-import { icons } from "./icons.js?v=0.7.0";
-import { header, getLibrary, getStory, langSwitcher, APP_VERSION } from "./app.js?v=0.7.0";
+import { ver } from "./version.js?v=0.8.0";
+import { T, t, L, esc, activeLangs, getMode } from "./i18n.js?v=0.8.0";
+import { getPrefs, setPref, getProgress, resetProgress } from "./storage.js?v=0.8.0";
+import { audio } from "./audio.js?v=0.8.0";
+import { sfx } from "./sfx.js?v=0.8.0";
+import { icons } from "./icons.js?v=0.8.0";
+import { header, getLibrary, getStory, langSwitcher, APP_VERSION } from "./app.js?v=0.8.0";
 
 const metaLine = s => `${T("minutes", { n: s.durationMin }, { cls: "meta-part" })}`;
 
@@ -84,7 +84,7 @@ export async function storyView(root, id) {
           ${modeBtn(`#/play/${id}/1`, icons.hand, "readAndPlay", "m-play")}
           ${modeBtn(`#/cinema/${id}/1`, icons.film, "storyCinema", "m-cinema", "data-cinema-link")}
           ${story.learn ? modeBtn(`#/learn/${id}`, icons.puzzle, "miniGames", "m-games") : soonBtn(icons.puzzle, "miniGames", "m-games")}
-          ${soonBtn(icons.moon, "bedtimeStory", "m-bed")}
+          ${modeBtn(`#/bedtime/${id}/1`, icons.moon, "bedtimeStory", "m-bed")}
         </div>
         ${startPage > 1 ? `<a class="text-btn" href="#/read/${id}/1">${icons.replay}${T("startAgain")}</a>` : ""}
       </div>

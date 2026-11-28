@@ -2,16 +2,16 @@
 // Find the Colour, Match & Learn and simple story questions.
 // Two or three big picture choices, spoken instructions, gentle encouragement, unlimited retries.
 // No timers, no scores, no rankings: each finished question simply lights up a star.
-import { T, t, L, esc, activeLangs } from "./i18n.js?v=0.7.0";
-import { getPrefs } from "./storage.js?v=0.7.0";
-import { audio } from "./audio.js?v=0.7.0";
-import { sfx } from "./sfx.js?v=0.7.0";
-import { icons } from "./icons.js?v=0.7.0";
-import { getStory, header } from "./app.js?v=0.7.0";
-import { notFoundView } from "./views.js?v=0.7.0";
-import { SceneAnimator, loadSVG, makeSVG } from "./animation.js?v=0.7.0";
-import { encourage, itemImg, numberCard, loadPhrases, say } from "./activities.js?v=0.7.0";
-import { vocabSrc, sceneText } from "./story-helpers.js?v=0.7.0";
+import { T, t, L, esc, activeLangs } from "./i18n.js?v=0.8.0";
+import { getPrefs } from "./storage.js?v=0.8.0";
+import { audio } from "./audio.js?v=0.8.0";
+import { sfx } from "./sfx.js?v=0.8.0";
+import { icons } from "./icons.js?v=0.8.0";
+import { getStory, header } from "./app.js?v=0.8.0";
+import { notFoundView } from "./views.js?v=0.8.0";
+import { SceneAnimator, loadSVG, makeSVG } from "./animation.js?v=0.8.0";
+import { encourage, itemImg, numberCard, loadPhrases, say } from "./activities.js?v=0.8.0";
+import { vocabSrc, sceneText } from "./story-helpers.js?v=0.8.0";
 
 export async function learnView(root, id) {
   const story = await getStory(id);

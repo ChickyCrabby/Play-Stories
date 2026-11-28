@@ -10,7 +10,12 @@ const DEFAULTS = {
     animLevel: "gentle", // "off" | "gentle" | "interactive"  (device reduced-motion setting always wins)
     sfx: true,           // gentle sound effects (always quieter than narration)
     music: false,        // background music: optional, off by default (no music yet)
-    subtitles: "auto"    // Story Cinema: "auto" (same as narration) | "en" | "zh" | "both" | "off"
+    subtitles: "auto",   // Story Cinema: "auto" (same as narration) | "en" | "zh" | "both" | "off"
+    // Bedtime mode
+    bedListen: false,    // true = listen only (dark screen, no pictures)
+    bedAutoTurn: true,   // turn pages by itself after the narration
+    bedTimer: 0,         // sleep timer in minutes; 0 = stop at the end of the story
+    bedSubs: false       // words on screen
   },
   progress: {}           // { [storyId]: { page: 1-based number, completed: bool, updated: ISO date } }
 };

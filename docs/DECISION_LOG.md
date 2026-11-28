@@ -65,3 +65,7 @@
 | D61 | 2026-11-28 | Alternative poses are positioned by eye anchors (`eyes` in artwork.json) so the head never jumps | Different ChatGPT drawings have different framing | Adopted |
 | D62 | 2026-11-28 | Landscape Cinema subtitles at the top (sky) of the picture | The bottom covers the characters' bodies and feet | Proposed — owner to confirm |
 | D63 | 2026-11-28 | Page 8 rainbow separated from the painted sky to fade in | Brief: rainbow appears gradually; no new image needed | Adopted |
+| D64 | 2026-11-28 | Bedtime uses separate recordings: one female narrator reads every line (incl. the wolf), slower (−20 % / −22 %, −2 Hz) | Spec: gentle female narration and slower speed; a male wolf voice is not calming | Adopted — listen and approve |
+| D65 | 2026-11-28 | Bedtime: calm animation profile only, no sound effects, no activities; dimmed pictures | Spec §8 | Adopted |
+| D66 | 2026-11-28 | Sleep timer finishes the current sentence, says good night, then dims (never cuts mid-word; iOS ignores volume fades) | Gentle ending | Adopted |
+| D67 | 2026-11-28 | "Listen only" may keep playing while the page is hidden; picture mode pauses in the background like the rest of the app | Audio-only bedtime is meant for a locked/dark screen | Adopted — verify on iPhone |
