@@ -9,11 +9,29 @@
       },
       "front": {
         "src": "assets/images/three-little-pigs/raster/characters/pig-yellow-front.webp",
-        "blink": "assets/images/three-little-pigs/raster/characters/pig-yellow-front-blink.webp"
+        "blink": "assets/images/three-little-pigs/raster/characters/pig-yellow-front-blink.webp",
+        "eyes": [
+          0.5531,
+          0.3518,
+          0.3062
+        ],
+        "size": [
+          560,
+          734
+        ]
       },
       "wave": {
         "src": "assets/images/three-little-pigs/raster/characters/pig-yellow-wave.webp",
-        "blink": "assets/images/three-little-pigs/raster/characters/pig-yellow-wave-blink.webp"
+        "blink": "assets/images/three-little-pigs/raster/characters/pig-yellow-wave-blink.webp",
+        "eyes": [
+          0.5223,
+          0.3465,
+          0.2875
+        ],
+        "size": [
+          560,
+          694
+        ]
       },
       "card": {
         "src": "assets/images/three-little-pigs/items/pig-yellow.webp"
@@ -26,11 +44,29 @@
       },
       "front": {
         "src": "assets/images/three-little-pigs/raster/characters/pig-green-front.webp",
-        "blink": "assets/images/three-little-pigs/raster/characters/pig-green-front-blink.webp"
+        "blink": "assets/images/three-little-pigs/raster/characters/pig-green-front-blink.webp",
+        "eyes": [
+          0.5098,
+          0.381,
+          0.35
+        ],
+        "size": [
+          560,
+          872
+        ]
       },
       "wave": {
         "src": "assets/images/three-little-pigs/raster/characters/pig-green-wave.webp",
-        "blink": "assets/images/three-little-pigs/raster/characters/pig-green-wave-blink.webp"
+        "blink": "assets/images/three-little-pigs/raster/characters/pig-green-wave-blink.webp",
+        "eyes": [
+          0.4853,
+          0.3677,
+          0.2884
+        ],
+        "size": [
+          560,
+          820
+        ]
       },
       "card": {
         "src": "assets/images/three-little-pigs/items/pig-green.webp"
@@ -43,11 +79,29 @@
       },
       "front": {
         "src": "assets/images/three-little-pigs/raster/characters/pig-blue-front.webp",
-        "blink": "assets/images/three-little-pigs/raster/characters/pig-blue-front-blink.webp"
+        "blink": "assets/images/three-little-pigs/raster/characters/pig-blue-front-blink.webp",
+        "eyes": [
+          0.5,
+          0.3459,
+          0.3518
+        ],
+        "size": [
+          560,
+          816
+        ]
       },
       "brick": {
         "src": "assets/images/three-little-pigs/raster/p04/pig-blue.webp",
-        "blink": "assets/images/three-little-pigs/raster/p04/pig-blue-blink.webp"
+        "blink": "assets/images/three-little-pigs/raster/p04/pig-blue-blink.webp",
+        "eyes": [
+          0.5898,
+          0.3086,
+          0.2875
+        ],
+        "size": [
+          640,
+          930
+        ]
       },
       "card": {
         "src": "assets/images/three-little-pigs/items/pig-blue.webp"
@@ -106,6 +160,9 @@
     },
     "rainbow": {
       "src": "assets/images/three-little-pigs/raster/shared/background-rainbow.webp"
+    },
+    "rainbow-clear": {
+      "src": "assets/images/three-little-pigs/raster/shared/background-rainbow-clear.webp"
     }
   },
   "covers": {

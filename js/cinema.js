@@ -12,10 +12,10 @@ import { icons } from "./icons.js?v=0.7.0";
 import { getStory, langSwitcher, navigate } from "./app.js?v=0.7.0";
 import { notFoundView } from "./views.js?v=0.7.0";
 import { SceneAnimator, loadSVG, makeSVG } from "./animation.js?v=0.7.0";
-import { clipsFor, preloadPage, sceneText } from "./story-helpers.js?v=0.7.0";
+import { clipsFor, preloadPage, sceneText, pageImagesReady } from "./story-helpers.js?v=0.7.0";
 
-const HIDE_AFTER_MS = 3000;
-const TURN_DELAY_MS = 1800;
+const HIDE_AFTER_MS = 5000;          // controls fade after 5 s of playback without touches
+const TURN_DELAY_MS = 2800;          // time to look at the picture after the narration ends
 const END_TEXT = { en: "The end!", zh: "故事讲完啦！" };
 
 // ---------- full-screen helpers (call enterFullscreen inside a tap) ----------
@@ -45,6 +45,12 @@ export async function cinemaView(root, id, pageParam) {
   const total = story.pages.length;
   let index = Math.min(Math.max(parseInt(pageParam, 10) || 1, 1), total) - 1;
   let animator = null, alive = true, turnTimer = null, hideTimer = null, swipeX = null, wakeLock = null, atEnd = false;
+  // Shared playback state: narration (audio manager), scene timeline (SceneAnimator), sound effects,
+  // subtitles and the automatic page turn all follow it.
+  //   gap      = narration finished, waiting to turn the page (counts as playing)
+  //   gapHeld  = the child paused during that wait: the page turn is suspended until Play
+  //   auto     = hands-free playback is on (between sentences and pages too), until the child pauses
+  let gap = false, gapHeld = false, showToken = 0, auto = false;
   let subtitles = getPrefs().subtitles || "auto";
 
   document.documentElement.classList.add("in-cinema");
@@ -81,7 +87,7 @@ export async function cinemaView(root, id, pageParam) {
     $("[data-cinema]").classList.remove("ui-hidden");
     clearTimeout(hideTimer);
     hideTimer = setTimeout(() => {
-      if (audio.state.playing && $("[data-menu]").hidden) $("[data-cinema]").classList.add("ui-hidden");
+      if (isPlaying() && $("[data-menu]").hidden) $("[data-cinema]").classList.add("ui-hidden");
     }, HIDE_AFTER_MS);
   };
 
@@ -114,28 +120,38 @@ export async function cinemaView(root, id, pageParam) {
     $("[data-progress]").innerHTML = story.pages.map((_, i) =>
       `<span class="dot ${i === index ? "on" : ""} ${i < index ? "seen" : ""}"></span>`).join("");
   };
-  const updateToggle = st => {
+  function isPlaying(st = audio.state) { return st.playing || gap || (auto && !st.paused && !gapHeld); }
+  const updateToggle = (st = audio.state) => {
     const b = $("[data-toggle]");
     if (!b) return;
-    b.innerHTML = st.playing ? icons.pause : icons.play;
-    b.setAttribute("aria-label", t(st.playing ? "pause" : st.paused ? "resume" : "play"));
-    if (!st.playing) showUI();
+    const playing = isPlaying(st);
+    $("[data-cinema]").dataset.state = st.paused || gapHeld ? "paused" : gap ? "gap" : playing ? "playing" : "idle";
+    b.innerHTML = playing ? icons.pause : icons.play;
+    b.setAttribute("aria-label", t(playing ? "pause" : st.paused || gapHeld ? "resume" : "play"));
+    if (!playing) showUI();
   };
+  const cancelTurn = () => { clearTimeout(turnTimer); gap = false; };
   const offState = audio.onChange(updateToggle);
 
   const showPage = async (i, { narrate = true } = {}) => {
-    clearTimeout(turnTimer);
+    const token = ++showToken;               // rapid taps: only the newest page change wins
+    cancelTurn(); gapHeld = false;
     audio.stop();
     sfx.stop();
     atEnd = false;
     $("[data-end]").hidden = true;
     index = i;
     setProgress(id, i + 1);
+    // Keep the address in step (refresh reopens this page) without re-running the route.
+    const want = `#/cinema/${id}/${i + 1}`;
+    if (location.hash !== want) history.replaceState(history.state, "", want);
     updateProgress();
-    sub.innerHTML = "";
+    updateToggle();
     const page = story.pages[i];
-    const text = await sceneText(page).catch(() => null);
-    if (!alive || index !== i) return;
+    // Wait for the picture files (max 1.5 s) so the new scene never appears half-loaded.
+    const [text] = await Promise.all([sceneText(page).catch(() => null), pageImagesReady(page)]);
+    if (!alive || token !== showToken) return;
+    sub.innerHTML = "";                       // the last sentence stays until the next scene appears
     animator?.destroy();
     const scene = $("[data-scene]");
     const fresh = document.createElement("div");
@@ -143,7 +159,7 @@ export async function cinemaView(root, id, pageParam) {
     const svg = text && makeSVG(text, activeLangs().map(l => page.alt[l]).join(" "));
     if (svg) fresh.appendChild(svg);
     else fresh.innerHTML = `<img src="${page.image}" alt="" width="800" height="600">`;
-    scene.querySelectorAll(".scene-layer").forEach(old => { old.classList.add("leaving"); setTimeout(() => old.remove(), 700); });
+    scene.querySelectorAll(".scene-layer").forEach(old => { old.classList.add("leaving"); setTimeout(() => old.remove(), 800); });
     scene.appendChild(fresh);
     requestAnimationFrame(() => fresh.classList.remove("entering"));
     animator = svg ? new SceneAnimator(stage, svg, page, getPrefs().animLevel) : null;
@@ -152,18 +168,32 @@ export async function cinemaView(root, id, pageParam) {
   };
 
   const play = async () => {
-    clearTimeout(turnTimer);
+    cancelTurn(); gapHeld = false; auto = true;
     const page = story.pages[index];
-    const i = index;
+    const i = index, token = showToken;
     const finished = await audio.play(clipsFor(story, page), { kind: "narration" });
-    if (!finished || !alive || i !== index) return;
+    if (!alive || i !== index || token !== showToken) return;
+    if (!finished) { auto = false; updateToggle(); return; }
+    scheduleTurn(TURN_DELAY_MS);
+  };
+  const scheduleTurn = ms => {
+    const i = index, token = showToken;
+    gap = true; gapHeld = false; updateToggle(); showUI();
     turnTimer = setTimeout(() => {
-      if (!alive || i !== index) return;
+      gap = false;
+      if (!alive || i !== index || token !== showToken || document.hidden) return;
       if (index + 1 < total) showPage(index + 1); else showEnd();
-    }, TURN_DELAY_MS);
+    }, ms);
+  };
+  /** Pause everything that is running (narration, scene, effects, waiting page turn). */
+  const pauseAll = () => {
+    auto = false;
+    if (gap) { cancelTurn(); gapHeld = true; sfx.stop(); animator?.pause(false); updateToggle(); return; }
+    if (audio.state.playing) audio.pause();
   };
 
   const showEnd = () => {
+    cancelTurn(); gapHeld = false; showToken++; auto = false;
     atEnd = true;
     setProgress(id, total, true);
     sub.innerHTML = "";
@@ -202,11 +232,12 @@ export async function cinemaView(root, id, pageParam) {
     if (el.closest("[data-again]")) return showPage(0);
     if (el.closest("[data-prev]")) return go(-1);
     if (el.closest("[data-next]")) return go(1);
-    if (el.closest("[data-replay]")) return atEnd ? showPage(0) : play();
+    if (el.closest("[data-replay]")) return atEnd ? showPage(0) : play();   // new narration session resets the scene timeline
     if (el.closest("[data-toggle]")) {
-      clearTimeout(turnTimer);
-      if (audio.state.playing) audio.pause(); else if (audio.state.paused) audio.resume(); else play();
-      return;
+      if (audio.state.playing || gap) return pauseAll();
+      if (audio.state.paused) { auto = true; return audio.resume(); }
+      if (gapHeld) { gapHeld = false; auto = true; animator?.resume(); return scheduleTurn(600); }   // continue to the next page
+      return play();
     }
     if (el.closest("[data-cc]")) { const m = $("[data-menu]"); m.hidden = !m.hidden; ccMenu(); return; }
     const sm = el.closest("[data-sub-mode]");
@@ -238,7 +269,9 @@ export async function cinemaView(root, id, pageParam) {
     else if (e.key === " ") { e.preventDefault(); $("[data-toggle]")?.click(); }
   };
   const onVisible = async () => {
-    if (!document.hidden && "wakeLock" in navigator && !wakeLock) {
+    if (document.hidden) { pauseAll(); return; }          // app in the background: pause, never turn pages
+    showUI();
+    if ("wakeLock" in navigator && !wakeLock) {
       try { wakeLock = await navigator.wakeLock.request("screen"); wakeLock.addEventListener?.("release", () => { wakeLock = null; }); } catch { /* not allowed */ }
     }
   };
@@ -263,7 +296,7 @@ export async function cinemaView(root, id, pageParam) {
   return {
     unmount() {
       alive = false;
-      clearTimeout(turnTimer); clearTimeout(hideTimer);
+      cancelTurn(); clearTimeout(hideTimer);
       animator?.destroy();
       sfx.stop();
       offClip(); offState();

@@ -1,4 +1,4 @@
-# Asset Checklist — The Three Little Pigs (v0.5.0)
+# Asset Checklist — The Three Little Pigs (v0.7.0)
 
 Status key: ✅ done & reviewed · 🟡 draft (exists, needs your review) · ⬜ missing
 
@@ -44,6 +44,9 @@ Made by `tools/make_sfx.py` from simple waveforms, so there are no licensing iss
 - ✅ received (round 3): eyes-closed green and blue pigs, eyes-closed wolf sheet, yellow and green waving pigs (+ eyes closed), rainbow background, cover
 - 🟡 in use: **all 8 pages** (painted scenes), cover, all game picture choices; blinks on every pig and the wolf
 - ❌ not used: yellow pig in a cap, pigs with bricks in caps, grey wolf with a red bandana, collapsing stick house; outlined-style blue waving pig, wolf-goodbye (small fang), pig with straw, pig with sticks; titled cover (frowning wolf)
+- ✅ v0.7: all pig and wolf cut-outs re-made with clean feet (see CHANGELOG); single artwork list `data/artwork.json`
+- 🟡 made from existing art: `background-rainbow-clear` + `rainbow` layer (page 8), wind and straw-bit effects (vector), sun glow, butterfly (vector)
+- ⬜ still missing for the brief: separate head / tail / mouth layers (head turns, tail wags and talking mouths are whole-body moves for now), pigs holding straw / sticks in the soft style, pigs in the window (page 7), soft-style blue waving pig and waving wolf
 - ⬜ optional (round 4): full-size *house-brick-window-pigs* (page 7), *pig-blue-wave* and *wolf-goodbye* in the soft no-outline style (page 8)
 
 **Current vector art (fallback):** 🟡 draft v0.3 (layered SVG, original)

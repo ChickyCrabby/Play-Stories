@@ -57,3 +57,11 @@
 | D53 | 2026-11-28 | Pig blinks are drawn onto the original art (inpaint eyes + closed-eye arcs); wolf blinks use the aligned eyes-closed sheet | Redrawn eyes-closed pigs were shifted up to 76 px | Adopted |
 | D54 | 2026-11-28 | Only soft-style (no outline) art in story scenes; the outlined variants are kept but not used | One consistent look on each page | Adopted |
 | D55 | 2026-11-28 | Page 7 shows the pigs at the brick house door until a full-size "pigs in the window" image arrives | The only copy was a small, hazy thumbnail | Interim |
+| D56 | 2026-11-28 | Character cut-out removes the floor shadow only by growing it from the background through warm beige (pig pink is never shadow-coloured) | iPhone test showed holes in the legs and white patches between them | Adopted |
+| D57 | 2026-11-28 | `data/artwork.json` is the single source of truth for approved art; the validator rejects unknown names, retired vector art in games and hard-coded character paths | Old pictures had survived in two mini-game questions | Adopted |
+| D58 | 2026-11-28 | Cache versioning with `?v=<version>` on every asset and module; `tools/bump_version.py` | iPhone Safari kept old files | Adopted |
+| D59 | 2026-11-28 | Pause freezes the whole scene and its timers; background pauses instead of stopping | Brief: shared playback state | Adopted |
+| D60 | 2026-11-28 | Random JS-driven blinking (3–7 s, 120–180 ms) replaces fixed CSS loops | Brief §4 | Adopted |
+| D61 | 2026-11-28 | Alternative poses are positioned by eye anchors (`eyes` in artwork.json) so the head never jumps | Different ChatGPT drawings have different framing | Adopted |
+| D62 | 2026-11-28 | Landscape Cinema subtitles at the top (sky) of the picture | The bottom covers the characters' bodies and feet | Proposed — owner to confirm |
+| D63 | 2026-11-28 | Page 8 rainbow separated from the painted sky to fade in | Brief: rainbow appears gradually; no new image needed | Adopted |

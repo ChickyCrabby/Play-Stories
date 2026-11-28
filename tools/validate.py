@@ -131,7 +131,7 @@ def main():
                             for k in ("src", "blink"):
                                 if e.get(k) and not (ROOT / e[k]).exists():
                                     err(f"{sid}/{pid}: artwork file missing {e[k]}")
-                    elif not layer.get("src"):
+                    elif not layer.get("src") and layer.get("type") != "fx":
                         err(f"{sid}/{pid}: scene layer without art or src")
                     for key in ("src", "blink", "talk", "arm"):
                         f = layer.get(key) if isinstance(layer.get(key), str) else (layer.get(key) or {}).get("src")

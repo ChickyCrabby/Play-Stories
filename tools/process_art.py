@@ -317,6 +317,7 @@ def round3():
     w43 = round(cover.height * 4 / 3)
     cover = cover.crop((171, 0, 171 + w43, cover.height)).resize((1200, 900), Image.LANCZOS)
     save(cover, OUT / "cover.webp", quality=84)
+    round4()          # v0.7: clean feet for the pigs and the wolf (replaces the cut-outs made above)
 
 
 def rainbow_band(out):
@@ -377,6 +378,28 @@ def crop_blink(im, box, out_dir, name, max_w, region=(.2, .22, .8, .48), variant
     save(blink, out_dir / f"{name}-blink.webp", max_w=max_w)
 
 
+def anchors():
+    """Write eye anchors (centre between the eyes and eye distance, as fractions of the picture) and
+    sizes for the pig poses into data/artwork.json, so a waving pose can replace the standing pose
+    with the head in exactly the same place (no jump)."""
+    import json
+    reg_path = ROOT / "data" / "artwork.json"
+    reg = json.loads(reg_path.read_text("utf-8"))
+    for cid in ("pig-yellow", "pig-green", "pig-blue"):
+        for pose, e in reg["characters"][cid].items():
+            if not isinstance(e, dict) or pose == "card" or "src" not in e:
+                continue
+            im = Image.open(ROOT / e["src"]).convert("RGBA")
+            W, H = im.size
+            (a0, a1, a2, a3), (b0, b1, b2, b3) = find_eyes(im, (int(W * .15), int(H * .2), int(W * .85), int(H * .5)))
+            mx, my = (a0 + a2 + b0 + b2) / 4, (a1 + a3 + b1 + b3) / 4
+            dist = abs((b0 + b2) / 2 - (a0 + a2) / 2)
+            e["eyes"] = [round(mx / W, 4), round(my / H, 4), round(dist / W, 4)]
+            e["size"] = [W, H]
+            print(f"  {cid}/{pose}: eyes {e['eyes']}")
+    reg_path.write_text(json.dumps(reg, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+
 if __name__ == "__main__":
     import sys
-    {"round3": round3, "round4": round4}.get(sys.argv[1] if len(sys.argv) > 1 else "", main)()
+    {"round3": round3, "round4": round4, "anchors": anchors}.get(sys.argv[1] if len(sys.argv) > 1 else "", main)()

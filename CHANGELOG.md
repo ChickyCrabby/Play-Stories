@@ -1,5 +1,43 @@
 # Changelog
 
+## v0.7.0 — 2026-11-28 — Animated Story Cinema & artwork consistency
+**Priority 1 – artwork fixes (from the owner's iPhone test)**
+- **Character feet re-cut** from the original ChatGPT pictures (`tools/process_art.py`, new `clean_cutout`). The v0.5 background removal had taken away parts of the pink legs (holes near the hooves), left white patches between the legs and kept a beige floor shadow. Now: white gaps between legs are transparent, legs and hooves are complete, the floor shadow is removed (pigs) or reduced to a faint contact shadow (wolf, whose cream paws are shadow-coloured), white rims are un-mixed, and buttons stay white. Width and on-page scale unchanged; open- and closed-eye pictures share the same crop.
+- **Corrected assets:** `pig-yellow-front`, `pig-green-front`, `pig-blue-front`, `wolf-front`, `wolf-34`, `wolf-blow` (+ all six `-blink` files) and the game cards `items/pig-yellow`, `items/pig-green`, `items/pig-blue`, `items/wolf`. Checked and already fine: waving pigs, pig with brick (page 4), houses and props.
+- **Mini-games:** two questions still drew the retired vector pictures. Now both use the painted story pages:
+  - **"How many little pigs?"**: was `p01.svg`, now painted page 1.
+  - **"Find the bricks"**: was `p04.svg`, now painted page 4.
+  All 7 questions and the completion screen now use only the approved art (checked by loading every question: no `.svg` requests). The completion screen shows the three pigs and the wolf and has a Home button.
+- **One artwork list:** `data/artwork.json` (characters with poses and cards, objects, backgrounds, covers; retired vector files listed). Story scenes, picture choices, games and covers refer to it by name, and `js/artwork.js` resolves the names. `tools/validate.py` fails the build on an unknown name, a missing file, a game using retired vector art, or a hard-coded character picture in the code.
+- **Cache versioning:** every image, sound, data file, module, stylesheet and icon is loaded with `?v=0.7.0`, so iPhone Safari picks up new artwork after an update. `tools/bump_version.py X.Y.Z` changes the number everywhere.
+
+**Priority 2 – playback**
+- **One shared playback state in Story Cinema** (narration, scene timeline, sound effects, subtitles, page turns):
+  - **Pause:** freezes the narration and the whole scene, including the timers that end each action (so nothing is cut short on resume); sound effects stop; no page turns.
+  - **Pause while waiting to turn the page:** the turn is suspended; Play continues to the next page.
+  - **Resume:** continues from the same place in the sentence.
+  - **Replay:** restarts the narration and resets the scene timeline.
+- **Background:** narration is paused instead of stopped, and no page turns happen while the app is hidden (Cinema and Read to Me).
+- **Page changes:**
+  - Rapid taps: only the newest page wins; old callbacks and sounds are cancelled.
+  - The page appears only when its pictures are loaded (max 1.5 s), fading in over the old page in 0.75 s, with no dark dip.
+  - About **2.8 s** of viewing time after the narration (Read to Me auto-turn too).
+- **Address and refresh:** the Cinema address follows the page (`#/cinema/…/N`, without reloading), so a refresh reopens the same page.
+- **Controls** hide after **5 s** of playback, stay visible while paused, and come back on a tap. Before, every sentence or page change brought them back.
+- **iPhone layout:**
+  - The Cinema picture is sized to the stable viewport (`svh`), so it doesn't jump when Safari's toolbars move.
+  - Landscape subtitles sit in the sky at the top of the picture, away from faces and feet; the last sentence stays until the next scene appears.
+  - Picture games on phones in landscape put the picture beside the question.
+
+**Priority 3 – storytelling**
+- **Natural blinking:** each character on its own random 3–7 s rhythm, 120–180 ms per blink, sometimes a double blink. No blinking in Bedtime's calm profile.
+- **Waving:** the yellow and green pigs switch to their painted waving pictures, placed by eye position so the head doesn't move. The blue pig, which has no soft-style waving picture, rocks gently. The old hop is gone (less bouncing).
+- **Page 2–4:** the straw, sticks and bricks rustle as they are used ("straw / Swish", "sticks / Tap", "bricks / Brick by brick"), and the houses still build piece by piece.
+- **Page 6:** soft wind lines and floating straw bits when the wolf puffs, and distant straw and stick houses that sway (never fall). The brick house shines.
+- **Page 8:** the rainbow fades in on "happily" / 开开心心. The rainbow was separated from the painted sky with `tools/rainbow_split.py`, with no new image needed. The ending is calmer (gentle bob instead of hops).
+- **Background:** soft pulsing sunlight on meadow pages and an occasional pastel butterfly (pages 1, 3, 8). The painted backgrounds themselves are not distorted.
+- **Sound effects:** straw/brick sounds on the new movements, chime as the rainbow appears. All other sounds unchanged, and all respect the parent setting.
+
 ## v0.6.0 — 2026-11-28 — All 8 pages painted, every character blinks
 - **Pages 7 and 8 now use painted art.** Page 7: the three pigs safe at the strong brick house and a tired wolf who nods when he is "all out of puff". Page 8: the rainbow meadow, two pigs waving, the blue-cap pig and the brick house, and the wolf saying goodbye.
 - **Every pig and the wolf blink** on all pages. Pig blinks are drawn onto the original art: the open eyes are painted over with skin and soft closed-eye lines are added. ChatGPT's eyes-closed versions were redrawn up to 76 px off, so swapping them in would make the face jump. The wolf uses ChatGPT's own eyes-closed sheet, which lines up exactly.

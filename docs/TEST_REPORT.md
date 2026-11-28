@@ -1,3 +1,31 @@
+# Test Report — v0.7.0 (2026-11-28)
+
+**How it was tested:** automated browser tests in **desktop Chrome (headless)** at iPad landscape size, plus Chrome **emulating iPhone screens** (844×390 landscape and 390×844 portrait, 3× pixels, touch, iPhone user agent). **No real iPhone or iPad and no Safari/WebKit were available**, so Safari-specific behaviour (audio unlock, toolbars, safe areas, background audio) is unverified and needs a real-device check.
+
+| Check | Result |
+|---|---|
+| Character feet: all 6 re-cut characters composited on a dark background and on the meadow at full resolution (visual) | ✅ no holes, no white patches, buttons intact; wolf keeps a faint contact shadow |
+| Every mini-game question (7) + completion screen: picture requests | ✅ only painted WebP art, all with `?v=0.7.0`; no `.svg` character art |
+| Validator (artwork names, files, retired art, hard-coded paths) | ✅ 0 errors |
+| Random blinking (22 s on page 1) | ✅ all 3 pigs blink independently; 121–178 ms; gaps 3.1–6.4 s |
+| Waving pose alignment (eye centre, SVG geometry) | ✅ within 0.07 px of the standing pose |
+| Cinema pause / resume | ✅ narration paused, 0 running scene animations, no page turn in 4 s, resumes at the same second |
+| Pause during the wait before a page turn, then Play | ✅ turn suspended; Play goes to the next page |
+| Address follows the page; refresh reopens it | ✅ |
+| Rapid "next" ×4 | ✅ one scene, the right page's narration, address in step |
+| App hidden (simulated) | ✅ narration paused (not lost), no page turn in 9 s |
+| Language switch while playing | ✅ narration restarts in 中文, one voice |
+| Controls hide after 5 s of playback | ✅ |
+| Landscape subtitles in the top quarter of the picture | ✅ |
+| Page 8 rainbow hidden until "happily", visible at the end | ✅ |
+| Whole story with MP3s (EN+中): every word-cued action incl. new ones | ✅ 58/58 within 0.017 s |
+| v0.3 feature suite / regression / layouts (5 sizes) | ✅ 54/54 · 13/13 · no overflow |
+| iPhone-size screenshots: Cinema, Read to Me, games (landscape + portrait) | ✅ feet visible, no cropping; games side-by-side in landscape |
+
+**Not done:** real iPhone/iPad Safari testing; listening review of the new sound timings.
+
+---
+
 # Test Report — v0.6.0 (2026-11-28) · All pages painted, blinks
 
 - All 8 pages render the painted scenes; no missing files (no HTTP errors) ✅

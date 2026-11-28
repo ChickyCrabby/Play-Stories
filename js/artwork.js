@@ -34,6 +34,10 @@ export function resolveStory(story, reg) {
       l.src = e.src;
       if (l.blink !== false && e.blink && !l.blink) l.blink = e.blink;
       if (l.blink === false) delete l.blink;
+      if (e.eyes) l.eyes = e.eyes;
+      // alternative poses ("wave": "characters/pig-yellow/wave") → { src, blink, eyes, size }
+      if (l.poses) l.poses = Object.fromEntries(Object.entries(l.poses)
+        .map(([k, ref]) => [k, typeof ref === "string" ? artEntry(reg, ref) : ref]).filter(([, v]) => v && v.src));
     }
   }
   if (story.items) story.items = Object.fromEntries(Object.entries(story.items).map(([k, v]) => [k, resolveSrc(reg, v)]));

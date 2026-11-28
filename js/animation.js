@@ -27,7 +27,11 @@ const ACTIONS = {
   blow: { ms: 2950, sfx: "wind" }, gust: { ms: 3400 }, shine: { ms: 2800, sfx: "sparkle" },
   wiggle: { ms: 1250, sfx: "boing" }, bloom: { ms: 1050, sfx: "pop" }, glow: { ms: 1550, sfx: "sparkle" },
   flutter: { ms: 1650, sfx: "pop" }, puff: { ms: 1050, sfx: "pop" }, shake: { ms: 1250, sfx: "straw" },
-  bounce: { ms: 850, sfx: "tap" }, hint: { ms: 2400 }, cheer: { ms: 1550, sfx: "boing" }
+  bounce: { ms: 850, sfx: "tap" }, hint: { ms: 2400 }, cheer: { ms: 1550, sfx: "boing" },
+  // v0.7: gentle extras for painted scenes
+  wobble: { ms: 2900 },                       // a house sways a little in the wind (never falls)
+  rustle: { ms: 1900, sfx: "straw" },         // straw / sticks / bricks move gently as they are used
+  appear: { ms: 2700, prep: true, sfx: "chime" }  // something fades in slowly (the rainbow)
 };
 const BUILD_SFX = { "straw-house": "straw", "stick-house": "stick", "brick-house": "brick" };
 
@@ -40,7 +44,10 @@ const TAP_DEFAULTS = {
 };
 const TAP_SFX = { pig: "pig" };
 
-const IDLE_SLEEP_MS = 60000;          // freeze scenery after a minute without touches or narration (battery)
+const IDLE_SLEEP_MS = 60000;
+const BLINK_EVERY = [3000, 7000];     // natural blinking: a random gap of 3–7 s per character …
+const BLINK_FOR = [120, 180];         // … and a quick 120–180 ms blink (sometimes a double blink)
+const rand = ([a, b]) => a + Math.random() * (b - a);          // freeze scenery after a minute without touches or narration (battery)
 const reducedMotion = () => window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
 
 /** Effective level: the device's reduced-motion setting always wins. */
@@ -66,7 +73,7 @@ export class SceneAnimator {
     this.clipId = null;
     this.destroyed = false;
 
-    stage.classList.remove("anim-off", "anim-gentle", "anim-interactive", "anim-calm", "anim-paused", "anim-sleep");
+    stage.classList.remove("anim-off", "anim-gentle", "anim-interactive", "anim-calm", "anim-paused", "anim-sleep", "anim-held");
     stage.classList.add(`anim-${this.level}`);
     if (this.level === "interactive") stage.classList.add("anim-gentle");
     stage.classList.toggle("touch-on", this.touch);
@@ -77,10 +84,8 @@ export class SceneAnimator {
 
     if (this.level !== "off") {
       for (const id of this.cfg.focus || []) this.$$(id).forEach(el => el.classList.add("is-focus"));
-      svg.querySelectorAll(".char .c-eyes, .char .c-blink").forEach(el => {      // natural, unsynchronised blinking
-        el.style.setProperty("--blink", `${(4 + Math.random() * 3).toFixed(2)}s`);
-        el.style.setProperty("--blink-delay", `${(-Math.random() * 5).toFixed(2)}s`);
-      });
+      this.blinkTimers = new Map();
+      if (this.level !== "calm") svg.querySelectorAll(".char").forEach(ch => this.scheduleBlink(ch, rand([600, 4000])));
       this.wake();
     }
     if (this.cfg.ambience) this.later(() => sfx.play(this.cfg.ambience, { volume: 0.55 }), 900);
@@ -88,7 +93,35 @@ export class SceneAnimator {
 
   get storyActions() { return this.level === "gentle" || this.level === "interactive"; }
   $$(id) { return [...this.svg.querySelectorAll(`[data-id="${CSS.escape(id)}"]`)]; }
-  later(fn, ms) { const t = setTimeout(() => { this.timers.delete(t); if (!this.destroyed) fn(); }, ms); this.timers.add(t); return t; }
+  /** Timers that pause with the narration (so an action is never cut short after resume). */
+  later(fn, ms) {
+    const t = { fn, due: performance.now() + ms, left: ms, id: 0 };
+    const arm = () => { t.id = setTimeout(() => { this.timers.delete(t); if (!this.destroyed) fn(); }, t.left); t.due = performance.now() + t.left; };
+    t.arm = arm;
+    if (!this.held) arm();
+    this.timers.add(t);
+    return t;
+  }
+  holdTimers() { for (const t of this.timers) { clearTimeout(t.id); t.left = Math.max(0, t.due - performance.now()); } }
+  releaseTimers() { for (const t of this.timers) t.arm(); }
+  clearTimers() { for (const t of this.timers) clearTimeout(t.id); this.timers.clear(); }
+
+  // ---------- natural blinking (each character on its own random rhythm) ----------
+  scheduleBlink(ch, ms) {
+    clearTimeout(this.blinkTimers.get(ch));
+    this.blinkTimers.set(ch, setTimeout(() => {
+      if (this.destroyed) return;
+      const asleep = this.held || document.hidden || this.stage.classList.contains("anim-sleep");
+      if (!asleep) {
+        const blink = (after) => {
+          ch.classList.add("is-blinking");
+          setTimeout(() => { ch.classList.remove("is-blinking"); after?.(); }, rand(BLINK_FOR));
+        };
+        Math.random() < 0.12 ? blink(() => setTimeout(() => !this.destroyed && blink(), 140)) : blink();
+      }
+      this.scheduleBlink(ch, rand(BLINK_EVERY));
+    }, ms));
+  }
 
   // ---------- battery saving ----------
   wake() {
@@ -182,6 +215,12 @@ export class SceneAnimator {
   pause(stopped) {
     cancelAnimationFrame(this.raf);
     this.stage.classList.add("anim-paused");
+    if (!stopped) {                       // user pause: freeze the whole scene and its timers, stop effects
+      this.held = true;
+      this.stage.classList.add("anim-held");
+      this.holdTimers();
+      sfx.stop();
+    } else this.unhold();
     if (stopped) {
       this.pending = [];
       this.clipId = null;
@@ -192,14 +231,22 @@ export class SceneAnimator {
     }
   }
 
+  unhold() {
+    if (!this.held) return;
+    this.held = false;
+    this.stage.classList.remove("anim-held");
+    this.releaseTimers();
+  }
+
   resume() {
+    this.unhold();
     this.stage.classList.remove("anim-paused");
     if (this.clipId) this.tick(this.clipId);
   }
 
   resetActions() {
-    for (const t of this.timers) clearTimeout(t);
-    this.timers.clear();
+    this.unhold();
+    this.clearTimers();
     this.stage.classList.remove("anim-paused");
     this.svg.querySelectorAll(".is-acting, .is-prep, .is-built, .piece.is-shown").forEach(el => {
       [...el.classList].filter(c => c.startsWith("act-")).forEach(c => el.classList.remove(c));
@@ -244,7 +291,7 @@ export class SceneAnimator {
       this.later(() => { el.classList.remove(cls, "is-acting", "is-cue"); el.classList.add("is-built"); }, pieces * step + 600);
       return;
     }
-    if (action === "walk") el.classList.remove("is-prep");
+    if (action === "walk" || action === "appear") el.classList.remove("is-prep");
     this.later(() => el.classList.remove(cls, "is-acting", "is-cue"), ACTIONS[action].ms);
   }
 
@@ -293,8 +340,8 @@ export class SceneAnimator {
     this.destroyed = true;
     cancelAnimationFrame(this.raf);
     clearTimeout(this.sleepTimer);
-    for (const t of this.timers) clearTimeout(t);
-    this.timers.clear();
+    this.clearTimers();
+    for (const t of this.blinkTimers?.values() || []) clearTimeout(t);
     this.offClip?.();
     this.stage.removeEventListener("pointerdown", this.wake);
   }

@@ -122,7 +122,8 @@ async function boot() {
   // Stop sound and freeze animations when the app goes to the background (battery).
   document.addEventListener("visibilitychange", () => {
     document.documentElement.classList.toggle("app-hidden", document.hidden);
-    if (document.hidden) audio.stop();
+    // Background: pause (not stop) so playback can continue from the same place; effects stop.
+    if (document.hidden) { if (audio.state.playing) audio.pause(); else audio.stop(); sfx.stop(); }
   });
 
   window.addEventListener("hashchange", route);

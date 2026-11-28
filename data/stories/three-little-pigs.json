@@ -1,7 +1,7 @@
 {
   "id": "three-little-pigs",
   "schemaVersion": 2,
-  "contentVersion": "0.4.0",
+  "contentVersion": "0.5.0",
   "title": {
     "en": "The Three Little Pigs",
     "zh": "三只小猪"
@@ -573,6 +573,13 @@
             "art": "backgrounds/meadow"
           },
           {
+            "type": "fx",
+            "preset": "sunglow",
+            "x": 729,
+            "y": 69,
+            "r": 80
+          },
+          {
             "type": "char",
             "id": "pig-yellow",
             "tap": "pig",
@@ -583,7 +590,10 @@
             ],
             "w": 205,
             "h": 269,
-            "art": "characters/pig-yellow/front"
+            "art": "characters/pig-yellow/front",
+            "poses": {
+              "wave": "characters/pig-yellow/wave"
+            }
           },
           {
             "type": "char",
@@ -596,7 +606,10 @@
             ],
             "w": 196,
             "h": 305,
-            "art": "characters/pig-green/front"
+            "art": "characters/pig-green/front",
+            "poses": {
+              "wave": "characters/pig-green/wave"
+            }
           },
           {
             "type": "char",
@@ -610,6 +623,13 @@
             "w": 197,
             "h": 287,
             "art": "characters/pig-blue/front"
+          },
+          {
+            "type": "fx",
+            "preset": "butterfly",
+            "x": 60,
+            "y": 330,
+            "delay": 5
           }
         ]
       }
@@ -683,6 +703,32 @@
             "sentence": "s3",
             "action": "wave",
             "target": "pig-yellow"
+          },
+          {
+            "sentence": "s1",
+            "action": "rustle",
+            "target": "straw",
+            "word": {
+              "en": "straw",
+              "zh": "稻草"
+            },
+            "at": {
+              "en": 2.494,
+              "zh": 2.081
+            }
+          },
+          {
+            "sentence": "s2",
+            "action": "rustle",
+            "target": "straw",
+            "word": {
+              "en": "Swish",
+              "zh": "沙沙"
+            },
+            "at": {
+              "en": 0.119,
+              "zh": 0.107
+            }
           }
         ],
         "taps": {
@@ -765,6 +811,13 @@
             "art": "backgrounds/meadow"
           },
           {
+            "type": "fx",
+            "preset": "sunglow",
+            "x": 729,
+            "y": 69,
+            "r": 80
+          },
+          {
             "type": "build",
             "id": "straw-house",
             "tap": "straw-house",
@@ -797,7 +850,10 @@
             ],
             "w": 226,
             "h": 296,
-            "art": "characters/pig-yellow/front"
+            "art": "characters/pig-yellow/front",
+            "poses": {
+              "wave": "characters/pig-yellow/wave"
+            }
           }
         ]
       }
@@ -871,6 +927,32 @@
             "sentence": "s3",
             "action": "wave",
             "target": "pig-green"
+          },
+          {
+            "sentence": "s1",
+            "action": "rustle",
+            "target": "sticks",
+            "word": {
+              "en": "sticks",
+              "zh": "木棍"
+            },
+            "at": {
+              "en": 2.453,
+              "zh": 2.01
+            }
+          },
+          {
+            "sentence": "s2",
+            "action": "rustle",
+            "target": "sticks",
+            "word": {
+              "en": "Tap",
+              "zh": "嗒"
+            },
+            "at": {
+              "en": 0.119,
+              "zh": 0.107
+            }
           }
         ],
         "taps": {
@@ -953,6 +1035,13 @@
             "art": "backgrounds/meadow"
           },
           {
+            "type": "fx",
+            "preset": "sunglow",
+            "x": 729,
+            "y": 69,
+            "r": 80
+          },
+          {
             "type": "build",
             "id": "stick-house",
             "tap": "stick-house",
@@ -985,7 +1074,17 @@
             ],
             "w": 210,
             "h": 327,
-            "art": "characters/pig-green/front"
+            "art": "characters/pig-green/front",
+            "poses": {
+              "wave": "characters/pig-green/wave"
+            }
+          },
+          {
+            "type": "fx",
+            "preset": "butterfly",
+            "x": 40,
+            "y": 300,
+            "delay": 9
           }
         ]
       }
@@ -1066,6 +1165,34 @@
             "at": {
               "en": 1.83,
               "zh": 2.05
+            }
+          },
+          {
+            "sentence": "s1",
+            "action": "rustle",
+            "target": "bricks",
+            "word": {
+              "en": "bricks",
+              "zh": "砖块"
+            },
+            "sfx": "brick",
+            "at": {
+              "en": 2.439,
+              "zh": 2.124
+            }
+          },
+          {
+            "sentence": "s2",
+            "action": "rustle",
+            "target": "bricks",
+            "word": {
+              "en": "Brick by brick",
+              "zh": "一块又一块"
+            },
+            "sfx": "brick",
+            "at": {
+              "en": 0.147,
+              "zh": 0.107
             }
           }
         ],
@@ -1148,6 +1275,13 @@
             "w": 800,
             "h": 600,
             "art": "backgrounds/meadow"
+          },
+          {
+            "type": "fx",
+            "preset": "sunglow",
+            "x": 729,
+            "y": 69,
+            "r": 80
           },
           {
             "type": "build",
@@ -1487,11 +1621,53 @@
               "en": 2.8,
               "zh": 2.422
             }
+          },
+          {
+            "sentence": "s1",
+            "action": "wobble",
+            "target": [
+              "straw-house",
+              "stick-house"
+            ],
+            "word": {
+              "en": "puff",
+              "zh": "吹"
+            },
+            "delay": 700,
+            "stagger": 250,
+            "at": {
+              "en": 1.094,
+              "zh": 0.988
+            }
+          },
+          {
+            "sentence": "s2",
+            "action": "wobble",
+            "target": [
+              "straw-house",
+              "stick-house"
+            ],
+            "word": {
+              "en": "blew",
+              "zh": "吹"
+            },
+            "delay": 700,
+            "stagger": 250,
+            "at": {
+              "en": 0.633,
+              "zh": 0.405
+            }
           }
         ],
         "taps": {
           "brick-house": {
             "action": "shine"
+          },
+          "straw-house": {
+            "action": "wobble"
+          },
+          "stick-house": {
+            "action": "wobble"
           }
         }
       },
@@ -1563,6 +1739,13 @@
             "art": "backgrounds/meadow"
           },
           {
+            "type": "fx",
+            "preset": "sunglow",
+            "x": 729,
+            "y": 69,
+            "r": 80
+          },
+          {
             "type": "build",
             "id": "brick-house",
             "tap": "brick-house",
@@ -1572,6 +1755,28 @@
             "h": 297,
             "bands": 7,
             "art": "objects/brick-house"
+          },
+          {
+            "type": "image",
+            "id": "straw-house",
+            "tap": "straw-house",
+            "kind": "prop",
+            "art": "objects/straw-house",
+            "x": 338,
+            "y": 262,
+            "w": 66,
+            "h": 69
+          },
+          {
+            "type": "image",
+            "id": "stick-house",
+            "tap": "stick-house",
+            "kind": "prop",
+            "art": "objects/stick-house",
+            "x": 398,
+            "y": 266,
+            "w": 64,
+            "h": 65
           },
           {
             "type": "char",
@@ -1585,6 +1790,22 @@
             "w": 265,
             "h": 290,
             "art": "characters/wolf/blow"
+          },
+          {
+            "type": "fx",
+            "preset": "wind",
+            "id": "wind",
+            "tap": "wind",
+            "x": 340,
+            "y": 372,
+            "scale": 1.1
+          },
+          {
+            "type": "fx",
+            "preset": "debris",
+            "id": "debris",
+            "x": 350,
+            "y": 330
           }
         ]
       }
@@ -1793,6 +2014,13 @@
             "art": "backgrounds/meadow"
           },
           {
+            "type": "fx",
+            "preset": "sunglow",
+            "x": 729,
+            "y": 69,
+            "r": 80
+          },
+          {
             "type": "build",
             "id": "brick-house",
             "tap": "brick-house",
@@ -1827,7 +2055,10 @@
             ],
             "w": 170,
             "h": 223,
-            "art": "characters/pig-yellow/front"
+            "art": "characters/pig-yellow/front",
+            "poses": {
+              "wave": "characters/pig-yellow/wave"
+            }
           },
           {
             "type": "char",
@@ -1840,7 +2071,10 @@
             ],
             "w": 165,
             "h": 257,
-            "art": "characters/pig-green/front"
+            "art": "characters/pig-green/front",
+            "poses": {
+              "wave": "characters/pig-green/wave"
+            }
           },
           {
             "type": "char",
@@ -1953,7 +2187,7 @@
           },
           {
             "sentence": "s3",
-            "action": "hop",
+            "action": "bob",
             "target": [
               "pig-yellow",
               "pig-green",
@@ -1968,9 +2202,27 @@
               "en": 0.786,
               "zh": 3.289
             }
+          },
+          {
+            "sentence": "s3",
+            "action": "appear",
+            "target": "rainbow",
+            "word": {
+              "en": "happily",
+              "zh": "开开心心"
+            },
+            "at": {
+              "en": 0.786,
+              "zh": 3.289
+            }
           }
         ],
-        "ambience": "birds"
+        "ambience": "birds",
+        "taps": {
+          "rainbow": {
+            "action": "glow"
+          }
+        }
       },
       "sentences": [
         {
@@ -2045,17 +2297,17 @@
             "y": 0,
             "w": 800,
             "h": 600,
-            "art": "backgrounds/rainbow"
+            "art": "backgrounds/rainbow-clear"
           },
           {
             "type": "image",
             "id": "rainbow",
             "tap": "rainbow",
-            "kind": "raster-glow",
-            "x": 113.1,
-            "y": 41,
-            "w": 631.8,
-            "h": 215.7,
+            "kind": "raster-rainbow fades",
+            "x": 58.0,
+            "y": 30.5,
+            "w": 719.8,
+            "h": 237.4,
             "art": "objects/rainbow"
           },
           {
@@ -2120,6 +2372,13 @@
             "w": 128,
             "h": 212,
             "art": "characters/wolf/walk"
+          },
+          {
+            "type": "fx",
+            "preset": "butterfly",
+            "x": 30,
+            "y": 360,
+            "delay": 8
           }
         ]
       }

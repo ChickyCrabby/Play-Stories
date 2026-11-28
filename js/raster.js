@@ -32,14 +32,28 @@ export function rasterSceneSVG(scene, label = "") {
     if (l.type === "char") {
       // Local coordinates: feet at (0,0); image spans x -w/2..w/2, y -h..0.
       const [fx, fy] = l.feet;
-      const body = img(l.src, -l.w / 2, -l.h, l.w, l.h);
+      let body = img(l.src, -l.w / 2, -l.h, l.w, l.h);
       const over = (src, cls) => src ? `<g class="${cls}" opacity="0">${img(src, -l.w / 2, -l.h, l.w, l.h)}</g>` : "";
       const arm = l.arm ? pv("c-arm", l.arm.pivot[0] - l.w / 2, l.arm.pivot[1] - l.h,
         img(l.arm.src, -l.w / 2, -l.h, l.w, l.h)).replace('class="c-arm"', `class="c-arm" data-pose="${esc(l.arm.pose || "down")}"`) : "";
       const shadow = l.shadow === false ? "" : `<ellipse class="shadow" cx="0" cy="4" rx="${num(l.w * 0.32)}" ry="${num(l.w * 0.07)}" fill="url(#softShadow)"/>`;
-      return `<g class="char ${esc(l.kind || "")} raster"${attrs(l)} transform="translate(${num(fx)} ${num(fy)})">${shadow}
-        <g class="c-move"><g class="c-sway"><g class="c-breathe">${body}${arm}${over(l.blink, "c-blink")}${over(l.talk, "c-talk")}</g></g></g></g>`;
+      // Alternative poses (e.g. waving): placed so the EYES stay exactly where they are in the base
+      // picture (same head position and size), shown briefly by the matching action.
+      let poses = "", hasPose = "";
+      for (const [name, pz] of Object.entries(l.poses || {})) {
+        const be = l.eyes, pe = pz.eyes, ps = pz.size;
+        if (!be || !pe || !ps) continue;
+        const wp = (be[2] * l.w) / pe[2], hp = wp * ps[1] / ps[0];
+        const x0 = -l.w / 2 + be[0] * l.w - pe[0] * wp, y0 = -l.h + be[1] * l.h - pe[1] * hp;
+        const pover = pz.blink ? `<g class="c-blink" opacity="0">${img(pz.blink, x0, y0, wp, hp)}</g>` : "";
+        poses += `<g class="c-pose pose-${esc(name)}" opacity="0">${img(pz.src, x0, y0, wp, hp)}${pover}</g>`;
+        hasPose += ` has-${esc(name)}`;
+      }
+      const base = `<g class="c-base">${body}${arm}${over(l.blink, "c-blink")}${over(l.talk, "c-talk")}</g>`;
+      return `<g class="char ${esc(l.kind || "")} raster${hasPose}"${attrs(l)} transform="translate(${num(fx)} ${num(fy)})">${shadow}
+        <g class="c-move"><g class="c-sway"><g class="c-breathe">${base}${poses}</g></g></g></g>`;
     }
+    if (l.type === "fx") return fx(l);
     if (l.type === "build") {
       // The finished building, cut into horizontal bands that drop in bottom-up (same .piece animation as vector houses).
       const n = l.bands || 6;
@@ -69,6 +83,25 @@ export function rasterSceneSVG(scene, label = "") {
     }
     return `<g${cls}${l.front ? ' pointer-events="none"' : ""}>${img(l.src, l.x, l.y, l.w, l.h)}</g>`;
   };
+
+  // Small vector effects drawn on top of painted scenes (soft colours, hidden until used).
+  const fx = l => {
+    const at = `transform="translate(${num(l.x)} ${num(l.y)}) scale(${l.scale || 1})"`;
+    if (l.preset === "wind") return `<g class="fx-wind raster-fx"${attrs(l)} ${at} stroke="#A9D4F5" stroke-width="8" fill="none" stroke-linecap="round" opacity=".9">
+      <path class="fx-gust" style="--i:0" pathLength="100" d="M0 -30 H90 Q120 -30 116 -54 Q112 -72 94 -66"/>
+      <path class="fx-gust" style="--i:1" pathLength="100" d="M10 0 H150"/>
+      <path class="fx-gust" style="--i:2" pathLength="100" d="M0 30 H80 Q110 30 106 52 Q102 70 84 64"/></g>`;
+    if (l.preset === "debris") {
+      const bits = [[0, 0, "#E9C25A"], [40, 30, "#B07A45"], [70, -20, "#E9C25A"], [110, 18, "#B07A45"], [20, 50, "#E9C25A"]];
+      return `<g class="raster-fx"${attrs(l)} ${at}>${bits.map(([x, y, c], i) => `<g class="fx-debris" style="--i:${i}"><g transform="translate(${x} ${y})"><g class="c-spin">
+        <rect x="-12" y="-3" width="24" height="6" rx="3" fill="${c}" opacity=".9"/></g></g></g>`).join("")}</g>`;
+    }
+    if (l.preset === "sunglow") return `<g pointer-events="none" ${at}><g class="env-sunglow-soft"><circle r="${l.r || 70}" fill="url(#sunGlow)"/></g></g>`;
+    if (l.preset === "butterfly") return `<g pointer-events="none" ${at}><g class="env-flyby" style="--fly-delay:${l.delay ?? 6}s"><g class="fly-path"><g class="c-wing-l"><ellipse cx="-7" cy="-4" rx="8" ry="6" fill="#F6B6CF"/><ellipse cx="-5" cy="5" rx="5" ry="4" fill="#F9CFE0"/></g>
+      <g class="c-wing-r"><ellipse cx="7" cy="-4" rx="8" ry="6" fill="#F6B6CF"/><ellipse cx="5" cy="5" rx="5" ry="4" fill="#F9CFE0"/></g><rect x="-1.2" y="-7" width="2.4" height="14" rx="1.2" fill="#8E6A7B"/></g></g></g>`;
+    return "";
+  };
+  defs.push(`<radialGradient id="sunGlow"><stop offset="0" stop-color="#FFF6C8" stop-opacity=".55"/><stop offset="1" stop-color="#FFF6C8" stop-opacity="0"/></radialGradient>`);
 
   const body = (scene.layers || []).map(layer).join("");
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(label)}"><defs>${defs.join("")}</defs>${body}</svg>`;

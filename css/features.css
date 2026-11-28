@@ -103,10 +103,13 @@ html.in-cinema, html.in-cinema body { background: #1F1A2E; overflow: hidden; }
 .cin-stage {
   position: relative; margin: 0; border-radius: 18px; overflow: hidden; box-shadow: 0 10px 40px rgba(0,0,0,.35);
   width: min(100%, calc((100dvh - var(--safe-t) - var(--safe-b)) * 4 / 3)); aspect-ratio: 4 / 3;
+  /* svh = the smaller, stable viewport: the picture doesn't jump when Safari's toolbars come and go */
+  width: min(100%, calc((100svh - var(--safe-t) - var(--safe-b)) * 4 / 3));
 }
 @media (orientation: portrait) { .cin-stage { width: 100%; border-radius: 0; } }
-.cin-stage .scene-layer { position: absolute; inset: 0; transition: opacity .7s ease; }
-.cin-stage .scene-layer.entering, .cin-stage .scene-layer.leaving { opacity: 0; }
+.cin-stage .scene-layer { position: absolute; inset: 0; transition: opacity .75s ease; }
+.cin-stage .scene-layer.leaving { z-index: 0; } .cin-stage .scene-layer:not(.leaving) { z-index: 1; }
+.cin-stage .scene-layer.entering { opacity: 0; }   /* the new page fades in over the old one (no dark dip) */
 .cin-sub {
   position: absolute; left: 50%; bottom: max(14px, 4dvh); transform: translateX(-50%); z-index: 2;
   width: min(92%, 980px); display: flex; flex-direction: column; align-items: center; gap: 4px; pointer-events: none; text-align: center;
@@ -120,7 +123,13 @@ html.in-cinema, html.in-cinema body { background: #1F1A2E; overflow: hidden; }
 
 .cin-ui { position: absolute; inset: 0; z-index: 3; pointer-events: none; transition: opacity .5s ease; }
 .cin-sub { transition: bottom .4s ease, transform .4s ease; }
-@media (orientation: landscape) { .cinema:not(.ui-hidden) .cin-sub { bottom: calc(96px + var(--safe-b)); } }
+/* Landscape: subtitles sit in the sky at the top of the picture (no faces or actions there on any
+   page), below the top bar while it is visible. Portrait: below the picture. */
+@media (orientation: landscape) {
+  .cin-sub { bottom: auto; top: max(10px, 2.5svh); transition: top .4s ease; }
+  .cinema:not(.ui-hidden) .cin-sub { top: calc(74px + var(--safe-t)); }
+  .cin-line { font-size: clamp(20px, 3.2vw, 36px); }
+}
 .cinema.ui-hidden .cin-ui { opacity: 0; }
 .cinema.ui-hidden .cin-ui * { pointer-events: none !important; }
 .cin-top, .cin-bottom { position: absolute; left: 0; right: 0; display: flex; align-items: center; gap: 10px; padding: calc(10px + var(--safe-t)) calc(12px + var(--safe-r)) 10px calc(12px + var(--safe-l)); pointer-events: auto; }
@@ -166,3 +175,19 @@ html.in-cinema, html.in-cinema body { background: #1F1A2E; overflow: hidden; }
 .learn-cast img { width: 100%; height: auto; display: block; }
 @keyframes castHop { 0%, 100% { transform: translateY(0); } 40% { transform: translateY(-12px); } }
 @media (prefers-reduced-motion: reduce) { .learn-cast .cast { animation: none; } }
+
+/* v0.7: phones in landscape – picture games put the picture beside the question and choices */
+.learn-picture { position: relative; aspect-ratio: 4 / 3; margin: 0; }
+.learn-picture, .learn-scene { width: min(100%, 640px, max(260px, calc((100dvh - 330px) * 4 / 3))); }
+@media (orientation: landscape) and (max-height: 560px) {
+  .learn.type-count, .learn.type-find-object {
+    display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: auto auto 1fr auto;
+    align-items: start; justify-items: center; column-gap: 18px; row-gap: 10px; max-width: none;
+  }
+  .learn.type-count .learn-picture, .learn.type-find-object .learn-scene {
+    grid-column: 1; grid-row: 1 / span 4; width: calc((100dvh - 96px - var(--safe-t) - var(--safe-b)) * 4 / 3); align-self: center;
+  }
+  .learn.type-count > :not(.learn-picture), .learn.type-find-object > :not(.learn-scene) { grid-column: 2; }
+  .learn.type-count .learn-choices.n2 { grid-template-columns: repeat(2, minmax(0, 150px)); }
+  .learn.type-count .choice.big { min-height: 0; }
+}

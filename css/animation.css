@@ -22,10 +22,15 @@
 .anim-sleep *, html.app-hidden .scene * { animation-play-state: paused !important; }
 /* Narration paused: freeze only narration-triggered actions (taps still react) */
 .anim-paused .is-cue, .anim-paused .is-cue * { animation-play-state: paused !important; }
+/* v0.7 – the child pressed Pause: the whole scene holds still (taps still react) */
+.anim-held .scene *, .anim-held.scene * { animation-play-state: paused !important; }
+.anim-held .scene .is-acting:not(.is-cue), .anim-held .scene .is-acting:not(.is-cue) * { animation-play-state: running !important; }
 .anim-off .hotspot { animation: none; opacity: .85; }
 
 /* ---------------- GENTLE: characters ---------------- */
-.anim-gentle .char .c-eyes { animation: blink var(--blink, 5s) var(--blink-delay, 0s) infinite; }
+/* Blinking is driven by js/animation.js: a random 3–7 s gap per character, 120–180 ms blink. */
+.char.is-blinking .c-eyes { transform: scaleY(.1); }
+.char.is-blinking .c-blink { opacity: 1; }
 .anim-gentle .char.is-focus .c-breathe { animation: breathe 3.8s ease-in-out infinite; }
 .anim-gentle .char.is-focus .c-sway { animation: sway 6.5s ease-in-out 3; }
 .anim-gentle .char.is-focus .c-head { animation: tilt 8s ease-in-out 2; }
@@ -36,12 +41,18 @@
 
 @keyframes blink { 0%, 93%, 100% { transform: scaleY(1); } 95.5% { transform: scaleY(.1); } }
 /* Raster artwork: blinking / talking are same-size overlay images (eyes closed, mouth open) */
-.anim-gentle .char .c-blink { animation: blinkOverlay var(--blink, 5s) var(--blink-delay, 0s) infinite; }
+
 @keyframes blinkOverlay { 0%, 94%, 97.5%, 100% { opacity: 0; } 94.5%, 97% { opacity: 1; } }
 .act-talk .c-talk { animation: talkOverlay .34s steps(1) 5 alternate; }
 @keyframes talkOverlay { 0% { opacity: 1; } 100% { opacity: 0; } }
 /* Painted characters without separate arms / mouths: express the same action with the whole body */
-.char.raster.act-wave .c-move { animation: hop 1.5s ease-in-out both; }
+/* Wave: a calm side-to-side rock; characters with a painted waving pose switch to it meanwhile */
+.char.raster.act-wave .c-sway { animation: waveRock 2.2s ease-in-out both; }
+.char.raster.has-wave.act-wave .c-base { animation: poseOut 2.2s ease-in-out both; }
+.char.raster.has-wave.act-wave .pose-wave { animation: poseIn 2.2s ease-in-out both; }
+@keyframes waveRock { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(-2.5deg); } 55% { transform: rotate(2deg); } 80% { transform: rotate(-1deg); } }
+@keyframes poseIn { 0%, 100% { opacity: 0; } 9%, 88% { opacity: 1; } }
+@keyframes poseOut { 0%, 100% { opacity: 1; } 9%, 88% { opacity: 0; } }
 .char.raster.act-talk .c-sway { animation: talkNod .45s ease-in-out 4 alternate; }
 .char.raster.act-nod .c-sway { animation: talkNod .5s ease-in-out 2 alternate; }
 @keyframes talkNod { from { transform: rotate(-1.6deg); } to { transform: rotate(1.6deg); } }
@@ -207,3 +218,36 @@
 .anim-calm .env-star { animation: shimmer 6s ease-in-out infinite; animation-delay: calc(var(--i, 0) * -1.7s); }
 .anim-calm .env-moon { animation: glowPulse 10s ease-in-out infinite; }
 .anim-calm .env-water { animation: drift 12s ease-in-out infinite alternate; }
+
+/* ---------------- v0.7 painted-scene extras ---------------- */
+/* wobble: a house sways a little in the wind, around its base (never falls) */
+.act-wobble .c-move { animation: wobble 1.45s ease-in-out 2; }
+@keyframes wobble { 0%, 100% { transform: rotate(0); } 30% { transform: rotate(-3deg) skewX(-2deg); } 65% { transform: rotate(2deg) skewX(1.5deg); } }
+/* rustle: straw / sticks / bricks move gently while they are used */
+.act-rustle .c-move { animation: rustle 1.85s ease-in-out both; }
+@keyframes rustle { 0%, 100% { transform: translate(0, 0) rotate(0); } 20% { transform: translate(-4px, -6px) rotate(-3deg); }
+  45% { transform: translate(3px, -3px) rotate(2deg); } 70% { transform: translate(-2px, -5px) rotate(-1.5deg); } }
+/* appear: fades in slowly (rainbow on the last page) */
+.is-prep.fades .c-move { opacity: 0; }
+.act-appear .c-move { animation: appearIn 2.6s ease-out both; }
+@keyframes appearIn { from { opacity: 0; transform: scale(.98); } to { opacity: 1; transform: scale(1); } }
+/* painted rainbow layer: swells a little when tapped */
+.raster-rainbow.act-glow .c-move { animation: rainbowSwell2 1.5s ease-in-out both; }
+@keyframes rainbowSwell2 { 0%, 100% { transform: scale(1); } 45% { transform: scale(1.04); } }
+/* wind and straw bits on painted pages: hidden until the wolf blows */
+.raster-fx { opacity: 0; }
+.raster-fx.act-gust { opacity: 1; transition: opacity .25s; }
+/* soft sunlight */
+.anim-gentle .env-sunglow-soft { animation: sunSoft 6s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+@keyframes sunSoft { 0%, 100% { opacity: .55; transform: scale(1); } 50% { opacity: 1; transform: scale(1.12); } }
+/* an occasional butterfly drifting across */
+.env-flyby { opacity: 0; }
+.anim-gentle .env-flyby { animation: flyby 26s linear infinite; animation-delay: var(--fly-delay, 6s); }
+.anim-gentle .env-flyby .fly-path { animation: flyBob 1.6s ease-in-out infinite alternate; }
+.anim-gentle .env-flyby .c-wing-l, .anim-gentle .env-flyby .c-wing-r { animation: flap .22s ease-in-out infinite alternate; transform-box: fill-box; }
+.env-flyby .c-wing-l { transform-origin: right center; } .env-flyby .c-wing-r { transform-origin: left center; }
+@keyframes flyby { 0% { opacity: 0; transform: translate(0, 0); } 3% { opacity: 1; } 30% { opacity: 1; transform: translate(260px, -40px); }
+  34%, 100% { opacity: 0; transform: translate(300px, -50px); } }
+@keyframes flyBob { from { transform: translateY(-6px); } to { transform: translateY(6px); } }
+@keyframes flap { from { transform: scaleX(1); } to { transform: scaleX(.35); } }
+.anim-calm .env-flyby, .anim-off .env-flyby { display: none; }

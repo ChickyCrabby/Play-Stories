@@ -10,7 +10,7 @@ import { icons } from "./icons.js?v=0.7.0";
 import { getStory, langSwitcher, navigate } from "./app.js?v=0.7.0";
 import { notFoundView } from "./views.js?v=0.7.0";
 import { SceneAnimator, loadSVG, makeSVG } from "./animation.js?v=0.7.0";
-import { clipsFor, sentencesHTML, bindHighlight, fitText, preloadPage, vocabSrc, sceneText } from "./story-helpers.js?v=0.7.0";
+import { clipsFor, sentencesHTML, bindHighlight, fitText, preloadPage, vocabSrc, sceneText, pageImagesReady } from "./story-helpers.js?v=0.7.0";
 import { createActivity } from "./activities.js?v=0.7.0";
 
 const END_TEXT = { en: "The end!", zh: "故事讲完啦！" };
@@ -28,7 +28,8 @@ export async function readerView(root, id, pageParam, mode = "read") {
   if (!(n >= 1 && n <= total)) { location.replace(`#/${base}/${id}/1`); return null; }
   const page = story.pages[n - 1];
   setProgress(id, n);
-  const svgText = await sceneText(page).catch(() => null);
+  // Picture files first (max 1.2 s; usually already preloaded by the previous page) – no half-loaded scenes.
+  const [svgText] = await Promise.all([sceneText(page).catch(() => null), pageImagesReady(page, 1200)]);
 
   let autoTimer = null, bubbleTimer = null, swipeX = null, alive = true, animator = null, activity = null;
   const href = p => (p > total ? `#/${base}/${id}/end` : `#/${base}/${id}/${p}`);
@@ -138,7 +139,7 @@ export async function readerView(root, id, pageParam, mode = "read") {
     const finished = await audio.play(clipsFor(story, page), { kind: "narration" });
     if (!finished || !alive) return;
     if (mode === "play") { if (activity && !activity.started) activity.start(); return; }
-    if (getPrefs().autoTurn) autoTimer = setTimeout(() => { if (alive) navigate(href(n + 1)); }, 1600);
+    if (getPrefs().autoTurn) autoTimer = setTimeout(() => { if (alive && !document.hidden) navigate(href(n + 1)); }, 2800);
   };
 
   // Speak a word and show its bubble. `pos` = {x, y} in % of the picture.
@@ -218,6 +219,7 @@ export async function readerView(root, id, pageParam, mode = "read") {
     else if (e.key === " ") { e.preventDefault(); root.querySelector("[data-toggle]")?.click(); }
   };
   const onResize = () => fit();
+  const onHidden = () => { if (document.hidden) clearTimeout(autoTimer); };   // never turn pages in the background
 
   render();
   root.addEventListener("click", onClick);
@@ -225,6 +227,7 @@ export async function readerView(root, id, pageParam, mode = "read") {
   root.addEventListener("pointerup", onUp);
   document.addEventListener("keydown", onKey);
   window.addEventListener("resize", onResize);
+  document.addEventListener("visibilitychange", onHidden);
   preloadPage(story, story.pages[n]);            // next page: picture, narration, sounds
 
   if (audio.unlocked) narrate();
@@ -242,6 +245,7 @@ export async function readerView(root, id, pageParam, mode = "read") {
       root.removeEventListener("pointerup", onUp);
       document.removeEventListener("keydown", onKey);
       window.removeEventListener("resize", onResize);
+      document.removeEventListener("visibilitychange", onHidden);
     },
     // Keep the same page, stop old audio (already done by app), re-render and read in the new language.
     onLangChange() {
