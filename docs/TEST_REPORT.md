@@ -1,3 +1,14 @@
+# Test Report — v0.4.1 (2026-11-28) · Full narration
+
+- GitHub Actions run *Generate audio (Edge TTS)*: 156 generated + 14 unchanged = 170 clips; 36 cue times set; validate 0 errors ✅
+- Every narration file has word timings; durations 1.9–6.2 s ✅
+- Whole story in EN+中, automatic page turns, real MP3s (desktop Chrome, iPad landscape size): only MP3s used (no device voice); all 38 word-cued actions (both languages) start **0.001–0.017 s** after the word time ✅ (page 6's second "blew" checked separately: 0.639 s against 0.633 s ✅)
+- No duplicate actions and no leaked listeners after page turns, language switches and Cinema navigation ✅
+- Device-voice fallback (audio files hidden): v0.3 feature suite 54/54 ✅ · regression 13/13 ✅ · layouts no overflow ✅
+- **Not done:** listening review of pronunciation and tone (all files draft); real iPhone/iPad testing.
+
+---
+
 # Test Report — v0.4.0 (2026-11-28) · Free media workflow + page 4 sample
 
 **Environment:** GitHub Actions (ubuntu, edge-tts 7.3.1) for audio generation; headless Chrome (Playwright) for the app.

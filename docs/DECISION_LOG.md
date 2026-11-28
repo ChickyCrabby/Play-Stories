@@ -47,3 +47,5 @@
 | D43 | 2026-11-28 | Raster scenes reuse the vector layer contract: characters as a body + same-size blink/talk overlays (+ optional arm); houses assembled from horizontal bands | Animations, taps and activities unchanged; realistic for ChatGPT image editing | Proposed |
 | D44 | 2026-11-28 | Vector SVG art stays as the fallback for any page whose raster scene isn't enabled | Nothing breaks while art arrives page by page | Adopted |
 | D45 | 2026-11-28 | Third-party terms: Edge TTS (Microsoft) and ChatGPT images (OpenAI) must be checked before commercial release or App Store | Owner instruction | Open |
+| D46 | 2026-11-28 | Voices chosen by owner after auditions: pigs Libby (EN) / Xiaoxiao +30 Hz (ZH); wolf Ryan (EN) / Yunxi (ZH); narrator Sonia / Xiaoxiao | Owner listening choice (resolves D39) | Agreed |
+| D47 | 2026-11-28 | All 170 spoken clips generated with Edge TTS as draft; approval requires listening review | Spec: review audio before release | Adopted |

@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.4.1 — 2026-11-28 — Full Edge TTS narration (draft)
+- Character voices chosen by the owner: pigs **en-GB-LibbyNeural** (−4 %, +20 Hz) / **zh-CN-XiaoxiaoNeural** (−6 %, +30 Hz); wolf **en-GB-RyanNeural** (−12 %, −4 Hz) / **zh-CN-YunxiNeural** (−12 %, −4 Hz). Narrator stays Sonia / Xiaoxiao. The three pigs vary slightly in speed and pitch around the chosen settings.
+- GitHub Actions generated **all 170 spoken clips** (46 narration sentences, 42 words, 62 activity and game prompts, 16 encouragements, title and ending) with word timings; **all 36 word cues timed** in both languages.
+- Whole story tested with the MP3s: every story action starts within **0.02 s** of its word.
+- All audio is **draft** until someone listens and approves it.
+
 ## v0.4.0 — 2026-11-28 — Free media workflow + page 4 sample
 **Completed and tested:**
 - **Edge TTS narration pipeline:** `tools/audio/generate_audio.py` (voices in `tools/audio/voices.json`) makes MP3s and records word timings. Each animation cue's `"at"` is set automatically per language.

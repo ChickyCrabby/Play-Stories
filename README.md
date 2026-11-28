@@ -2,13 +2,13 @@
 
 Bilingual (English / 简体中文) interactive picture stories for children aged 2–4. No ads, no accounts, no tracking.
 
-**Version:** 0.4.0 — free media workflow (Edge TTS via GitHub Actions, ChatGPT art pipeline) (see `CHANGELOG.md`). **Live:** https://chickycrabby.github.io/Play-Stories/
+**Version:** 0.4.1 — full Edge TTS narration (draft) + ChatGPT art pipeline (see `CHANGELOG.md`). **Live:** https://chickycrabby.github.io/Play-Stories/
 
 | | Status |
 |---|---|
 | Story Library, Read to Me (sentence highlighting, pause/resume), Read & Play, Story Cinema, learning games, animations, sound-effect system | ✅ built, tested in desktop Chrome at phone/tablet sizes |
 | Illustrations (layered SVG v0.3), 12 sound effects | 🟡 draft — needs review |
-| Narration (Edge TTS) | 🟡 page 4 sample generated (16 MP3, draft); other pages ⬜ — generate with *Actions › Generate audio* |
+| Narration (Edge TTS) | 🟡 all 170 clips generated (draft) — awaiting listening review |
 | ChatGPT illustrations | ⬜ prompts ready (`docs/ILLUSTRATION_PROMPTS.md`); raster scene support built |
 | Real iPhone / iPad / Android testing | ⬜ not done yet |
 | Bedtime mode, offline/PWA | ⬜ Phase 4 |
