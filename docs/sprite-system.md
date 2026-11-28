@@ -1,6 +1,6 @@
 # Sprite system — Three Little Bears (Phase 3.3)
 
-Status: **isolated**. The player and Sprite Lab exist, but no story, game or bedtime screen uses them yet. All assets are candidates (`productionApproved: false`).
+Status: **isolated** (Phase 3.3 + 3.3D corrections). The player and the two lab pages exist, but no story, game or bedtime screen uses them yet. All assets are candidates (`productionApproved: false`).
 
 ## 1. Files
 
@@ -14,7 +14,8 @@ Status: **isolated**. The player and Sprite Lab exist, but no story, game or bed
 | `js/sprites/sprite-registry.js` | Loads + validates the pack, resolves aliases and paths |
 | `js/sprites/sprite-player.js` | Canvas player + shared image cache |
 | `css/sprites/sprite-player.css` | Player box and error message |
-| `tools/sprite-lab.html`, `tools/sprite-lab.js` | Grown-up QA page (no link from the app) |
+| `tools/sprite-lab.html`, `tools/sprite-lab.js` | Grown-up QA page, one action at a time (no link from the app) |
+| `tools/sprite-scene-lab.html`, `tools/sprite-scene-lab.js` | Grown-up QA page, four characters at once: memory and lifecycle (no link from the app) |
 
 The assets are byte-identical to the Phase 3.2F packages (SHA-256 checked). GIF previews, the README and the ZIP archives are **not** in the repository and are never loaded.
 
@@ -57,17 +58,30 @@ p.on("complete" | "load" | "error" | "fallback" | "failed" | "frame" | "state" |
 | Hidden / offscreen | clock stops (`visibilitychange`, `IntersectionObserver`); on return the first tick counts 0 ms, so nothing is skipped |
 | Reduce Motion | loops show frame 0; one-shots show their final frame and complete once; live switch when the setting changes |
 | Failure | same-character static picture → else bilingual message (`role="status"`), canvas `aria-hidden` |
-| Memory | shared cache, ≈21 MB decoded budget (4 sheets + 4 statics); in-use images never evicted; unfinished loads that nobody needs are cancelled; `destroy()` releases everything and zeroes the canvas |
+| Memory | see §3.1 |
+| Lifecycle | `stop()` / `pause()` while loading cancel the pending autoplay (the picture appears stopped / paused); `play()` / `resume()` / `replay()` while loading re-arm it. A newer `setAction()` or `destroy()` cancels older loads; a destroyed or superseded player never reports `load`, `complete` or errors again |
+
+### 3.1 Memory (Phase 3.3D)
+- **Decoded images** live in one shared `SpriteImageCache` with an **enforced** budget (default 20.25 MiB = 4 sheets + 4 statics). A load reserves its estimated size when it starts (sheet 4.5 MiB, static 0.56 MiB); the real size replaces it after decoding.
+- **Never evicted while in use.** Unused images are evicted oldest-first only when room is needed.
+- **Required load that cannot fit** (in-use + loading + new > budget) is refused with code `budget` → the same-character static picture → otherwise the error message.
+- **Optional preload that cannot fit** is skipped (`preload-skipped`) and retried automatically when another player releases an image.
+- Each player holds at most **one current image + one preload**. On `setAction()` the old image is released first; the canvas keeps its last pixels until the new picture is drawn.
+- **Canvas backing stores** are reported separately (`spriteMemoryReport()`, `player.canvasBytes()`) and capped by `maxPixelRatio` (default 2 — the sheets have 384 px per cell, so a 3× canvas adds memory but no detail).
+- **Scene cleanup:** `const scene = new SpriteScene({ registry }); scene.add(host, opts); … scene.destroy();` destroys every player of the scene and then releases all unused cached images (`cache.clearUnused()`). Destroying one player only releases that player's references; others keep playing.
+- With the default budget, four characters can each play a sheet (18 MiB); preloads are then skipped until memory frees. A screen that needs more must create its own cache with an explicit budget.
 
 Placement: `anchorAt` (default `[0.5, 0.94]` of the box) is where the character's anchor lands; `cellSize` (CSS px of one 384 cell at scale 1.0) or `cellFraction` (default 0.9 × the smaller side).
 
 ## 4. Sprite Lab
 
-Open `tools/sprite-lab.html` over HTTP (not `file://`). Address options: `?id=baby-bear-jump&bg=dark&overlay=1&scale=0&size=90&speed=0.5&motion=on&miss=sprite|static|both`.
+Open `tools/sprite-lab.html` (one action) or `tools/sprite-scene-lab.html` (four characters: play / pause / replay / switch all, rapid ×20, preload, destroy one, destroy scene, memory budget 10.1 / 20.2 / 38.3 MB, decoded vs canvas memory panel) over HTTP (not `file://`). Address options: `?id=baby-bear-jump&bg=dark&overlay=1&scale=0&size=90&speed=0.5&motion=on&miss=sprite|static|both`.
 
 Controls: character / action pickers (all 33), play, pause, replay, stop, frame step, speed, Reduce Motion (device / simulated on / off), backgrounds (white, cream, scene, dark, black, checker, magenta), anchor overlay (cell box, baseline, anchor), suggested scale on/off, size, an 8-frame strip (tap to inspect), diagnostics, built-in tests (missing sprite, missing static, rapid switch ×50, replay ×20, load all 33) and an event log. Keys: Space, R, S, ← →, ↑ ↓, O, B.
 
 ### Testing on a physical iPhone / iPad
+The simplest route is a standalone preview folder made with `make-sprite-lab-preview.sh` (delivered with the Phase 3.3D report; it only copies files). Serve that folder on your Wi-Fi, or — only after approval — publish it as a separate temporary GitHub Pages repository. The steps below serve the full repository instead.
+
 1. **Same Wi-Fi:** on the computer, in the repository folder, run `python3 -m http.server 8000 --bind 0.0.0.0` and find the computer's IP address (macOS: System Settings › Wi-Fi › Details).
 2. On the iPhone/iPad open Safari at `http://<computer-ip>:8000/tools/sprite-lab.html`.
 3. Optional sub-path test: in an empty folder run `ln -s /path/to/Play-Stories Play-Stories` and `python3 -m http.server 8001 --bind 0.0.0.0`, then open `http://<computer-ip>:8001/Play-Stories/tools/sprite-lab.html`.

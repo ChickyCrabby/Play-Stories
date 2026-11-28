@@ -7,6 +7,12 @@ No app version change; the app, Three Little Pigs, `sw.js` and `data/offline.jso
 - **Three Little Bears candidate assets** (`assets/three-little-bears/`): 31 sprite sheets, 4 static pictures and 3 JSON files from Phase 3.2F, copied unchanged (SHA-256 verified). Previews and archives are not included. All `productionApproved: false`.
 - **Sprite Lab** (`tools/sprite-lab.html`): grown-up test page for all 33 actions — not linked from the app.
 - **Docs:** `docs/sprite-system.md`; decisions D74–D80.
+- **Phase 3.3D corrections:**
+  - Memory: the image cache budget is now enforced (bytes reserved when a load starts; in-use images never evicted; a required load that does not fit falls back to the static picture; an optional preload that does not fit is skipped and retried when memory frees). Decoded-image and canvas memory are reported separately; canvas pixel ratio capped at 2.
+  - `SpriteScene` groups players; `scene.destroy()` destroys them and releases unused images. Destroying one player no longer affects others.
+  - Lifecycle: `stop()` / `pause()` during loading cancel the pending autoplay; switching action releases the old image first; a player destroyed while its picture fails no longer starts loading the fallback.
+  - New grown-up page `tools/sprite-scene-lab.html` (four characters at once; not linked from the app).
+  - Decisions D81–D85.
 
 ## v0.9.2 — 2026-11-28 — Offline download only when a parent chooses it
 - **No automatic download** of pictures and voices (≈7.2 MB). Only the app itself (≈0.3 MB) is kept automatically, so it still opens without internet.

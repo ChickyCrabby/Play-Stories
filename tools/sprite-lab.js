@@ -2,7 +2,7 @@
 // Open tools/sprite-lab.html over HTTP (local server or GitHub Pages). Not linked from the app.
 // URL options: ?id=baby-bear-jump&bg=dark&overlay=1&scale=0&size=90&speed=1&motion=on&miss=sprite|static|both
 import { SpriteRegistry, EXPECTED_3_2F } from "../js/sprites/sprite-registry.js";
-import { SpritePlayer, sharedSpriteCache } from "../js/sprites/sprite-player.js";
+import { SpritePlayer, sharedSpriteCache, spriteMemoryReport } from "../js/sprites/sprite-player.js";
 
 const $ = id => document.getElementById(id);
 const params = new URLSearchParams(location.search);
@@ -185,6 +185,7 @@ function onEvent(type, d) {
     state: () => `state → ${d.state}`,
     visibility: () => d.suspended ? `clock paused (hidden=${d.hidden}, onscreen=${d.onscreen})` : "clock resumed (no time skipped)",
     preload: () => `preloaded next: ${d.id}`,
+    "preload-skipped": () => `preload ${d.id} skipped (memory budget) — retried when memory is freed`,
     "preload-error": () => `preload failed: ${d.id} (${d.message})`
   }[type];
   if (brief) log(brief());
@@ -221,7 +222,9 @@ function update() {
     ["QA status", `${i.qaStatus ?? "—"} · productionApproved: ${i.productionApproved}`],
     ["preloaded", i.preloadId ?? "—"],
     ["timer", i.timerActive ? "running" : "idle"],
-    ["cache", `${s.entries} images (${s.inUse} in use, ${s.loading} loading) · ${(s.bytes / 1048576).toFixed(1)} / ${(s.maxBytes / 1048576).toFixed(1)} MB · loads ${s.loads}, hits ${s.hits}, cancelled ${s.aborted}, evicted ${s.evicted}`]
+    ["decoded images", `${(s.decodedBytes / 1048576).toFixed(1)} MB in ${s.ready} images (${s.inUse} in use) + ${(s.reservedBytes / 1048576).toFixed(1)} MB loading · budget ${(s.maxBytes / 1048576).toFixed(1)} MB · peak ${(s.peakBytes / 1048576).toFixed(1)} MB`],
+    ["canvas memory", `${(spriteMemoryReport().canvasBytes / 1048576).toFixed(2)} MB (${i.canvas.join("×")} px, separate from the budget)`],
+    ["cache counters", `loads ${s.loads}, hits ${s.hits}, cancelled ${s.aborted}, evicted ${s.evicted}, refused ${s.refused}, preloads skipped ${s.skipped}`]
   ];
   els.diag.innerHTML = "";
   for (const [k, v] of rows) {

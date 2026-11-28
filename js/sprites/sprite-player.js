@@ -1,4 +1,4 @@
-// Play Stories – sprite player (Phase 3.3, isolated; not yet used by the story reader).
+// Play Stories – sprite player (Phase 3.3 / 3.3D, isolated; not yet used by the story reader).
 //
 // Plays one character action from a sprite sheet onto a <canvas>:
 //   • sheets are columns × rows cells (Phase 3.2F: 4 × 2 cells of 384 × 384), frames row-major 0…n-1
@@ -15,42 +15,71 @@
 //   • static type: drawn once, no timer; completion fires once
 //   • load or decode failure → the same character's static picture; if that fails too → an
 //     accessible error message. Old candidate pictures are never used.
-//   • memory: a shared, byte-bounded image cache; only the current action and one preloaded
-//     "next" action are held; everything is released on destroy(). Nothing is precached.
 //
-//   const reg = await SpriteRegistry.load();
-//   const p = new SpritePlayer(hostElement, { registry: reg, onComplete: () => … });
+// Memory (3.3D):
+//   • one shared image cache with an ENFORCED decoded-byte budget. Bytes are reserved when a load
+//     starts (estimated from the sheet size) and replaced by the real size after decoding.
+//   • images in use are never evicted; unused ones are evicted (oldest first) only when room is needed
+//   • a required load that cannot fit even after evicting every unused image is refused
+//     (→ static fallback → error message); an optional preload that does not fit is skipped and
+//     retried automatically when another player releases an image
+//   • each player holds at most one current image + one preload; switching action releases the old
+//     image first (the canvas keeps its last pixels until the new picture is drawn)
+//   • canvas backing stores are counted separately (spriteMemoryReport) and capped by maxPixelRatio
+//   • SpriteScene groups players and releases unused images when the scene is destroyed
+//
+//   const scene = new SpriteScene({ registry });
+//   const p = scene.add(hostElement, { onComplete: () => … });
 //   await p.setAction("baby-bear-jump");       // loads + plays
 //   p.preload("baby-bear-happy");              // optional: the next action the scene needs
 //   p.pause(); p.resume(); p.replay(); p.stop(); p.destroy();
+//   scene.destroy();                           // destroys its players + releases unused images
 
 /** Reference cell height in source pixels: cellSize CSS px = one 384 px cell at scale 1.0. */
 export const REF_CELL = 384;
-/** Default cache budget: 4 decoded sheets (1536×768 RGBA) + 4 static pictures (384×384) ≈ 21 MB. */
+/** Default cache budget: 4 decoded sheets (1536×768 RGBA) + 4 static pictures (384×384) ≈ 20.25 MiB. */
 export const DEFAULT_CACHE_BYTES = 4 * 1536 * 768 * 4 + 4 * 384 * 384 * 4;
 /** Longest clock step counted in one animation frame (guards against stalls / throttling). */
 const MAX_STEP_MS = 250;
 
+export class SpriteBudgetError extends Error {
+  constructor(message) { super(message); this.name = "SpriteBudgetError"; this.code = "budget"; }
+}
+
 // ---------------------------------------------------------------------------------------------
-// Image cache – shared by all players. Entries in use are never evicted; unused ones are kept
-// (least recently used first out) only while the decoded total stays within the byte budget.
+// Image cache – shared by players. "bytes" = decoded RGBA size (width × height × 4).
 // ---------------------------------------------------------------------------------------------
 export class SpriteImageCache {
   constructor(maxBytes = DEFAULT_CACHE_BYTES) {
     this.maxBytes = maxBytes;
     this.entries = new Map();        // url → { url, img, promise, state, bytes, refs, abort }
-    this.counters = { loads: 0, hits: 0, aborted: 0, evicted: 0, failed: 0 };
+    this.counters = { loads: 0, hits: 0, aborted: 0, evicted: 0, failed: 0, refused: 0, skipped: 0 };
+    this.peakBytes = 0;
+    this._waiters = new Set();
   }
 
-  /** Get (or start loading) an image. Returns { promise, release() }; call release() exactly once. */
-  acquire(url) {
+  /**
+   * Get (or start loading) an image.
+   * @param {string} url
+   * @param {object} [o] { bytes: estimated decoded size, optional: true for preloads }
+   * @returns {{ url, promise, release() } | null}  null only for an optional request that does not fit
+   */
+  acquire(url, { bytes = 0, optional = false } = {}) {
     let e = this.entries.get(url);
     if (e) {
       this.counters.hits++;
       this.entries.delete(url); this.entries.set(url, e);          // mark as recently used
     } else {
-      e = this._load(url);
+      if (!this._makeRoom(bytes)) {
+        if (optional) { this.counters.skipped++; return null; }
+        this.counters.refused++;
+        const err = new SpriteBudgetError(`memory budget: ${fmtMB(bytes)} more would exceed ${fmtMB(this.maxBytes)} (in use ${fmtMB(this.inUseBytes())})`);
+        const promise = Promise.reject(err); promise.catch(() => {});
+        return { url, promise, release() {}, refused: true };
+      }
+      e = this._load(url, bytes);
       this.entries.set(url, e);
+      this._peak();
     }
     e.refs++;
     let released = false;
@@ -65,21 +94,37 @@ export class SpriteImageCache {
           this.counters.aborted++;
           e.abort();
         }
-        this.trim();
+        if (e.refs <= 0) this._notify();                            // room may be available now
       }
     };
   }
 
-  _load(url) {
+  /** Evict unused images (oldest first) so that `extra` more bytes fit. False if they cannot. */
+  _makeRoom(extra) {
+    if (this.inUseBytes() + extra > this.maxBytes) return false;   // in-use images are never evicted
+    let total = this.bytes();
+    for (const [url, e] of this.entries) {
+      if (total + extra <= this.maxBytes) break;
+      if (e.refs > 0 || e.state !== "ready") continue;
+      this._free(url, e);
+      total -= e.bytes;
+      this.counters.evicted++;
+    }
+    return total + extra <= this.maxBytes;
+  }
+
+  _load(url, estimate) {
     this.counters.loads++;
     const img = new Image();
     img.decoding = "async";
-    const e = { url, img, state: "loading", bytes: 0, refs: 0, abort: null, promise: null };
+    const e = { url, img, state: "loading", bytes: estimate, refs: 0, abort: null, promise: null };
     e.promise = new Promise((resolve, reject) => {
       const fail = err => {
         img.onload = img.onerror = null;
         if (this.entries.get(url) === e) this.entries.delete(url);   // failed loads are never cached
         e.state = "error";
+        e.bytes = 0;
+        this._notify();
         reject(err);
       };
       e.abort = () => { img.src = ""; const a = new Error("aborted"); a.name = "AbortError"; fail(a); };
@@ -88,11 +133,11 @@ export class SpriteImageCache {
         const done = () => {
           if (e.state !== "loading") return;                          // aborted meanwhile
           e.state = "ready";
-          e.bytes = img.naturalWidth * img.naturalHeight * 4;
+          e.bytes = img.naturalWidth * img.naturalHeight * 4;        // real size replaces the estimate
+          this._peak();
           resolve(img);
-          this.trim();
         };
-        if (img.decode) img.decode().then(done, () => { this.counters.failed++; fail(new Error(`decode error: ${url}`)); });
+        if (img.decode) img.decode().then(done, () => { if (e.state === "loading") { this.counters.failed++; fail(new Error(`decode error: ${url}`)); } });
         else done();
       };
       img.onerror = () => { this.counters.failed++; fail(new Error(`load error: ${url}`)); };
@@ -102,40 +147,63 @@ export class SpriteImageCache {
     return e;
   }
 
-  /** Drop unused images (oldest first) until the decoded total fits the budget. */
-  trim(maxBytes = this.maxBytes) {
-    let total = this.bytes();
-    for (const [url, e] of this.entries) {
-      if (total <= maxBytes) break;
-      if (e.refs > 0 || e.state !== "ready") continue;
-      this._free(url, e);
-      total -= e.bytes;
-      this.counters.evicted++;
-    }
-  }
-
   _free(url, e) {
     this.entries.delete(url);
     e.img.src = "";                                                   // lets the browser drop the bitmap
     e.state = "freed";
   }
 
-  /** Remove every unused image (e.g. when leaving a story). Images in use stay. */
-  clearUnused() { this.trim(0); }
+  _peak() { this.peakBytes = Math.max(this.peakBytes, this.bytes()); }
+
+  /** Called back (once each) when room may have become available. */
+  onRoom(fn) { this._waiters.add(fn); return () => this._waiters.delete(fn); }
+  _notify() {
+    if (!this._waiters.size) return;
+    const list = [...this._waiters];
+    this._waiters.clear();
+    queueMicrotask(() => list.forEach(fn => { try { fn(); } catch (err) { console.error(err); } }));
+  }
+
+  /** Remove every unused image (scene cleanup). Images in use stay. Returns bytes released. */
+  clearUnused() {
+    let freed = 0;
+    for (const [url, e] of [...this.entries]) {
+      if (e.refs > 0 || e.state !== "ready") continue;
+      freed += e.bytes;
+      this._free(url, e);
+      this.counters.evicted++;
+    }
+    return freed;
+  }
 
   bytes() { let b = 0; for (const e of this.entries.values()) b += e.bytes; return b; }
+  inUseBytes() { let b = 0; for (const e of this.entries.values()) if (e.refs > 0) b += e.bytes; return b; }
 
   stats() {
-    let ready = 0, loading = 0, inUse = 0;
+    let ready = 0, loading = 0, inUse = 0, decoded = 0, reserved = 0, inUseB = 0, unusedB = 0;
     for (const e of this.entries.values()) {
-      if (e.state === "ready") ready++; else if (e.state === "loading") loading++;
-      if (e.refs > 0) inUse++;
+      if (e.state === "ready") { ready++; decoded += e.bytes; } else if (e.state === "loading") { loading++; reserved += e.bytes; }
+      if (e.refs > 0) { inUse++; inUseB += e.bytes; } else unusedB += e.bytes;
     }
-    return { entries: this.entries.size, ready, loading, inUse, bytes: this.bytes(), maxBytes: this.maxBytes, ...this.counters };
+    return { entries: this.entries.size, ready, loading, inUse, bytes: decoded + reserved, decodedBytes: decoded,
+             reservedBytes: reserved, inUseBytes: inUseB, unusedBytes: unusedB, maxBytes: this.maxBytes,
+             peakBytes: this.peakBytes, waiting: this._waiters.size, ...this.counters };
   }
 }
 
+const fmtMB = b => `${(b / 1048576).toFixed(1)} MB`;
+
 export const sharedSpriteCache = new SpriteImageCache();
+
+/** Every live player (for memory reports). */
+const livePlayers = new Set();
+
+/** Decoded-image memory (cache) and canvas backing-store memory, reported separately. */
+export function spriteMemoryReport(cache = sharedSpriteCache) {
+  let canvasBytes = 0, players = 0;
+  for (const p of livePlayers) { if (p.cache === cache) { canvasBytes += p.canvasBytes(); players++; } }
+  return { players, canvasBytes, decoded: cache.stats() };
+}
 
 const rafScheduler = {
   request: cb => requestAnimationFrame(cb),
@@ -143,6 +211,11 @@ const rafScheduler = {
 };
 
 const ERROR_TEXT = { en: "This picture could not be shown.", zh: "这张图片无法显示。" };
+
+/** Estimated decoded size of what a description will load. */
+const estimateBytes = d => d.type === "sprite"
+  ? d.columns * d.frameWidth * d.rows * d.frameHeight * 4
+  : (d.frameWidth || REF_CELL) * (d.frameHeight || REF_CELL) * 4;
 
 // ---------------------------------------------------------------------------------------------
 export class SpritePlayer {
@@ -155,12 +228,14 @@ export class SpritePlayer {
    *   anchorAt          [x, y] fractions of the player box where the character's anchor sits ([0.5, 0.94])
    *   applyActionScale  use the per-action suggestedScale (default true)
    *   playbackRate      clock speed (default 1)
+   *   maxPixelRatio     cap for the canvas backing store (default 2; sheets are 384 px per cell, so a
+   *                     higher ratio adds memory but no detail)
    *   reducedMotion     "auto" (device setting) | true | false
    *   pauseWhenHidden / pauseWhenOffscreen   default true
    *   overlay           draw cell box, baseline and anchor (Sprite Lab)
    *   label             accessible name (default "<character> <action>")
    *   lang              "en" | "zh" | "both" for the error text (default "both")
-   *   cache, scheduler  injectable for tests
+   *   cache, scheduler  injectable (scenes, tests)
    *   onComplete(info), onEvent(type, detail)
    */
   constructor(host, opts = {}) {
@@ -169,7 +244,7 @@ export class SpritePlayer {
     this.registry = opts.registry;
     this.opts = {
       cellSize: null, cellFraction: 0.9, anchorAt: [0.5, 0.94], applyActionScale: true, playbackRate: 1,
-      reducedMotion: "auto", pauseWhenHidden: true, pauseWhenOffscreen: true, overlay: false,
+      maxPixelRatio: 2, reducedMotion: "auto", pauseWhenHidden: true, pauseWhenOffscreen: true, overlay: false,
       label: null, lang: "both", ...opts
     };
     this.cache = opts.cache || sharedSpriteCache;
@@ -189,10 +264,13 @@ export class SpritePlayer {
     this._lastTs = null;
     this._raf = null;
     this._gen = 0;
+    this._pendingPlay = false;    // play once the current load finishes
+    this._afterLoad = "stopped";  // state after a load that will not autoplay
     this._handle = null; this._pendingHandle = null; this._preloadHandle = null; this._preloadId = null;
+    this._deferredPreload = null; this._roomOff = null;
     this._hidden = typeof document !== "undefined" && document.hidden;
     this._onscreen = true;
-    this._size = { w: 0, h: 0 };
+    this._size = {};
 
     const root = document.createElement("div");
     root.className = "sprite-player";
@@ -226,6 +304,7 @@ export class SpritePlayer {
     this._onMotion = () => this._motionChanged();
     this._mq?.addEventListener?.("change", this._onMotion);
     this._tick = this._tick.bind(this);
+    livePlayers.add(this);
   }
 
   // ---------------- events ----------------
@@ -235,6 +314,7 @@ export class SpritePlayer {
     return () => this._listeners.get(type)?.delete(fn);
   }
   _emit(type, detail = {}) {
+    if (this.state === "destroyed" && type !== "destroy") return;    // a destroyed player never reports
     for (const fn of this._listeners.get(type) || []) { try { fn(detail); } catch (e) { console.error(e); } }
     for (const fn of this._listeners.get("*") || []) { try { fn(type, detail); } catch (e) { console.error(e); } }
     try { this.opts.onEvent?.(type, detail); } catch (e) { console.error(e); }
@@ -250,6 +330,7 @@ export class SpritePlayer {
     return (this.opts.pauseWhenHidden && this._hidden) || (this.opts.pauseWhenOffscreen && !this._onscreen);
   }
   get frameCount() { return this.drawDesc?.frameCount || 0; }
+  canvasBytes() { return this.canvas.width * this.canvas.height * 4; }
 
   info() {
     const d = this.drawDesc, r = this.desc;
@@ -265,27 +346,31 @@ export class SpritePlayer {
       qaStatus: r?.qaStatus ?? null, productionApproved: r?.productionApproved ?? false,
       completions: this.completions, reducedMotion: this.reducedMotion, suspended: this.suspended,
       hidden: this._hidden, onscreen: this._onscreen, error: this.lastError,
-      preloadId: this._preloadId, timerActive: this._raf !== null
+      preloadId: this._preloadId, preloadDeferred: this._deferredPreload, timerActive: this._raf !== null,
+      pendingPlay: this._pendingPlay, canvasBytes: this.canvasBytes(), canvas: [this.canvas.width, this.canvas.height]
     };
   }
 
   // ---------------- loading ----------------
   /**
-   * Switch to an action. Cancels the previous animation and any load still in progress.
-   * Resolves with info() once the picture (or its fallback, or the error) is showing.
+   * Switch to an action. Cancels the previous animation, any load still in progress and any
+   * pending autoplay. Resolves with info() once the picture (or fallback, or error) is showing.
    */
   async setAction(id, { autoplay = true } = {}) {
     if (this.state === "destroyed") return null;
     const gen = ++this._gen;
     this._cancelTick();
-    const oldPending = this._pendingHandle;
-    this._pendingHandle = null;
+    this._pendingPlay = autoplay;
+    this._afterLoad = "stopped";
     this.lastError = null;
+    // Let go of the previous picture and of any stale load now: the canvas keeps its last pixels,
+    // and the cache may reuse that memory for the new picture (it stays cached while unused).
+    this._releasePending();
+    this._releaseCurrent();
     let desc;
     try {
       desc = this.registry.resolve(id);
     } catch (e) {
-      oldPending?.release();
       this.desc = { requestedId: id, id: null, chain: [id] };
       this._showError({ stage: "resolve", message: e.message });
       return this.info();
@@ -293,18 +378,17 @@ export class SpritePlayer {
     this.desc = desc;
     this.state = "loading";
     this._emit("resolve", { requestedId: id, resolvedId: desc.id, type: desc.type, chain: desc.chain });
-    // Take the new picture first, THEN let go of the stale load / preload, so a picture that
-    // was already loading for the same file is reused instead of being cancelled and restarted.
+    // the preloaded image for this action becomes the current one (take it before releasing it)
     const loading = this._load(desc, "primary", gen);
-    oldPending?.release();
-    if (this._preloadId === id) this._releasePreload();               // it becomes the current one
+    if (this._preloadId === id) this._releasePreload();
 
     let got = await loading;
-    if (got === STALE) return this.info();
+    // STALE, or replaced / destroyed while the error was being reported: start nothing new
+    if (got === STALE || gen !== this._gen) return this.info();
     let usingFallback = false;
     if (!got && desc.fallback) {
       got = await this._load(desc.fallback, "fallback", gen);
-      if (got === STALE) return this.info();
+      if (got === STALE || gen !== this._gen) return this.info();
       usingFallback = !!got;
       if (got) this._emit("fallback", { requestedId: id, file: desc.fallback.file });
     }
@@ -312,8 +396,6 @@ export class SpritePlayer {
       this._showError({ stage: desc.fallback ? "fallback" : "primary", message: this.lastError?.message || "load failed" });
       return this.info();
     }
-    // swap in the new picture; let go of the old one
-    if (this._handle && this._handle !== got.handle) this._handle.release();
     this._handle = got.handle;
     this.img = got.img;
     this.drawDesc = got.desc;
@@ -326,12 +408,13 @@ export class SpritePlayer {
     this._measure();
     this._render(0);
     this._emit("load", { requestedId: id, resolvedId: desc.id, file: got.desc.file, usingFallback });
-    if (autoplay) this.play(); else this.state = "stopped";
+    if (this._pendingPlay) { this._pendingPlay = false; this.play(); }
+    else { this.state = this._afterLoad; this._emit("state", { state: this.state }); }
     return this.info();
   }
 
   async _load(d, stage, gen) {
-    const handle = this.cache.acquire(d.url);
+    const handle = this.cache.acquire(d.url, { bytes: estimateBytes(d) });
     this._pendingHandle = handle;
     try {
       const img = await handle.promise;
@@ -343,14 +426,14 @@ export class SpritePlayer {
           throw new Error(`unexpected size ${w}×${h} (expected ${d.columns * d.frameWidth}×${d.rows * d.frameHeight})`);
         }
       } else {
-        desc = { ...d, frameWidth: w, frameHeight: h, totalMs: 0 };
+        desc = { ...d, frameWidth: w, frameHeight: h };
         if (!desc.anchorPx) desc.anchorPx = [w / 2, h];
       }
       return { img, handle, desc: { ...desc, totalMs: (desc.durations || []).reduce((s, x) => s + x, 0) } };
     } catch (e) {
       handle.release();
       if (gen !== this._gen) return STALE;
-      this.lastError = { stage, url: d.url, file: d.file, message: e.message };
+      this.lastError = { stage, url: d.url, file: d.file, message: e.message, code: e.code || null };
       this._emit("error", this.lastError);
       return null;
     } finally {
@@ -358,26 +441,45 @@ export class SpritePlayer {
     }
   }
 
-  /** Warm the cache for the action the scene needs next (only one is kept). */
+  /**
+   * Warm the cache for the action the scene needs next (one per player). Optional: if it would
+   * exceed the memory budget it is skipped, and retried when another player frees an image.
+   */
   preload(id) {
     if (this.state === "destroyed" || !id || id === this._preloadId || id === this.desc?.requestedId) return;
     this._releasePreload();
     let d;
     try { d = this.registry.resolve(id); } catch (e) { this._emit("preload-error", { id, message: e.message }); return; }
-    const h = this.cache.acquire(d.url);
+    const h = this.cache.acquire(d.url, { bytes: estimateBytes(d), optional: true });
+    if (!h) {
+      this._deferredPreload = id;
+      this._roomOff = this.cache.onRoom(() => {
+        this._roomOff = null;
+        if (this.state === "destroyed" || this._deferredPreload !== id) return;
+        this._deferredPreload = null;
+        this.preload(id);
+      });
+      this._emit("preload-skipped", { id, reason: "budget", deferred: true });
+      return;
+    }
     this._preloadHandle = h; this._preloadId = id;
-    h.promise.then(() => this._emit("preload", { id }),
+    h.promise.then(() => { if (this._preloadHandle === h) this._emit("preload", { id }); },
       e => { if (this._preloadHandle === h) this._emit("preload-error", { id, message: e.message }); });
   }
 
   _releasePending() { this._pendingHandle?.release(); this._pendingHandle = null; }
-  _releasePreload() { this._preloadHandle?.release(); this._preloadHandle = null; this._preloadId = null; }
+  _releaseCurrent() { this._handle?.release(); this._handle = null; this.img = null; }
+  _releasePreload() {
+    this._preloadHandle?.release(); this._preloadHandle = null; this._preloadId = null;
+    this._roomOff?.(); this._roomOff = null; this._deferredPreload = null;
+  }
 
   _showError(err) {
     this.lastError = this.lastError || err;
     this._cancelTick();
-    if (this._handle) { this._handle.release(); this._handle = null; }
-    this.img = null; this.drawDesc = null; this.frame = -1;
+    this._pendingPlay = false;
+    this._releaseCurrent();
+    this.drawDesc = null; this.frame = -1;
     this._clear();
     this.state = "error";
     const t = this.opts.lang === "en" ? ERROR_TEXT.en : this.opts.lang === "zh" ? ERROR_TEXT.zh : `${ERROR_TEXT.en} ${ERROR_TEXT.zh}`;
@@ -395,7 +497,8 @@ export class SpritePlayer {
 
   // ---------------- playback ----------------
   play() {
-    if (!this.img || ["destroyed", "error", "loading"].includes(this.state)) return;
+    if (this.state === "loading") { this._pendingPlay = true; return; }
+    if (!this.img || ["destroyed", "error"].includes(this.state)) return;
     if (this.state === "complete" || this.state === "still") return this.replay();
     const d = this.drawDesc;
     if (d.type === "static" || d.frameCount <= 1) {                    // one picture, no timer
@@ -410,6 +513,7 @@ export class SpritePlayer {
   }
 
   pause() {
+    if (this.state === "loading") { this._pendingPlay = false; this._afterLoad = "paused"; return; }
     if (this.state !== "playing") return;
     this._cancelTick();
     this.state = "paused";
@@ -417,6 +521,7 @@ export class SpritePlayer {
   }
 
   resume() {
+    if (this.state === "loading") { this._pendingPlay = true; return; }
     if (this.state !== "paused") return;
     if (this.reducedMotion) return this._showStill();
     this.state = "playing";
@@ -426,7 +531,8 @@ export class SpritePlayer {
   }
 
   replay() {
-    if (!this.img || ["destroyed", "error", "loading"].includes(this.state)) return;
+    if (this.state === "loading") { this._pendingPlay = true; return; }
+    if (!this.img || ["destroyed", "error"].includes(this.state)) return;
     this._cancelTick();
     this.elapsed = 0; this.frame = -1; this._completedRun = false;
     this.state = "ready";
@@ -434,8 +540,10 @@ export class SpritePlayer {
     this.play();
   }
 
+  /** Stop and show frame 0. While loading: cancels the pending autoplay (the picture still appears, stopped). */
   stop() {
-    if (!this.img || ["destroyed", "error", "loading"].includes(this.state)) return;
+    if (this.state === "loading") { this._pendingPlay = false; this._afterLoad = "stopped"; this._emit("state", { state: "loading", autoplay: false }); return; }
+    if (!this.img || ["destroyed", "error"].includes(this.state)) return;
     this._cancelTick();
     this.elapsed = 0; this._completedRun = false;
     this.state = "stopped";
@@ -446,14 +554,14 @@ export class SpritePlayer {
   /** Show frame i and pause (frame stepping). */
   seekFrame(i) {
     const d = this.drawDesc;
-    if (!d || !this.img) return;
+    if (!d || !this.img || this.state === "destroyed") return;
     if (this.state === "playing") this.pause();
     const n = d.frameCount;
     i = ((i % n) + n) % n;
     let t = 0;
     for (let k = 0; k < i; k++) t += d.durations[k];
     this.elapsed = t;
-    if (this.state !== "paused") this.state = "paused";
+    this.state = "paused";
     this._render(i);
   }
   step(delta = 1) { this.seekFrame((this.frame < 0 ? 0 : this.frame) + delta); }
@@ -500,6 +608,7 @@ export class SpritePlayer {
 
   _finish() {
     this._cancelTick();
+    if (this.state === "destroyed") return;
     this.state = "complete";
     this._emit("state", { state: this.state });
     if (this._completedRun) return;
@@ -527,6 +636,7 @@ export class SpritePlayer {
   }
 
   _suspendChanged() {
+    if (this.state === "destroyed") return;
     this._emit("visibility", { hidden: this._hidden, onscreen: this._onscreen, suspended: this.suspended });
     if (this.suspended) { this._cancelTick(); return; }
     this._lastTs = null;                     // do not count the time spent hidden / offscreen
@@ -534,15 +644,16 @@ export class SpritePlayer {
   }
 
   _motionChanged() {
-    if (!this.img) return;
+    if (!this.img || this.state === "destroyed") return;
     if (this.reducedMotion && this.state === "playing") this._showStill();
     else if (!this.reducedMotion && this.state === "still") this.replay();
   }
 
   // ---------------- drawing ----------------
   _measure() {
+    if (this.state === "destroyed") return;
     const r = this.root.getBoundingClientRect();
-    const dpr = Math.max(1, window.devicePixelRatio || 1);
+    const dpr = Math.min(Math.max(1, window.devicePixelRatio || 1), Math.max(1, this.opts.maxPixelRatio || 1));
     const w = Math.max(1, Math.round(r.width * dpr)), h = Math.max(1, Math.round(r.height * dpr));
     this._size = { cssW: r.width, cssH: r.height, dpr };
     if (this.canvas.width !== w || this.canvas.height !== h) { this.canvas.width = w; this.canvas.height = h; }
@@ -568,7 +679,7 @@ export class SpritePlayer {
 
   _render(i) {
     const d = this.drawDesc, img = this.img;
-    if (!d || !img) return;
+    if (!d || !img || this.state === "destroyed") return;
     if (!this._size.cssW) this._measure();
     const { dpr } = this._size;
     const ctx = this.ctx;
@@ -606,22 +717,60 @@ export class SpritePlayer {
   }
 
   // ---------------- teardown ----------------
+  /** Release everything this player holds. Other players (and their images) are not affected. */
   destroy() {
     if (this.state === "destroyed") return;
     this._gen++;                                                        // ignore loads still in flight
     this._cancelTick();
+    this._pendingPlay = false;
     this._releasePending();
     this._releasePreload();
-    if (this._handle) { this._handle.release(); this._handle = null; }
+    this._releaseCurrent();
     document.removeEventListener("visibilitychange", this._onVisibility);
     this._mq?.removeEventListener?.("change", this._onMotion);
     this._io?.disconnect(); this._ro?.disconnect();
-    this.img = null; this.drawDesc = null;
+    this.drawDesc = null;
     this.canvas.width = 0; this.canvas.height = 0;                     // frees the canvas memory (iOS)
     this.root.remove();
     this.state = "destroyed";
+    livePlayers.delete(this);
     this._emit("destroy", {});
     this._listeners.clear();
+  }
+}
+
+// ---------------------------------------------------------------------------------------------
+/**
+ * A group of players that belong to one screen (e.g. a story page with four characters).
+ * destroy() destroys every player and then releases the cache's unused images.
+ */
+export class SpriteScene {
+  constructor({ registry, cache = sharedSpriteCache, ...defaults } = {}) {
+    if (!registry) throw new Error("SpriteScene needs a registry");
+    this.registry = registry; this.cache = cache; this.defaults = defaults;
+    this.players = new Set();
+    this.destroyed = false;
+  }
+  add(host, opts = {}) {
+    if (this.destroyed) throw new Error("scene destroyed");
+    const p = new SpritePlayer(host, { registry: this.registry, cache: this.cache, ...this.defaults, ...opts });
+    this.players.add(p);
+    p.on("destroy", () => this.players.delete(p));
+    return p;
+  }
+  /** Decoded memory (whole cache) and the canvas memory of this scene's players. */
+  memory() {
+    let canvasBytes = 0;
+    for (const p of this.players) canvasBytes += p.canvasBytes();
+    return { players: this.players.size, canvasBytes, decoded: this.cache.stats() };
+  }
+  /** Destroy all players, then release every unused cached image. Returns { released, after }. */
+  destroy() {
+    for (const p of [...this.players]) p.destroy();
+    this.players.clear();
+    this.destroyed = true;
+    const released = this.cache.clearUnused();
+    return { released, after: this.memory() };
   }
 }
 

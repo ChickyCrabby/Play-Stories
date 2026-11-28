@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Play Stories · Sprite Scene Lab — four characters (for grown-ups)</title>
+<link rel="icon" href="../assets/icons/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../css/sprites/sprite-player.css">
+<style>
+  :root { --bg: #FFF8F0; --ink: #4A3F63; --ink-soft: #6E6488; --pink: #FFD6E0; --lilac: #E6DEFF; --butter: #FFF1B8;
+          --mint: #D6F2DC; --sky: #D9ECFF; --coral: #FFC9CF; --tap: 44px; }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.45 system-ui, -apple-system, "PingFang SC", sans-serif;
+         padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
+  header { padding: 12px 16px; background: var(--pink); }
+  h1 { margin: 0; font-size: 20px; }
+  header p { margin: 4px 0 0; font-size: 13px; color: var(--ink-soft); }
+  header a { color: var(--ink); font-weight: 700; }
+  .banner { margin-top: 8px; padding: 6px 10px; border-radius: 10px; background: var(--butter); font-weight: 600; font-size: 13px; }
+  main { padding: 12px 16px 32px; display: grid; gap: 12px; grid-template-columns: minmax(0, 1fr); }
+  main > * { min-width: 0; }
+  .bar select { flex: 1 1 160px; min-width: 0; text-overflow: ellipsis; }
+  .bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 10px; border-radius: 14px; background: #fff; }
+  button, select { min-height: var(--tap); min-width: var(--tap); border: 0; border-radius: 12px; font: inherit; color: var(--ink); }
+  button { padding: 0 12px; background: var(--lilac); font-weight: 700; touch-action: manipulation; cursor: pointer; }
+  button.go { background: var(--mint); } button.danger { background: var(--coral); }
+  select { padding: 0 8px; background: var(--sky); max-width: 100%; min-width: 0; }
+  button:focus-visible, select:focus-visible { outline: 3px solid #5B8DEF; outline-offset: 2px; }
+  .toggle { display: inline-flex; align-items: center; gap: 6px; min-height: var(--tap); padding: 0 10px; border-radius: 12px; background: var(--bg); }
+  .toggle input { width: 22px; height: 22px; margin: 0; }
+  .grid { display: grid; gap: 10px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  @media (min-width: 1000px), (orientation: landscape) and (min-width: 700px) { .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  .card { min-width: 0; display: grid; gap: 6px; padding: 8px; border-radius: 16px; background: #fff; }
+  .card h2 { margin: 0; font-size: 14px; }
+  .stage { position: relative; width: 100%; aspect-ratio: 3 / 4; border-radius: 12px; overflow: hidden; background: #fff; }
+  @media (orientation: landscape) and (max-height: 500px) { .stage { aspect-ratio: 1 / 1; } }
+  .bg-light .stage { background: #fff; } .bg-dark .stage { background: #1E1B2E; } .bg-magenta .stage { background: #FF00C8; }
+  .bg-scene .stage { background: linear-gradient(#D9ECFF 0 70%, #CFEBC4 70% 100%); }
+  .card .row { display: flex; flex-wrap: wrap; gap: 6px; }
+  .card .row button { flex: 1 1 auto; padding: 0 6px; }
+  .card select { width: 100%; }
+  .status { font: 12px/1.4 ui-monospace, Menlo, monospace; min-height: 3.6em; word-break: break-word; }
+  .status.err { color: #A0222E; }
+  .mem { display: grid; grid-template-columns: max-content 1fr; gap: 2px 12px; padding: 10px; border-radius: 14px; background: #fff; font-size: 13px; }
+  .mem dt { color: var(--ink-soft); } .mem dd { margin: 0; font-family: ui-monospace, Menlo, monospace; word-break: break-word; }
+  .meter { height: 12px; border-radius: 6px; background: #eee; overflow: hidden; display: flex; }
+  .meter span { display: block; height: 100%; }
+  #log { margin: 0; max-height: 200px; overflow: auto; padding: 10px; border-radius: 14px; background: #fff; font: 12px/1.45 ui-monospace, Menlo, monospace; white-space: pre-wrap; }
+</style>
+</head>
+<body class="bg-scene">
+<header>
+  <h1>Sprite Scene Lab · 四个角色同时测试</h1>
+  <p>For grown-ups: four characters playing at once, memory and lifecycle checks. Not linked from the app. · <a href="sprite-lab.html">Single-action Sprite Lab</a></p>
+  <p class="banner">All pictures are candidates — productionApproved: false · 全部为候选素材，未批准上线</p>
+</header>
+<main>
+  <div class="bar" role="group" aria-label="Scene controls">
+    <button class="go" id="all-play">▶ Play all</button>
+    <button id="all-pause">⏸ Pause all</button>
+    <button id="all-replay">↻ Replay all</button>
+    <button id="all-switch">🔀 Switch all</button>
+    <button id="all-rapid">Rapid ×20 each</button>
+    <button id="all-preload">Preload next (all)</button>
+    <button class="danger" id="scene-destroy">Destroy scene</button>
+    <button id="scene-create">Create scene</button>
+  </div>
+  <div class="bar" role="group" aria-label="View">
+    <label for="bg">Background</label>
+    <select id="bg"><option value="scene">Scene</option><option value="light">Light</option><option value="dark">Dark</option><option value="magenta">Magenta</option></select>
+    <label for="budget">Memory budget</label>
+    <select id="budget">
+      <option value="10616832">10.1 MB (2 sheets + 2 statics) — stress</option>
+      <option value="21233664" selected>20.2 MB (default: 4 sheets + 4 statics)</option>
+      <option value="40108032">38.3 MB (8 sheets + 4 statics)</option>
+    </select>
+    <label class="toggle"><input type="checkbox" id="overlay"> Anchor overlay</label>
+  </div>
+  <div class="grid" id="grid"></div>
+  <dl class="mem" id="mem" aria-live="off"></dl>
+  <pre id="log"></pre>
+</main>
+<script type="module" src="./sprite-scene-lab.js"></script>
+</body>
+</html>
