@@ -4,15 +4,15 @@
 // • Optional subtitles: follow language, English, 中文, both, or off.
 // • Real full-screen where the browser allows it (iPad, Android, desktop); everywhere else a
 //   simulated full-screen layout (iPhone Safari). "Add to Home Screen" gives the cleanest view.
-import { T, t, esc, activeLangs, HTML_LANG, getMode } from "./i18n.js";
-import { getPrefs, setPref, setProgress } from "./storage.js";
-import { audio } from "./audio.js";
-import { sfx } from "./sfx.js";
-import { icons } from "./icons.js";
-import { getStory, langSwitcher, navigate } from "./app.js";
-import { notFoundView } from "./views.js";
-import { SceneAnimator, loadSVG, makeSVG } from "./animation.js";
-import { clipsFor, preloadPage, sceneText } from "./story-helpers.js";
+import { T, t, esc, activeLangs, HTML_LANG, getMode } from "./i18n.js?v=0.7.0";
+import { getPrefs, setPref, setProgress } from "./storage.js?v=0.7.0";
+import { audio } from "./audio.js?v=0.7.0";
+import { sfx } from "./sfx.js?v=0.7.0";
+import { icons } from "./icons.js?v=0.7.0";
+import { getStory, langSwitcher, navigate } from "./app.js?v=0.7.0";
+import { notFoundView } from "./views.js?v=0.7.0";
+import { SceneAnimator, loadSVG, makeSVG } from "./animation.js?v=0.7.0";
+import { clipsFor, preloadPage, sceneText } from "./story-helpers.js?v=0.7.0";
 
 const HIDE_AFTER_MS = 3000;
 const TURN_DELAY_MS = 1800;

@@ -10,7 +10,7 @@
       },
       "durationMin": 4,
       "pages": 8,
-      "cover": "assets/images/three-little-pigs/cover.webp",
+      "cover": "covers/three-little-pigs",
       "color": "#FFD6E0",
       "file": "data/stories/three-little-pigs.json"
     },

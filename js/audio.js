@@ -7,7 +7,8 @@
 // • Publishes a timeline (start / pause / resume / end / stop per sentence) for text highlighting
 //   and animation sync.
 // • Mobile browsers only allow sound after a tap: unlock() runs on the first touch.
-import { sfx } from "./sfx.js";
+import { ver } from "./version.js?v=0.7.0";
+import { sfx } from "./sfx.js?v=0.7.0";
 
 const SILENT_WAV = "data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=";
 const PLAYABLE = new Set(["draft", "review", "approved"]);
@@ -113,7 +114,7 @@ class AudioManager {
       if (!this.hasFile(src) || this._preloaded.has(src)) continue;
       const a = new Audio();
       a.preload = "auto";
-      a.src = src;
+      a.src = ver(src);
       this._preloaded.set(src, a);
       if (this._preloaded.size > 16) this._preloaded.delete(this._preloaded.keys().next().value);
     }
@@ -234,7 +235,7 @@ class AudioManager {
       this._fileDone = done;
       el.onended = done;
       el.onerror = done;
-      el.src = src;
+      el.src = ver(src);
       el.playbackRate = RATE[this.speed] || 1;
       if ("preservesPitch" in el) el.preservesPitch = true;
       const p = el.play();

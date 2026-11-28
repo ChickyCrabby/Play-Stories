@@ -13,8 +13,9 @@
 //
 // Cue timing inside its sentence (each language separately):
 //   1. recorded MP3 + `at` seconds   2. device-voice word boundary   3. word position × sentence length
-import { audio } from "./audio.js";
-import { sfx } from "./sfx.js";
+import { ver } from "./version.js?v=0.7.0";
+import { audio } from "./audio.js?v=0.7.0";
+import { sfx } from "./sfx.js?v=0.7.0";
 
 export const ANIM_LEVELS = ["off", "gentle", "interactive"];
 
@@ -303,7 +304,7 @@ export class SceneAnimator {
 const svgCache = new Map();
 export function loadSVG(url) {
   if (!svgCache.has(url)) {
-    svgCache.set(url, fetch(url).then(r => { if (!r.ok) throw new Error(r.status); return r.text(); })
+    svgCache.set(url, fetch(ver(url)).then(r => { if (!r.ok) throw new Error(r.status); return r.text(); })
       .catch(e => { svgCache.delete(url); throw e; }));
   }
   return svgCache.get(url);

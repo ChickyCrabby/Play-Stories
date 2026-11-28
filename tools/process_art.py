@@ -56,6 +56,63 @@ def remove_white(im, thresh=236, soft=38, floor=0.80):
     return Image.fromarray(out.astype(np.uint8), "RGBA")
 
 
+# ---------------------------------------------------------------- v0.7: clean feet
+# The v0.5 remove_white() also removed a "pale floor" band; on iPhone that showed holes in the
+# pigs' pink legs, white patches between the legs and a beige floor shadow. clean_cutout():
+#   * removes pure white, including enclosed white gaps between legs,
+#   * removes the floor shadow only by growing it from the background through warm beige
+#     (green clearly above blue - pig pink has green ~= blue, so legs are never touched),
+#   * removes pale slivers next to the background and tiny specks, un-mixes white from the rim.
+# Wolf: narrower band and colour test, because his cream paws are shadow-coloured.
+CLEAN = {"pig": {}, "wolf": {"band": .965, "gb_max": 30, "mn_min": 165, "pale_sat": 12}}
+
+def clean_cutout(im, band=0.94, gb_max=48, mn_min=150, pale_sat=34):
+    if np.asarray(im)[..., 3].min() < 250:
+        return im
+    a = np.asarray(im.convert("RGB")).astype(np.int16)
+    H, W = a.shape[:2]
+    r, g, b = a[..., 0], a[..., 1], a[..., 2]
+    mn, mx = a.min(axis=2), a.max(axis=2)
+    white = (mn > 236) & (mx - mn < 16)
+    lab, n = ndimage.label(white)
+    edge = set(np.unique(np.concatenate([lab[0], lab[-1], lab[:, 0], lab[:, -1]]))) - {0}
+    sizes = ndimage.sum(white, lab, range(1, n + 1))
+    content = ~white
+    ys = np.where(content.any(axis=1))[0]
+    top, bot = ys.min(), ys.max()
+    yb = top + (bot - top) * band
+    # enclosed white gaps (between legs / arms) in the lower part
+    cy = ndimage.center_of_mass(white, lab, range(1, n + 1))
+    keep_bg = [i + 1 for i in range(n) if (i + 1) in edge or (sizes[i] > 150 and cy[i][0] > top + (bot - top) * .80)]
+    bg = np.isin(lab, keep_bg)
+    # floor shadow: warm beige (green clearly above blue; pig pink has green ~= blue), grown from the background
+    rows = np.arange(H)[:, None] >= yb
+    shadow_c = rows & (mn >= mn_min) & (g - b >= 7) & (g - b <= gb_max) & (r - g >= 4) & (r - b <= 95)
+    grown = ndimage.binary_propagation(bg & rows, mask=shadow_c | (bg & rows))
+    bg |= grown
+    # pale slivers left between the legs (near-white, touching the background) in the lower part
+    low = np.arange(H)[:, None] >= top + (bot - top) * .75
+    pale = low & (mn > 222) & (mx - mn < pale_sat)
+    bg |= ndimage.binary_propagation(bg & low, mask=pale | (bg & low))
+    bg = ndimage.binary_opening(bg, iterations=1) | (bg & white)
+    # drop specks: keep only foreground pieces bigger than 0.2 % of the largest
+    flab, fn = ndimage.label(~bg)
+    if fn > 1:
+        fs = ndimage.sum(~bg, flab, range(1, fn + 1))
+        bg |= ~np.isin(flab, [i + 1 for i, v in enumerate(fs) if v >= fs.max() * .002])
+    fg = ~bg
+    # soft edge: alpha from distance + white unmixing on the rim
+    alpha = ndimage.gaussian_filter(fg.astype(np.float32), 0.8)
+    alpha = np.clip((alpha - 0.15) / 0.7, 0, 1)
+    out = a.astype(np.float32)
+    rim = (alpha > 0) & (alpha < 1)
+    near_white_rim = rim & ndimage.binary_dilation(bg & white, iterations=2)
+    av = alpha[near_white_rim][:, None]
+    out[near_white_rim] = np.clip((out[near_white_rim] - (1 - av) * 255) / np.maximum(av, .2), 0, 255)
+    res = np.dstack([out, alpha * 255]).astype(np.uint8)
+    return Image.fromarray(res, "RGBA")
+
+
 def bbox(*ims, pad=6):
     boxes = [im.getchannel("A").point(lambda v: 255 if v > 12 else 0).getbbox() for im in ims]
     x0 = min(b[0] for b in boxes) - pad
@@ -284,6 +341,42 @@ def rainbow_band(out):
     print("  rainbow box (in the 4:3 background):", box, "of", bg.size)
 
 
+
+def round4():
+    """v0.7: re-cut every character from the white-background originals with clean_cutout().
+    The left/right crop (and so the on-page scale) stays as before; only the bottom changes."""
+    chars = OUT / "raster" / "characters"
+    items = OUT / "items"
+    for name in ("pig-yellow-front", "pig-green-front", "pig-blue-front"):
+        src = rgba(SRC / f"{name}.png")
+        old = bbox(remove_white(src))
+        new_im = clean_cutout(src, **CLEAN["pig"])
+        nb = bbox(new_im)
+        box = (old[0], old[1], old[2], nb[3])
+        crop_blink(new_im, box, chars, name, 560)
+        save(new_im.crop(box), items / f"{name.replace('-front', '')}.webp", max_w=420)
+    sheet_old = remove_white(rgba(SRC / "wolf-sheet.png"))
+    sheet = clean_cutout(rgba(SRC / "wolf-sheet.png"), **CLEAN["wolf"])
+    closed = clean_cutout(rgba(SRC / "wolf-sheet-eyes-closed.png"), **CLEAN["wolf"])
+    for (sx, ex), name in zip(split_sheet(sheet_old), ["wolf-front", "wolf-34", "wolf-blow"]):
+        part_old = sheet_old.crop((sx, 0, ex, sheet_old.height))
+        part = sheet.crop((sx, 0, ex, sheet.height))
+        ob, nb = bbox(part_old, closed.crop((sx, 0, ex, closed.height))), bbox(part)
+        box = (sx + ob[0], ob[1], sx + ob[2], nb[3])
+        crop_blink(sheet, box, chars, name, 480, region=(.1, .1, .95, .4), variant=closed)
+        if name == "wolf-front":
+            save(sheet.crop(box), items / "wolf.webp", max_w=480)
+
+
+def crop_blink(im, box, out_dir, name, max_w, region=(.2, .22, .8, .48), variant=None):
+    """Like char_with_blink(), with an explicit crop box."""
+    b = im.crop(box)
+    r = (int(b.width * region[0]), int(b.height * region[1]), int(b.width * region[2]), int(b.height * region[3]))
+    blink = face_overlay(b, variant.crop(box), region=r) if variant is not None else drawn_blink(b, r)
+    save(b, out_dir / f"{name}.webp", max_w=max_w)
+    save(blink, out_dir / f"{name}-blink.webp", max_w=max_w)
+
+
 if __name__ == "__main__":
     import sys
-    round3() if "round3" in sys.argv else main()
+    {"round3": round3, "round4": round4}.get(sys.argv[1] if len(sys.argv) > 1 else "", main)()

@@ -82,7 +82,7 @@
 .choice.big { width: 100%; aspect-ratio: 1; padding: 12px; }
 .choice.big .num { font-size: 56px; }
 .choice.big .num-dots i { width: 16px; height: 16px; }
-.learn-picture, .learn-scene { width: min(100%, 520px); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); }
+.learn-picture, .learn-scene { width: min(100%, 640px, calc((100dvh - 330px) * 4 / 3)); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); }
 .learn-scene { position: relative; aspect-ratio: 4 / 3; margin: 0; }
 .learn-show { display: flex; align-items: center; gap: 12px; }
 .learn-show img { width: 130px; height: 130px; object-fit: contain; border-radius: 22px; background: #fff; box-shadow: var(--shadow); padding: 8px; }
@@ -159,3 +159,10 @@ html.in-cinema, html.in-cinema body { background: #1F1A2E; overflow: hidden; }
   .cin-btn { width: 52px; height: 52px; } .cin-btn.big { width: 64px; height: 64px; }
   .cin-top, .cin-bottom { padding-top: calc(6px + var(--safe-t)); padding-bottom: calc(8px + var(--safe-b)); }
 }
+
+/* v0.7: the story's characters on the games' completion screen */
+.learn-cast { display: flex; justify-content: center; align-items: flex-end; gap: clamp(4px, 2vw, 18px); margin: 4px 0 14px; }
+.learn-cast .cast { width: clamp(64px, 15vw, 120px); animation: castHop 1.4s ease-in-out both; animation-delay: calc(var(--i) * .18s + .3s); }
+.learn-cast img { width: 100%; height: auto; display: block; }
+@keyframes castHop { 0%, 100% { transform: translateY(0); } 40% { transform: translateY(-12px); } }
+@media (prefers-reduced-motion: reduce) { .learn-cast .cast { animation: none; } }

@@ -1,13 +1,14 @@
 // Play Stories – Read & Play page activities (count, find, build, tap-repeat, choose, tap-all).
 // Gentle by design: spoken instructions, big targets, unlimited retries, no timers, no "wrong" sounds.
-import { activeLangs, esc, L, T, HTML_LANG } from "./i18n.js";
-import { audio } from "./audio.js";
-import { sfx } from "./sfx.js";
-import { icons } from "./icons.js";
+import { ver } from "./version.js?v=0.7.0";
+import { activeLangs, esc, L, T, HTML_LANG } from "./i18n.js?v=0.7.0";
+import { audio } from "./audio.js?v=0.7.0";
+import { sfx } from "./sfx.js?v=0.7.0";
+import { icons } from "./icons.js?v=0.7.0";
 
 let phrases = null;
 export async function loadPhrases() {
-  if (!phrases) phrases = fetch("data/phrases.json").then(r => r.json()).then(d => Object.fromEntries(d.phrases.map(p => [p.id, p.text]))).catch(() => ({}));
+  if (!phrases) phrases = fetch(ver("data/phrases.json")).then(r => r.json()).then(d => Object.fromEntries(d.phrases.map(p => [p.id, p.text]))).catch(() => ({}));
   return phrases;
 }
 
@@ -28,7 +29,7 @@ export async function encourage(ok) {
 
 /** Image for a choice item (pig, house, prop) – plain <img>, cached by the browser. */
 export const itemImg = (story, id) =>
-  `<img src="${story.items[id]}" alt="${esc(activeLangs().map(l => story.items_label?.[id]?.[l] || id).join(" · "))}" draggable="false">`;
+  `<img src="${ver(story.items[id])}" alt="${esc(activeLangs().map(l => story.items_label?.[id]?.[l] || id).join(" · "))}" draggable="false">`;
 
 export const numberCard = n =>
   `<span class="num-dots" aria-hidden="true">${"<i></i>".repeat(n)}</span><span class="num">${n}</span>`;

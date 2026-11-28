@@ -1,0 +1,131 @@
+{
+  "version": "0.7.0",
+  "note": "Single source of truth for approved artwork. Story scenes, games, picture choices and covers refer to entries here by path, e.g. \"characters/pig-yellow/front\". Originals: art-source/; processing: tools/process_art.py. Character sheet: yellow straw sun hat with pink bow + yellow overalls; green knitted beanie with pom-pom + green overalls; blue cap with short peak + blue overalls; lilac-grey wolf with purple scarf, friendly, no teeth.",
+  "characters": {
+    "pig-yellow": {
+      "label": {
+        "en": "pig in the yellow hat",
+        "zh": "戴黄帽子的小猪"
+      },
+      "front": {
+        "src": "assets/images/three-little-pigs/raster/characters/pig-yellow-front.webp",
+        "blink": "assets/images/three-little-pigs/raster/characters/pig-yellow-front-blink.webp"
+      },
+      "wave": {
+        "src": "assets/images/three-little-pigs/raster/characters/pig-yellow-wave.webp",
+        "blink": "assets/images/three-little-pigs/raster/characters/pig-yellow-wave-blink.webp"
+      },
+      "card": {
+        "src": "assets/images/three-little-pigs/items/pig-yellow.webp"
+      }
+    },
+    "pig-green": {
+      "label": {
+        "en": "pig in the green hat",
+        "zh": "戴绿帽子的小猪"
+      },
+      "front": {
+        "src": "assets/images/three-little-pigs/raster/characters/pig-green-front.webp",
+        "blink": "assets/images/three-little-pigs/raster/characters/pig-green-front-blink.webp"
+      },
+      "wave": {
+        "src": "assets/images/three-little-pigs/raster/characters/pig-green-wave.webp",
+        "blink": "assets/images/three-little-pigs/raster/characters/pig-green-wave-blink.webp"
+      },
+      "card": {
+        "src": "assets/images/three-little-pigs/items/pig-green.webp"
+      }
+    },
+    "pig-blue": {
+      "label": {
+        "en": "pig in the blue cap",
+        "zh": "戴蓝帽子的小猪"
+      },
+      "front": {
+        "src": "assets/images/three-little-pigs/raster/characters/pig-blue-front.webp",
+        "blink": "assets/images/three-little-pigs/raster/characters/pig-blue-front-blink.webp"
+      },
+      "brick": {
+        "src": "assets/images/three-little-pigs/raster/p04/pig-blue.webp",
+        "blink": "assets/images/three-little-pigs/raster/p04/pig-blue-blink.webp"
+      },
+      "card": {
+        "src": "assets/images/three-little-pigs/items/pig-blue.webp"
+      }
+    },
+    "wolf": {
+      "label": {
+        "en": "wolf",
+        "zh": "狼"
+      },
+      "front": {
+        "src": "assets/images/three-little-pigs/raster/characters/wolf-front.webp",
+        "blink": "assets/images/three-little-pigs/raster/characters/wolf-front-blink.webp"
+      },
+      "walk": {
+        "src": "assets/images/three-little-pigs/raster/characters/wolf-34.webp",
+        "blink": "assets/images/three-little-pigs/raster/characters/wolf-34-blink.webp"
+      },
+      "blow": {
+        "src": "assets/images/three-little-pigs/raster/characters/wolf-blow.webp"
+      },
+      "card": {
+        "src": "assets/images/three-little-pigs/items/wolf.webp"
+      }
+    }
+  },
+  "objects": {
+    "straw-house": {
+      "src": "assets/images/three-little-pigs/raster/shared/house-straw.webp"
+    },
+    "stick-house": {
+      "src": "assets/images/three-little-pigs/raster/shared/house-stick.webp"
+    },
+    "brick-house": {
+      "src": "assets/images/three-little-pigs/raster/shared/house-brick.webp"
+    },
+    "straw": {
+      "src": "assets/images/three-little-pigs/raster/shared/straw-bundle.webp"
+    },
+    "sticks": {
+      "src": "assets/images/three-little-pigs/raster/shared/sticks-pile.webp"
+    },
+    "bricks": {
+      "src": "assets/images/three-little-pigs/raster/p04/bricks.webp"
+    },
+    "rainbow": {
+      "src": "assets/images/three-little-pigs/raster/shared/rainbow.webp"
+    }
+  },
+  "backgrounds": {
+    "meadow": {
+      "src": "assets/images/three-little-pigs/raster/shared/background-meadow.webp"
+    },
+    "path": {
+      "src": "assets/images/three-little-pigs/raster/shared/background-path.webp"
+    },
+    "rainbow": {
+      "src": "assets/images/three-little-pigs/raster/shared/background-rainbow.webp"
+    }
+  },
+  "covers": {
+    "three-little-pigs": {
+      "src": "assets/images/three-little-pigs/cover.webp"
+    }
+  },
+  "retired": {
+    "note": "Legacy vector art, kept only as a fallback for pages whose painted scene is switched off. Never use for characters in new screens.",
+    "files": [
+      "assets/images/three-little-pigs/p01.svg",
+      "assets/images/three-little-pigs/p02.svg",
+      "assets/images/three-little-pigs/p03.svg",
+      "assets/images/three-little-pigs/p04.svg",
+      "assets/images/three-little-pigs/p05.svg",
+      "assets/images/three-little-pigs/p06.svg",
+      "assets/images/three-little-pigs/p07.svg",
+      "assets/images/three-little-pigs/p08.svg",
+      "assets/images/three-little-pigs/cover.svg",
+      "assets/images/three-little-pigs/items/*.svg"
+    ]
+  }
+}

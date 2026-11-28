@@ -1,9 +1,10 @@
 // Play Stories – helpers shared by the reader, Read & Play and Story Cinema.
-import { activeLangs, esc, HTML_LANG } from "./i18n.js";
-import { audio } from "./audio.js";
-import { sfx } from "./sfx.js";
-import { loadSVG } from "./animation.js";
-import { rasterSceneSVG } from "./raster.js";
+import { ver } from "./version.js?v=0.7.0";
+import { activeLangs, esc, HTML_LANG } from "./i18n.js?v=0.7.0";
+import { audio } from "./audio.js?v=0.7.0";
+import { sfx } from "./sfx.js?v=0.7.0";
+import { loadSVG } from "./animation.js?v=0.7.0";
+import { rasterSceneSVG } from "./raster.js?v=0.7.0";
 
 /** Scene markup for a page: layered raster artwork when enabled, otherwise the vector SVG. */
 export async function sceneText(page, label = "") {
@@ -50,10 +51,29 @@ export function fitText(box, target, { max = 42, min = 15 } = {}) {
   }
 }
 
+// Keep preloaded pictures referenced (and decoded) so the next page appears without a blank flash.
+const warm = new Map();
+export function warmImage(src) {
+  const url = ver(src);
+  if (warm.has(url)) return warm.get(url);
+  const img = new Image();
+  img.decoding = "async";
+  img.src = url;
+  const ready = (img.decode ? img.decode() : Promise.resolve()).catch(() => {}).then(() => img);
+  warm.set(url, ready);
+  if (warm.size > 60) warm.delete(warm.keys().next().value);
+  return ready;
+}
+/** Resolves when every picture of a painted page is loaded (or after `maxMs`). */
+export function pageImagesReady(page, maxMs = 1500) {
+  const srcs = page?.scene?.enabled ? (page.scene.layers || []).flatMap(l => [l.src, l.blink, l.talk, l.arm?.src]).filter(Boolean) : [];
+  return Promise.race([Promise.all(srcs.map(warmImage)), new Promise(r => setTimeout(r, maxMs))]);
+}
+
 /** Preload the next page: illustration, narration files that exist and the sounds it uses. */
 export function preloadPage(story, page) {
   if (!page) return;
-  if (page.scene?.enabled) (page.scene.layers || []).forEach(l => [l.src, l.blink, l.talk, l.arm?.src].filter(Boolean).forEach(src => { new Image().src = src; }));
+  if (page.scene?.enabled) (page.scene.layers || []).forEach(l => [l.src, l.blink, l.talk, l.arm?.src].filter(Boolean).forEach(warmImage));
   else loadSVG(page.image).catch(() => {});
   audio.preload(clipsFor(story, page).map(c => c.src));
   const names = new Set([page.animation?.ambience, "chime", "sparkle", "boing", "pop", "pig", "straw", "stick", "brick", "wind", "footsteps"]);

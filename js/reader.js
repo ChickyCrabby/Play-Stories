@@ -1,16 +1,17 @@
 // Play Stories – reusable story reader: "Read to Me" and "Read & Play".
 // One renderer for every story. Illustrations are inlined as layered SVG so the animation
 // engine can move characters and objects in time with the narration.
-import { T, t, L, esc, activeLangs, HTML_LANG } from "./i18n.js";
-import { getPrefs, setProgress } from "./storage.js";
-import { audio } from "./audio.js";
-import { sfx } from "./sfx.js";
-import { icons } from "./icons.js";
-import { getStory, langSwitcher, navigate } from "./app.js";
-import { notFoundView } from "./views.js";
-import { SceneAnimator, loadSVG, makeSVG } from "./animation.js";
-import { clipsFor, sentencesHTML, bindHighlight, fitText, preloadPage, vocabSrc, sceneText } from "./story-helpers.js";
-import { createActivity } from "./activities.js";
+import { ver } from "./version.js?v=0.7.0";
+import { T, t, L, esc, activeLangs, HTML_LANG } from "./i18n.js?v=0.7.0";
+import { getPrefs, setProgress } from "./storage.js?v=0.7.0";
+import { audio } from "./audio.js?v=0.7.0";
+import { sfx } from "./sfx.js?v=0.7.0";
+import { icons } from "./icons.js?v=0.7.0";
+import { getStory, langSwitcher, navigate } from "./app.js?v=0.7.0";
+import { notFoundView } from "./views.js?v=0.7.0";
+import { SceneAnimator, loadSVG, makeSVG } from "./animation.js?v=0.7.0";
+import { clipsFor, sentencesHTML, bindHighlight, fitText, preloadPage, vocabSrc, sceneText } from "./story-helpers.js?v=0.7.0";
+import { createActivity } from "./activities.js?v=0.7.0";
 
 const END_TEXT = { en: "The end!", zh: "故事讲完啦！" };
 
@@ -261,7 +262,7 @@ async function endView(root, story, base) {
         <div></div>${langSwitcher(true)}
       </div>
       <main class="end-body">
-        <div class="end-cover"><img src="${story.cover}" alt="" width="800" height="600"></div>
+        <div class="end-cover"><img src="${ver(story.cover)}" alt="" width="800" height="600"></div>
         <h1 class="end-title"><span class="stars" aria-hidden="true">${icons.star}${icons.star}${icons.star}</span>${T("theEnd")}</h1>
         <div class="end-actions three">
           <a class="mode-btn primary" href="#/${base}/${story.id}/1">${icons.replay}<span class="mode-label">${T("readAgain")}</span></a>

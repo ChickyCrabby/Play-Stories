@@ -2,22 +2,22 @@
 // Find the Colour, Match & Learn and simple story questions.
 // Two or three big picture choices, spoken instructions, gentle encouragement, unlimited retries.
 // No timers, no scores, no rankings: each finished question simply lights up a star.
-import { T, t, L, esc, activeLangs } from "./i18n.js";
-import { getPrefs } from "./storage.js";
-import { audio } from "./audio.js";
-import { sfx } from "./sfx.js";
-import { icons } from "./icons.js";
-import { getStory, header } from "./app.js";
-import { notFoundView } from "./views.js";
-import { SceneAnimator, loadSVG, makeSVG } from "./animation.js";
-import { encourage, itemImg, numberCard, loadPhrases, say } from "./activities.js";
-import { vocabSrc } from "./story-helpers.js";
+import { T, t, L, esc, activeLangs } from "./i18n.js?v=0.7.0";
+import { getPrefs } from "./storage.js?v=0.7.0";
+import { audio } from "./audio.js?v=0.7.0";
+import { sfx } from "./sfx.js?v=0.7.0";
+import { icons } from "./icons.js?v=0.7.0";
+import { getStory, header } from "./app.js?v=0.7.0";
+import { notFoundView } from "./views.js?v=0.7.0";
+import { SceneAnimator, loadSVG, makeSVG } from "./animation.js?v=0.7.0";
+import { encourage, itemImg, numberCard, loadPhrases, say } from "./activities.js?v=0.7.0";
+import { vocabSrc, sceneText } from "./story-helpers.js?v=0.7.0";
 
 export async function learnView(root, id) {
   const story = await getStory(id);
   if (!story?.learn) return notFoundView(root);
   const qs = story.learn;
-  let qi = 0, misses = 0, solved = false, alive = true, animator = null, nextTimer = null;
+  let qi = 0, misses = 0, solved = false, alive = true, animator = null, nextTimer = null, renderToken = 0;
   const ph = await loadPhrases();
 
   const promptPart = q => ({ text: q.prompt, src: l => `assets/audio/${l}/${story.id}/learn-${q.id}.mp3` });
@@ -32,13 +32,15 @@ export async function learnView(root, id) {
     `<span class="${i < qi || (i === qi && solved) ? "on" : ""}">${icons.star}</span>`).join("")}</div>`;
 
   const render = async () => {
+    const token = ++renderToken;          // a newer render wins (rapid taps / language switches)
     animator?.destroy(); animator = null;
     clearTimeout(nextTimer);
     if (qi >= qs.length) return renderDone();
     const q = qs[qi];
     const choiceBtn = c => `<button class="choice big" data-choice="${c}">${typeof c === "number" ? numberCard(c) : itemImg(story, c)}</button>`;
     let body = "";
-    if (q.type === "count") body = `<div class="learn-picture"><img src="${q.picture}" alt="" draggable="false"></div>`;
+    // Count and Find use the story's own painted page (same artwork as Read to Me / Cinema).
+    if (q.type === "count") body = `<figure class="stage learn-picture" data-stage><div class="scene" data-scene></div></figure>`;
     if (q.type === "match") body = `<div class="learn-show">${itemImg(story, q.show)}<span class="learn-arrow">${icons.next}</span></div>`;
     if (q.type === "listen-tap") body = `<button class="learn-listen" data-say>${icons.ear}</button>`;
     if (q.type === "find-object") body = `<figure class="stage learn-scene" data-stage><div class="scene" data-scene></div></figure>`;
@@ -53,12 +55,15 @@ export async function learnView(root, id) {
       ${q.choices && q.type !== "find-object" ? `<div class="learn-choices n${q.choices.length}">${q.choices.map(choiceBtn).join("")}</div>` : ""}
       ${solved ? `<button class="mode-btn primary learn-next" data-next>${icons.next}<span class="mode-label">${T("next")}</span></button>` : ""}
     </main>`;
-    if (q.type === "find-object") {
-      const text = await loadSVG(q.scene).catch(() => null);
+    if (q.type === "find-object" || q.type === "count") {
+      const page = story.pages.find(p => p.id === q.page);
+      const text = page ? await sceneText(page).catch(() => null) : q.scene ? await loadSVG(q.scene).catch(() => null) : null;
+      const host = root.querySelector("[data-scene]");
       const svg = text && makeSVG(text, "");
-      if (svg && alive) {
-        root.querySelector("[data-scene]").appendChild(svg);
-        animator = new SceneAnimator(root.querySelector("[data-stage]"), svg, { id: "learn", animation: {} }, getPrefs().animLevel, { touch: true });
+      if (svg && alive && token === renderToken && host && root.contains(host)) {
+        host.appendChild(svg);
+        animator = new SceneAnimator(root.querySelector("[data-stage]"), svg, { id: "learn", animation: {} }, getPrefs().animLevel,
+          { touch: q.type === "find-object" });
       }
     }
   };
@@ -68,9 +73,12 @@ export async function learnView(root, id) {
     <main class="learn learn-done">
       ${stars()}
       <h1 class="end-title"><span class="stars" aria-hidden="true">${icons.star}${icons.star}${icons.star}</span>${L(ph["all-done"] || { en: "All done!", zh: "完成啦！" })}</h1>
+      <div class="learn-cast" aria-hidden="true">${["pig-yellow", "pig-green", "pig-blue", "wolf"].filter(c => story.items?.[c])
+        .map((c, i) => `<span class="cast" style="--i:${i}">${itemImg(story, c)}</span>`).join("")}</div>
       <div class="end-actions">
         <button class="mode-btn primary" data-again>${icons.replay}<span class="mode-label">${T("playAgain")}</span></button>
         <a class="mode-btn" href="#/story/${id}">${icons.book}<span class="mode-label">${T("backToStory")}</span></a>
+        <a class="mode-btn" href="#/">${icons.home}<span class="mode-label">${T("home")}</span></a>
       </div>
     </main>`;
     sfx.play("chime", { volume: 0.9 });

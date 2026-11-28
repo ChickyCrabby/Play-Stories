@@ -13,7 +13,8 @@
 //   ]
 // }
 // Character overlays (blink, talk, arm) must use the SAME canvas size as the body image.
-import { esc } from "./i18n.js";
+import { ver } from "./version.js?v=0.7.0";
+import { esc } from "./i18n.js?v=0.7.0";
 
 const num = v => Math.round(v * 10) / 10;
 
@@ -22,7 +23,7 @@ export function rasterSceneSVG(scene, label = "") {
   let clipN = 0;
   const defs = [`<radialGradient id="softShadow"><stop offset="0" stop-color="#3E6B4A" stop-opacity=".3"/><stop offset="1" stop-color="#3E6B4A" stop-opacity="0"/></radialGradient>`];
   const img = (src, x, y, w, h, extra = "") =>
-    `<image href="${esc(src)}" x="${num(x)}" y="${num(y)}" width="${num(w)}" height="${num(h)}" preserveAspectRatio="xMidYMid meet"${extra}/>`;
+    `<image href="${esc(ver(src))}" x="${num(x)}" y="${num(y)}" width="${num(w)}" height="${num(h)}" preserveAspectRatio="xMidYMid meet"${extra}/>`;
   const pv = (cls, px, py, inner) =>
     `<g transform="translate(${num(px)} ${num(py)})"><g class="${cls}"><g transform="translate(${num(-px)} ${num(-py)})">${inner}</g></g></g>`;
   const attrs = l => `${l.id ? ` data-id="${esc(l.id)}"` : ""}${l.tap ? ` data-tap="${esc(l.tap)}"` : ""}`;

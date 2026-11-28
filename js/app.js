@@ -1,16 +1,18 @@
 // Play Stories – app shell: hash router, language switching, shared header.
-import { setMode, getMode, T, t, LANG_MODES } from "./i18n.js";
-import { getPrefs, setPref } from "./storage.js";
-import { audio } from "./audio.js";
-import { icons } from "./icons.js";
-import { homeView, storyView, parentsView, soonView, notFoundView } from "./views.js";
-import { readerView } from "./reader.js";
-import { cinemaView, enterFullscreen } from "./cinema.js";
-import { learnView } from "./learn.js";
-import { gamesView } from "./views.js";
-import { sfx } from "./sfx.js";
+import { setMode, getMode, T, t, LANG_MODES } from "./i18n.js?v=0.7.0";
+import { getPrefs, setPref } from "./storage.js?v=0.7.0";
+import { audio } from "./audio.js?v=0.7.0";
+import { icons } from "./icons.js?v=0.7.0";
+import { homeView, storyView, parentsView, soonView, notFoundView } from "./views.js?v=0.7.0";
+import { readerView } from "./reader.js?v=0.7.0";
+import { cinemaView, enterFullscreen } from "./cinema.js?v=0.7.0";
+import { learnView } from "./learn.js?v=0.7.0";
+import { gamesView } from "./views.js?v=0.7.0";
+import { sfx } from "./sfx.js?v=0.7.0";
+import { APP_VERSION, ver } from "./version.js?v=0.7.0";
+import { loadArtwork, resolveStory, resolveLibrary } from "./artwork.js?v=0.7.0";
 
-export const APP_VERSION = "0.6.0";
+export { APP_VERSION };
 const root = document.getElementById("app");
 let current = null;      // { unmount?, onLangChange? }
 
@@ -18,17 +20,21 @@ let current = null;      // { unmount?, onLangChange? }
 const cache = new Map();
 export async function getJSON(url) {
   if (!cache.has(url)) {
-    cache.set(url, fetch(url).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+    cache.set(url, fetch(ver(url)).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
       .catch(e => { cache.delete(url); throw e; }));
   }
   return cache.get(url);
 }
-export const getLibrary = () => getJSON("data/stories.json");
+export async function getLibrary() {
+  const [lib, reg] = await Promise.all([getJSON("data/stories.json"), loadArtwork(getJSON).catch(() => ({}))]);
+  return resolveLibrary(lib, reg);
+}
 export async function getStory(id) {
   const lib = await getLibrary();
   const entry = lib.stories.find(s => s.id === id && s.status === "available");
   if (!entry) return null;
-  return getJSON(entry.file);
+  const [story, reg] = await Promise.all([getJSON(entry.file), loadArtwork(getJSON).catch(() => ({}))]);
+  return resolveStory(story, reg);
 }
 
 // ---------- shared UI ----------
@@ -44,7 +50,7 @@ export function langSwitcher(compact = false) {
 export function header({ backHref = null } = {}) {
   return `<header class="topbar">
     ${backHref ? `<a class="icon-btn" href="${backHref}" aria-label="${t("back")}">${icons.back}</a>`
-               : `<a class="brand" href="#/" aria-label="${t("appName")}"><img src="assets/icons/logo.svg" alt="" class="brand-logo"><span class="brand-name">${T("appName")}</span></a>`}
+               : `<a class="brand" href="#/" aria-label="${t("appName")}"><img src="${ver("assets/icons/logo.svg")}" alt="" class="brand-logo"><span class="brand-name">${T("appName")}</span></a>`}
     <div class="topbar-right">${langSwitcher()}
       <a class="icon-btn small" href="#/parents" aria-label="${t("parents")}">${icons.gear}</a>
     </div>

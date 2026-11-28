@@ -1,10 +1,11 @@
 // Play Stories – Home (story library), Story detail, Parents, Coming-soon and Not-found screens.
-import { T, t, L, esc, activeLangs, getMode } from "./i18n.js";
-import { getPrefs, setPref, getProgress, resetProgress } from "./storage.js";
-import { audio } from "./audio.js";
-import { sfx } from "./sfx.js";
-import { icons } from "./icons.js";
-import { header, getLibrary, getStory, langSwitcher, APP_VERSION } from "./app.js";
+import { ver } from "./version.js?v=0.7.0";
+import { T, t, L, esc, activeLangs, getMode } from "./i18n.js?v=0.7.0";
+import { getPrefs, setPref, getProgress, resetProgress } from "./storage.js?v=0.7.0";
+import { audio } from "./audio.js?v=0.7.0";
+import { sfx } from "./sfx.js?v=0.7.0";
+import { icons } from "./icons.js?v=0.7.0";
+import { header, getLibrary, getStory, langSwitcher, APP_VERSION } from "./app.js?v=0.7.0";
 
 const metaLine = s => `${T("minutes", { n: s.durationMin }, { cls: "meta-part" })}`;
 
@@ -25,7 +26,7 @@ export async function homeView(root) {
     if (s.status === "available") {
       const p = getProgress(s.id);
       return `<a class="story-card" href="#/story/${s.id}" style="--card:${s.color}">
-        <div class="card-cover"><img src="${s.cover}" alt="" loading="lazy" width="800" height="600"></div>
+        <div class="card-cover"><img src="${ver(s.cover)}" alt="" loading="lazy" width="800" height="600"></div>
         <div class="card-body"><h3 class="card-title">${title}</h3>
           <p class="meta">${icons.ear}${metaLine(s)}${p?.completed ? `<span class="done-star" aria-hidden="true">${icons.star}</span>` : ""}</p></div>
       </a>`;
@@ -70,7 +71,7 @@ export async function storyView(root, id) {
         ${icon}<span class="mode-label">${T(key)}</span><span class="badge">${T("comingSoon")}</span></button>`;
     root.innerHTML = `${header({ backHref: "#/" })}
     <main class="detail" style="--card:${story.theme.color}">
-      <div class="detail-cover"><img src="${story.cover}" alt="${esc(story.title.en)}" width="800" height="600"></div>
+      <div class="detail-cover"><img src="${ver(story.cover)}" alt="${esc(story.title.en)}" width="800" height="600"></div>
       <div class="detail-info">
         <h1 class="detail-title">${L(story.title, { cls: "title-line" })}
           <button class="icon-btn small say-title" data-say-title aria-label="${t("replay")}">${icons.sound}</button></h1>
@@ -237,7 +238,7 @@ export async function gamesView(root) {
   const render = () => {
     const cards = lib.stories.map(s => s.status === "available"
       ? `<a class="story-card" href="#/learn/${s.id}" style="--card:${s.color}">
-          <div class="card-cover"><img src="${s.cover}" alt="" loading="lazy" width="800" height="600"></div>
+          <div class="card-cover"><img src="${ver(s.cover)}" alt="" loading="lazy" width="800" height="600"></div>
           <div class="card-body"><h3 class="card-title">${L(s.title, { cls: "card-title-line" })}</h3>
           <p class="meta">${icons.puzzle}${T("storyGames", {}, { cls: "meta-part" })}</p></div></a>`
       : "").join("");

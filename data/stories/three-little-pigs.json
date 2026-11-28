@@ -13,7 +13,7 @@
   },
   "durationMin": 4,
   "ageRange": "2-4",
-  "cover": "assets/images/three-little-pigs/cover.webp",
+  "cover": "covers/three-little-pigs",
   "theme": {
     "color": "#FFD6E0",
     "accent": "#F29A86"
@@ -219,16 +219,16 @@
     }
   },
   "items": {
-    "pig-yellow": "assets/images/three-little-pigs/items/pig-yellow.webp",
-    "pig-green": "assets/images/three-little-pigs/items/pig-green.webp",
-    "pig-blue": "assets/images/three-little-pigs/items/pig-blue.webp",
-    "wolf": "assets/images/three-little-pigs/items/wolf.webp",
-    "straw-house": "assets/images/three-little-pigs/raster/shared/house-straw.webp",
-    "stick-house": "assets/images/three-little-pigs/raster/shared/house-stick.webp",
-    "brick-house": "assets/images/three-little-pigs/raster/shared/house-brick.webp",
-    "straw": "assets/images/three-little-pigs/raster/shared/straw-bundle.webp",
-    "sticks": "assets/images/three-little-pigs/raster/shared/sticks-pile.webp",
-    "bricks": "assets/images/three-little-pigs/raster/p04/bricks.webp"
+    "pig-yellow": "characters/pig-yellow/card",
+    "pig-green": "characters/pig-green/card",
+    "pig-blue": "characters/pig-blue/card",
+    "wolf": "characters/wolf/card",
+    "straw-house": "objects/straw-house",
+    "stick-house": "objects/stick-house",
+    "brick-house": "objects/brick-house",
+    "straw": "objects/straw",
+    "sticks": "objects/sticks",
+    "bricks": "objects/bricks"
   },
   "items_label": {
     "pig-yellow": {
@@ -290,7 +290,6 @@
     {
       "id": "q2",
       "type": "count",
-      "picture": "assets/images/three-little-pigs/p01.svg",
       "choices": [
         2,
         3
@@ -299,17 +298,18 @@
       "prompt": {
         "en": "How many little pigs can you see?",
         "zh": "你看到几只小猪？"
-      }
+      },
+      "page": "p01"
     },
     {
       "id": "q3",
       "type": "find-object",
-      "scene": "assets/images/three-little-pigs/p04.svg",
       "target": "bricks",
       "prompt": {
         "en": "Can you find the bricks?",
         "zh": "你能找到砖块吗？"
-      }
+      },
+      "page": "p04"
     },
     {
       "id": "q4",
@@ -566,53 +566,50 @@
         "layers": [
           {
             "type": "image",
-            "src": "assets/images/three-little-pigs/raster/shared/background-meadow.webp",
             "x": 0,
             "y": 0,
             "w": 800,
-            "h": 600
+            "h": 600,
+            "art": "backgrounds/meadow"
           },
           {
             "type": "char",
             "id": "pig-yellow",
             "tap": "pig",
             "kind": "pig",
-            "src": "assets/images/three-little-pigs/raster/characters/pig-yellow-front.webp",
             "feet": [
               190,
               560
             ],
             "w": 205,
-            "h": 272,
-            "blink": "assets/images/three-little-pigs/raster/characters/pig-yellow-front-blink.webp"
+            "h": 269,
+            "art": "characters/pig-yellow/front"
           },
           {
             "type": "char",
             "id": "pig-green",
             "tap": "pig",
             "kind": "pig",
-            "src": "assets/images/three-little-pigs/raster/characters/pig-green-front.webp",
             "feet": [
               400,
               572
             ],
             "w": 196,
-            "h": 308,
-            "blink": "assets/images/three-little-pigs/raster/characters/pig-green-front-blink.webp"
+            "h": 305,
+            "art": "characters/pig-green/front"
           },
           {
             "type": "char",
             "id": "pig-blue",
             "tap": "pig",
             "kind": "pig",
-            "src": "assets/images/three-little-pigs/raster/characters/pig-blue-front.webp",
             "feet": [
               610,
               560
             ],
             "w": 197,
-            "h": 290,
-            "blink": "assets/images/three-little-pigs/raster/characters/pig-blue-front-blink.webp"
+            "h": 287,
+            "art": "characters/pig-blue/front"
           }
         ]
       }
@@ -761,47 +758,46 @@
         "layers": [
           {
             "type": "image",
-            "src": "assets/images/three-little-pigs/raster/shared/background-meadow.webp",
             "x": 0,
             "y": 0,
             "w": 800,
-            "h": 600
+            "h": 600,
+            "art": "backgrounds/meadow"
           },
           {
             "type": "build",
             "id": "straw-house",
             "tap": "straw-house",
-            "src": "assets/images/three-little-pigs/raster/shared/house-straw.webp",
             "x": 395,
             "y": 134,
             "w": 320,
             "h": 336,
-            "bands": 7
+            "bands": 7,
+            "art": "objects/straw-house"
           },
           {
             "type": "image",
             "id": "straw",
             "tap": "straw",
             "kind": "prop",
-            "src": "assets/images/three-little-pigs/raster/shared/straw-bundle.webp",
             "x": 670,
             "y": 433,
             "w": 96,
-            "h": 145
+            "h": 145,
+            "art": "objects/straw"
           },
           {
             "type": "char",
             "id": "pig-yellow",
             "tap": "pig",
             "kind": "pig",
-            "src": "assets/images/three-little-pigs/raster/characters/pig-yellow-front.webp",
             "feet": [
               190,
               578
             ],
             "w": 226,
-            "h": 300,
-            "blink": "assets/images/three-little-pigs/raster/characters/pig-yellow-front-blink.webp"
+            "h": 296,
+            "art": "characters/pig-yellow/front"
           }
         ]
       }
@@ -950,47 +946,46 @@
         "layers": [
           {
             "type": "image",
-            "src": "assets/images/three-little-pigs/raster/shared/background-meadow.webp",
             "x": 0,
             "y": 0,
             "w": 800,
-            "h": 600
+            "h": 600,
+            "art": "backgrounds/meadow"
           },
           {
             "type": "build",
             "id": "stick-house",
             "tap": "stick-house",
-            "src": "assets/images/three-little-pigs/raster/shared/house-stick.webp",
             "x": 395,
             "y": 146,
             "w": 320,
             "h": 324,
-            "bands": 7
+            "bands": 7,
+            "art": "objects/stick-house"
           },
           {
             "type": "image",
             "id": "sticks",
             "tap": "sticks",
             "kind": "prop",
-            "src": "assets/images/three-little-pigs/raster/shared/sticks-pile.webp",
             "x": 625,
             "y": 490,
             "w": 160,
-            "h": 88
+            "h": 88,
+            "art": "objects/sticks"
           },
           {
             "type": "char",
             "id": "pig-green",
             "tap": "pig",
             "kind": "pig",
-            "src": "assets/images/three-little-pigs/raster/characters/pig-green-front.webp",
             "feet": [
               190,
               580
             ],
             "w": 210,
-            "h": 330,
-            "blink": "assets/images/three-little-pigs/raster/characters/pig-green-front-blink.webp"
+            "h": 327,
+            "art": "characters/pig-green/front"
           }
         ]
       }
@@ -1148,47 +1143,46 @@
         "layers": [
           {
             "type": "image",
-            "src": "assets/images/three-little-pigs/raster/shared/background-meadow.webp",
             "x": 0,
             "y": 0,
             "w": 800,
-            "h": 600
+            "h": 600,
+            "art": "backgrounds/meadow"
           },
           {
             "type": "build",
             "id": "brick-house",
             "tap": "brick-house",
-            "src": "assets/images/three-little-pigs/raster/shared/house-brick.webp",
             "x": 372,
             "y": 122,
             "w": 372,
             "h": 345,
-            "bands": 8
+            "bands": 8,
+            "art": "objects/brick-house"
           },
           {
             "type": "image",
             "id": "bricks",
             "tap": "bricks",
             "kind": "prop",
-            "src": "assets/images/three-little-pigs/raster/p04/bricks.webp",
             "x": 640,
             "y": 500,
             "w": 140,
-            "h": 75
+            "h": 75,
+            "art": "objects/bricks"
           },
           {
             "type": "char",
             "id": "pig-blue",
             "tap": "pig",
             "kind": "pig",
-            "src": "assets/images/three-little-pigs/raster/p04/pig-blue.webp",
-            "blink": "assets/images/three-little-pigs/raster/p04/pig-blue-blink.webp",
             "feet": [
               170,
               580
             ],
             "w": 214,
-            "h": 311
+            "h": 311,
+            "art": "characters/pig-blue/brick"
           }
         ]
       }
@@ -1320,58 +1314,57 @@
         "layers": [
           {
             "type": "image",
-            "src": "assets/images/three-little-pigs/raster/shared/background-path.webp",
             "x": 0,
             "y": 0,
             "w": 800,
-            "h": 600
+            "h": 600,
+            "art": "backgrounds/path"
           },
           {
             "type": "image",
             "id": "straw-house",
             "tap": "straw-house",
             "kind": "prop",
-            "src": "assets/images/three-little-pigs/raster/shared/house-straw.webp",
             "x": 470,
             "y": 218,
             "w": 78,
-            "h": 82
+            "h": 82,
+            "art": "objects/straw-house"
           },
           {
             "type": "image",
             "id": "stick-house",
             "tap": "stick-house",
             "kind": "prop",
-            "src": "assets/images/three-little-pigs/raster/shared/house-stick.webp",
             "x": 560,
             "y": 215,
             "w": 80,
-            "h": 81
+            "h": 81,
+            "art": "objects/stick-house"
           },
           {
             "type": "image",
             "id": "brick-house",
             "tap": "brick-house",
             "kind": "prop",
-            "src": "assets/images/three-little-pigs/raster/shared/house-brick.webp",
             "x": 650,
             "y": 207,
             "w": 92,
-            "h": 85
+            "h": 85,
+            "art": "objects/brick-house"
           },
           {
             "type": "char",
             "id": "wolf",
             "tap": "wolf",
             "kind": "wolf",
-            "src": "assets/images/three-little-pigs/raster/characters/wolf-34.webp",
             "feet": [
               215,
               575
             ],
             "w": 199,
             "h": 330,
-            "blink": "assets/images/three-little-pigs/raster/characters/wolf-34-blink.webp"
+            "art": "characters/wolf/walk"
           }
         ]
       }
@@ -1563,35 +1556,35 @@
         "layers": [
           {
             "type": "image",
-            "src": "assets/images/three-little-pigs/raster/shared/background-meadow.webp",
             "x": 0,
             "y": 0,
             "w": 800,
-            "h": 600
+            "h": 600,
+            "art": "backgrounds/meadow"
           },
           {
             "type": "build",
             "id": "brick-house",
             "tap": "brick-house",
-            "src": "assets/images/three-little-pigs/raster/shared/house-brick.webp",
             "x": 440,
             "y": 173,
             "w": 320,
             "h": 297,
-            "bands": 7
+            "bands": 7,
+            "art": "objects/brick-house"
           },
           {
             "type": "char",
             "id": "wolf",
             "tap": "wolf",
             "kind": "wolf",
-            "src": "assets/images/three-little-pigs/raster/characters/wolf-blow.webp",
             "feet": [
               200,
               578
             ],
             "w": 265,
-            "h": 290
+            "h": 290,
+            "art": "characters/wolf/blow"
           }
         ]
       }
@@ -1793,78 +1786,74 @@
         "layers": [
           {
             "type": "image",
-            "src": "assets/images/three-little-pigs/raster/shared/background-meadow.webp",
             "x": 0,
             "y": 0,
             "w": 800,
-            "h": 600
+            "h": 600,
+            "art": "backgrounds/meadow"
           },
           {
             "type": "build",
             "id": "brick-house",
             "tap": "brick-house",
-            "src": "assets/images/three-little-pigs/raster/shared/house-brick.webp",
             "x": 250,
             "y": 92,
             "w": 420,
             "h": 390,
-            "bands": 8
+            "bands": 8,
+            "art": "objects/brick-house"
           },
           {
             "type": "char",
             "id": "wolf",
             "tap": "wolf",
             "kind": "wolf",
-            "src": "assets/images/three-little-pigs/raster/characters/wolf-front.webp",
             "feet": [
               92,
               560
             ],
             "w": 118,
-            "h": 189,
-            "blink": "assets/images/three-little-pigs/raster/characters/wolf-front-blink.webp"
+            "h": 188,
+            "art": "characters/wolf/front"
           },
           {
             "type": "char",
             "id": "pig-yellow",
             "tap": "pig",
             "kind": "pig",
-            "src": "assets/images/three-little-pigs/raster/characters/pig-yellow-front.webp",
             "feet": [
               372,
               566
             ],
             "w": 170,
-            "h": 226,
-            "blink": "assets/images/three-little-pigs/raster/characters/pig-yellow-front-blink.webp"
+            "h": 223,
+            "art": "characters/pig-yellow/front"
           },
           {
             "type": "char",
             "id": "pig-green",
             "tap": "pig",
             "kind": "pig",
-            "src": "assets/images/three-little-pigs/raster/characters/pig-green-front.webp",
             "feet": [
               530,
               578
             ],
             "w": 165,
-            "h": 260,
-            "blink": "assets/images/three-little-pigs/raster/characters/pig-green-front-blink.webp"
+            "h": 257,
+            "art": "characters/pig-green/front"
           },
           {
             "type": "char",
             "id": "pig-blue",
             "tap": "pig",
             "kind": "pig",
-            "src": "assets/images/three-little-pigs/raster/characters/pig-blue-front.webp",
             "feet": [
               688,
               566
             ],
             "w": 166,
-            "h": 244,
-            "blink": "assets/images/three-little-pigs/raster/characters/pig-blue-front-blink.webp"
+            "h": 242,
+            "art": "characters/pig-blue/front"
           }
         ]
       }
@@ -2052,89 +2041,85 @@
         "layers": [
           {
             "type": "image",
-            "src": "assets/images/three-little-pigs/raster/shared/background-rainbow.webp",
             "x": 0,
             "y": 0,
             "w": 800,
-            "h": 600
+            "h": 600,
+            "art": "backgrounds/rainbow"
           },
           {
             "type": "image",
             "id": "rainbow",
             "tap": "rainbow",
             "kind": "raster-glow",
-            "src": "assets/images/three-little-pigs/raster/shared/rainbow.webp",
             "x": 113.1,
             "y": 41,
             "w": 631.8,
-            "h": 215.7
+            "h": 215.7,
+            "art": "objects/rainbow"
           },
           {
             "type": "image",
             "id": "brick-house",
             "tap": "brick-house",
             "kind": "prop",
-            "src": "assets/images/three-little-pigs/raster/shared/house-brick.webp",
             "x": 575,
             "y": 228,
             "w": 150,
-            "h": 139
+            "h": 139,
+            "art": "objects/brick-house"
           },
           {
             "type": "char",
             "id": "pig-yellow",
             "tap": "pig",
             "kind": "pig",
-            "src": "assets/images/three-little-pigs/raster/characters/pig-yellow-wave.webp",
             "feet": [
               150,
               568
             ],
             "w": 200,
             "h": 248,
-            "blink": "assets/images/three-little-pigs/raster/characters/pig-yellow-wave-blink.webp"
+            "art": "characters/pig-yellow/wave"
           },
           {
             "type": "char",
             "id": "pig-green",
             "tap": "pig",
             "kind": "pig",
-            "src": "assets/images/three-little-pigs/raster/characters/pig-green-wave.webp",
             "feet": [
               335,
               580
             ],
             "w": 190,
             "h": 278,
-            "blink": "assets/images/three-little-pigs/raster/characters/pig-green-wave-blink.webp"
+            "art": "characters/pig-green/wave"
           },
           {
             "type": "char",
             "id": "pig-blue",
             "tap": "pig",
             "kind": "pig",
-            "src": "assets/images/three-little-pigs/raster/characters/pig-blue-front.webp",
             "feet": [
               505,
               568
             ],
             "w": 178,
-            "h": 262,
-            "blink": "assets/images/three-little-pigs/raster/characters/pig-blue-front-blink.webp"
+            "h": 259,
+            "art": "characters/pig-blue/front"
           },
           {
             "type": "char",
             "id": "wolf",
             "tap": "wolf",
             "kind": "wolf",
-            "src": "assets/images/three-little-pigs/raster/characters/wolf-34.webp",
             "feet": [
               700,
               566
             ],
             "w": 128,
-            "h": 213,
-            "blink": "assets/images/three-little-pigs/raster/characters/wolf-34-blink.webp"
+            "h": 212,
+            "art": "characters/wolf/walk"
           }
         ]
       }
