@@ -5,8 +5,12 @@ import { audio } from "./audio.js";
 import { icons } from "./icons.js";
 import { homeView, storyView, parentsView, soonView, notFoundView } from "./views.js";
 import { readerView } from "./reader.js";
+import { cinemaView, enterFullscreen } from "./cinema.js";
+import { learnView } from "./learn.js";
+import { gamesView } from "./views.js";
+import { sfx } from "./sfx.js";
 
-export const APP_VERSION = "0.2.0";
+export const APP_VERSION = "0.3.0";
 const root = document.getElementById("app");
 let current = null;      // { unmount?, onLangChange? }
 
@@ -72,9 +76,12 @@ async function route() {
   try {
     if (!name) view = homeView;
     else if (name === "story" && a) view = r => storyView(r, a);
-    else if (name === "read" && a) view = r => readerView(r, a, b);
+    else if (name === "read" && a) view = r => readerView(r, a, b, "read");
+    else if (name === "play" && a) view = r => readerView(r, a, b, "play");
+    else if (name === "cinema" && a) view = r => cinemaView(r, a, b);
+    else if (name === "learn" && a) view = r => learnView(r, a);
     else if (name === "parents") view = parentsView;
-    else if (name === "games") view = r => soonView(r, "games");
+    else if (name === "games") view = gamesView;
     else if (name === "bedtime") view = r => soonView(r, "bedtime");
     else view = notFoundView;
     current = (await view(root)) || null;
@@ -90,7 +97,9 @@ async function boot() {
   const prefs = getPrefs();
   setMode(prefs.lang);
   audio.configure(prefs);
+  sfx.configure(prefs);
   await audio.loadManifest();
+  sfx.setManifest(audio.manifest);
 
   // First touch anywhere unlocks audio on iOS / Android.
   const unlock = () => audio.unlock();
@@ -98,6 +107,7 @@ async function boot() {
   document.addEventListener("keydown", unlock, { once: true, capture: true });
 
   document.addEventListener("click", e => {
+    if (e.target.closest("[data-cinema-link]")) enterFullscreen();
     const btn = e.target.closest("[data-set-lang]");
     if (btn) { e.preventDefault(); changeLanguage(btn.dataset.setLang); }
   });

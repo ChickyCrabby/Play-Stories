@@ -27,3 +27,15 @@
 | D23 | 2026-11-28 | Battery: scenery pauses after 60 s idle and in the background; only transform/opacity animated | Brief §9 | Proposed |
 | D24 | 2026-11-28 | `calm` animation profile prepared for Bedtime (Phase 4) | Brief §8; Bedtime mode not built yet | Prepared |
 | D25 | 2026-11-28 | 14 new tappable-picture words (flower 花, sun 太阳, butterfly 蝴蝶, cloud 云, tree 树, straw house 草房子 …) added to story `glossary` | Taps say what the child touched | Proposed — needs audio |
+| D26 | 2026-11-28 | Story rewritten: 2–3 sentences per page, dialogue, happy ending (wolf says sorry and leaves; no house falls) | v0.3 brief §2; toddler-safe | Proposed — please review the English and Mandarin |
+| D27 | 2026-11-28 | **Narration recorded one file per sentence** (46 files) | Exact sentence highlighting and subtitles; simpler cue timing; easy re-takes | Proposed |
+| D28 | 2026-11-28 | Story actions now run in **Gentle** (default); touch reactions stay Interactive (Read & Play/games always allow taps) | v0.3 brief §3 (supersedes D18) | Per brief |
+| D29 | 2026-11-28 | Idle animations run a few cycles then rest; breathing/blinking stay | "Avoid excessive looping" | Proposed |
+| D30 | 2026-11-28 | Pause/resume: MP3 resumes in place; device voice restarts the current sentence | Browsers can't reliably resume speech | Proposed |
+| D31 | 2026-11-28 | Preview voice gets per-character pitch/rate (wolf lower, pigs higher) | Distinguishable characters until real recordings | Proposed |
+| D32 | 2026-11-28 | Narration MP3s **not produced**; recording script + cue-timer tool provided instead | No natural-voice TTS in the build environment; spec forbids low-quality substitutes | Open — needs a narrator or approved TTS service |
+| D33 | 2026-11-28 | Sound effects synthesised in-house (draft), Web Audio at 35 %, one at a time, setting on by default; no music | Original, licence-free, quieter than narration | Proposed — listen and approve |
+| D34 | 2026-11-28 | Story Cinema: real full-screen where supported, simulated elsewhere (iPhone), screen kept awake, subtitles follow narration by default | v0.3 brief §5 | Proposed |
+| D35 | 2026-11-28 | Read & Play choices placed beside/below the picture (never over it) | Counting needs the pigs visible | Proposed |
+| D36 | 2026-11-28 | Learning games: 7 questions, stars instead of scores, auto-advance after praise | No rankings/penalties | Proposed |
+| D37 | 2026-11-28 | Illustrations v0.3: shading/shadows/details added in the generator, layers unchanged; wolf added to p08 | Brief §1 without losing animation | Proposed — a professional illustrator remains an option |

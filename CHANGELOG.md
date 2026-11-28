@@ -1,5 +1,21 @@
 # Changelog
 
+## v0.3.0 — 2026-11-28 — Storytelling experience
+**Completed (code, tested in desktop Chrome at iPhone/iPad sizes):**
+- Story rewritten: 23 sentences with dialogue across 8 pages, natural Mandarin, happy ending.
+- One narration clip per sentence; **sentence highlighting**; true **pause/resume** (MP3 resumes in place); per-character preview voices; next page preloaded.
+- Story actions synced to the narration now run in **Gentle** (default); fewer looping animations.
+- **Story Cinema** mode: full-screen or simulated, automatic narration and page turns, prev/next/replay/pause, fading controls, subtitles (follow / EN / 中文 / both / off), screen stays awake.
+- **Sound effects** (separate setting, quieter than narration, synced to actions).
+- **Read & Play**: an activity on every page (count, find, build, tap-to-blow, choose, wave).
+- **Learning games** after the story (7 questions: Listen & Tap, Count & Tap, Find the Object, Find the Colour, Match & Learn, story questions); games hub.
+- Text auto-fits without scrolling; tiny screens hide the duplicate word buttons.
+- Tools: `export_audio_script.py`, `make_sfx.py`, `cue-timer.html`; manifest covers 182 clips.
+
+**Draft assets:** illustrations v0.3 (refined, layered), 12 synthesised sound effects, picture-choice items.
+**Missing assets:** all 170 spoken clips (narration, words, prompts, feedback).
+**Untested:** real iPhone/iPad/Android devices, real narration MP3s, real device voices, Web Audio on iOS with the silent switch.
+
 ## v0.2.0 — 2026-11-28 — Living picture book animations (not yet deployed)
 - Illustrations rebuilt as layered SVG (art v0.2): every movable part is a named layer with its own pivot; same look as v0.1. Added butterflies, trees and floating straw/stick bits.
 - New animation engine `js/animation.js` + `css/animation.css`, reusable for every story.

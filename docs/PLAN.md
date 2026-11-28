@@ -1,4 +1,4 @@
-# Play Stories — Plan (v0.2.0)
+# Play Stories — Plan (v0.3.0)
 
 Master spec: `Play_Stories_Project.docx`. This repository is independent of Play ABC; nothing in Play ABC is touched.
 
@@ -11,9 +11,12 @@ Master spec: `Play_Stories_Project.docx`. This repository is independent of Play
 | `#/read/:id/:page` | **Reader (Read to Me)**: full-width picture, 1–2 sentences, vocabulary hotspots + word chips, progress dots, Home · Back · Replay · Play/Pause · Next, swipe | 1 ✅ |
 | `#/read/:id/end` | **The End**: Read again · More stories | 1 ✅ |
 | `#/parents` | **Parents** behind a 3-second press-and-hold gate: language, narration speed, auto page-turn, temporary preview voice, reset progress, privacy | 1 (basic) ✅ → full in 4 |
-| `#/games` | Mini Games hub | 2–3 (placeholder now) |
+| `#/play/:id/:page` | **Read & Play**: narration, then a gentle activity on every page | 0.3 ✅ |
+| `#/cinema/:id/:page` | **Story Cinema**: full-screen, automatic narration and page turns, subtitles, fading controls | 0.3 ✅ |
+| `#/learn/:id` | **Learning games** after the story: Listen & Tap, Count & Tap, Find the Object, Find the Colour, Match & Learn, story questions | 0.3 ✅ |
+| `#/games` | Games hub (lists each story's learning games) | 0.3 ✅ |
 | `#/bedtime` | Bedtime mode | 4 (placeholder now) |
-| `#/play/:id/:page` | Read & Play (interactions per page, already specified in story JSON) | 2 |
+| `tools/cue-timer.html` | Grown-up tool: mark animation cue times in recorded MP3s | 0.3 ✅ |
 
 Hash routes work on GitHub Pages without server config, and every screen can be opened by a direct link.
 
@@ -52,31 +55,43 @@ Play-Stories/
 ├── .nojekyll                  Serve files as-is on GitHub Pages
 ├── css/styles.css             All styles (mobile-first)
 ├── css/animation.css          Living-picture-book animations (by level)
+├── css/features.css           Highlighting, Read & Play, Cinema, games
 ├── js/
 │   ├── app.js                 Router, shared header, language switching, data loading
 │   ├── i18n.js                Language modes + every UI string (EN / 中文)
 │   ├── audio.js               Audio manager (MP3 first, labelled preview voice, no overlaps)
 │   ├── storage.js             Preferences + reading progress (localStorage)
 │   ├── reader.js              Reusable story reader + The End screen
-│   ├── animation.js           Scene animation engine (levels, narration sync, taps, battery saving)
+│   ├── animation.js           Scene animation engine (levels, per-sentence narration sync, taps, battery saving)
+│   ├── sfx.js                 Gentle sound effects (Web Audio, quieter than narration, one at a time)
+│   ├── story-helpers.js       Sentence clips, highlighting, text fitting, preloading
+│   ├── activities.js          Read & Play activities + shared encouragement
+│   ├── learn.js               Post-story learning games
+│   ├── cinema.js              Story Cinema (full-screen / simulated full-screen)
 │   ├── views.js               Home/Library, Story detail, Parents, Coming soon
 │   └── icons.js               Inline SVG icons
 ├── data/
 │   ├── stories.json           Library index (10 stories; 1 available, 9 planned + rights notes)
 │   ├── stories/three-little-pigs.json   Complete 8-page story
-│   └── audio-manifest.json    Generated list of every audio clip + status
+│   ├── phrases.json           Shared spoken encouragement (EN / 中文)
+│   └── audio-manifest.json    Generated list of every audio clip + status (182)
 ├── assets/
 │   ├── icons/logo.svg
-│   ├── images/three-little-pigs/  cover.svg, p01–p08.svg (original, layered, draft v0.2)
+│   ├── images/three-little-pigs/  cover.svg, p01–p08.svg (layered, draft v0.3) + items/ (picture choices)
 │   └── audio/
-│       ├── en/three-little-pigs/  page-01…08.mp3, title.mp3, the-end.mp3  (to be supplied)
+│       ├── en/three-little-pigs/  page-NN-sN.mp3 (per sentence), activity-*, learn-*, title, the-end (to be supplied)
+│       ├── en/feedback/            praise / try-again … (to be supplied)
+│       ├── sfx/                    12 draft sound effects
 │       ├── en/vocab/              pig.mp3, straw.mp3 … (shared across stories)
 │       ├── zh/three-little-pigs/
 │       └── zh/vocab/
 ├── tools/
 │   ├── generate_illustrations.py  Rebuilds the SVG artwork from shared character parts
-│   └── build_audio_manifest.py    Rebuilds data/audio-manifest.json from story JSON
-├── docs/  PLAN.md · ANIMATION.md · ASSET_CHECKLIST.md · DECISION_LOG.md · TEST_REPORT.md
+│   ├── build_audio_manifest.py    Rebuilds data/audio-manifest.json from story JSON
+│   ├── export_audio_script.py     Writes docs/AUDIO_SCRIPT.md (recording script)
+│   ├── make_sfx.py                Synthesises the draft sound effects
+│   └── cue-timer.html             Marks cue times in recorded narration
+├── docs/  PLAN.md · ANIMATION.md · AUDIO_SCRIPT.md · ASSET_CHECKLIST.md · DECISION_LOG.md · TEST_REPORT.md · DEPLOYMENT.md
 ├── CHANGELOG.md
 └── README.md
 ```
@@ -87,7 +102,10 @@ Later phases add `js/games.js`, `manifest.webmanifest`, `sw.js` and PNG app icon
 
 `id`, `title{en,zh}`, `description{en,zh}`, `durationMin`, `cover`, `theme`, `audio.title/theEnd{en,zh}`, `rights`, `characters[]`, and `pages[]` with: stable `id`, `image`, `alt{en,zh}`, `text{en,zh}`, `audio{en,zh}`, `vocab[]` (`id`, `word{en,zh}`, `pinyin`, optional `hotspot{x,y,r}` in % of the picture), and `interaction` (type, target, answer/choices, prompt{en,zh}; used from Phase 2). Vocabulary audio path is derived: `assets/audio/{lang}/vocab/{id}.mp3`.
 
-## 7. Animations (v0.2)
+## 7. Story content (v0.3)
+Every page now has 2–3 short sentences with simple dialogue (pigs and wolf), natural Mandarin, and a clear beginning, middle and happy ending (the wolf says sorry and goes home). Story data: `pages[].sentences[]` (`id`, `speaker`, `text{en,zh}`, `audio{en,zh}`), `voices`, `activity`, `learn`, `items`.
+
+## 7b. Animations
 See `docs/ANIMATION.md`: Off / Gentle (default) / Interactive levels, narration-synced story actions, tap reactions, calm profile for Bedtime.
 
 ## 8. Roadmap

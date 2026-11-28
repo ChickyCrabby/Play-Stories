@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "note": "Shared spoken feedback for activities and games. Audio: assets/audio/{lang}/feedback/{id}.mp3. Always gentle: no negative words or sounds.",
+  "phrases": [
+    { "id": "praise-1", "text": { "en": "Well done!", "zh": "真棒！" } },
+    { "id": "praise-2", "text": { "en": "Yes, that's right!", "zh": "答对啦！" } },
+    { "id": "praise-3", "text": { "en": "Great job!", "zh": "你真厉害！" } },
+    { "id": "try-again", "text": { "en": "Let's try again!", "zh": "我们再试一次吧！" } },
+    { "id": "try-again-2", "text": { "en": "Almost! Have another look.", "zh": "差一点点！再看一看。" } },
+    { "id": "lets-play", "text": { "en": "Let's play!", "zh": "我们来玩吧！" } },
+    { "id": "all-done", "text": { "en": "You did it! All done!", "zh": "你做到了！全部完成啦！" } },
+    { "id": "turn-page", "text": { "en": "Let's turn the page!", "zh": "我们翻到下一页吧！" } }
+  ]
+}

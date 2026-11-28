@@ -7,7 +7,10 @@ const DEFAULTS = {
     speed: "normal",     // "slow" | "normal"
     autoTurn: false,     // turn page after narration ends
     previewVoice: true,  // temporary device voice when an MP3 is missing (clearly labelled in the reader)
-    animLevel: "gentle"  // "off" | "gentle" | "interactive"  (device reduced-motion setting always wins)
+    animLevel: "gentle", // "off" | "gentle" | "interactive"  (device reduced-motion setting always wins)
+    sfx: true,           // gentle sound effects (always quieter than narration)
+    music: false,        // background music: optional, off by default (no music yet)
+    subtitles: "auto"    // Story Cinema: "auto" (same as narration) | "en" | "zh" | "both" | "off"
   },
   progress: {}           // { [storyId]: { page: 1-based number, completed: bool, updated: ISO date } }
 };

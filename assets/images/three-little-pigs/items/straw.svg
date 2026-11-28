@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-50 -82 100 92" role="img"><title>straw</title>
+<defs>
+  <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#9FD2FB"/><stop offset=".55" stop-color="#CFEAFF"/><stop offset="1" stop-color="#FFF4E2"/>
+  </linearGradient>
+  <radialGradient id="sunglow"><stop offset="0" stop-color="#FFF3B0"/><stop offset="1" stop-color="#FFF3B0" stop-opacity="0"/></radialGradient>
+  <radialGradient id="sunface" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#FFF2A8"/><stop offset="1" stop-color="#FFCF55"/></radialGradient>
+  <linearGradient id="hillFar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D5F0D3"/><stop offset="1" stop-color="#BFE5C1"/></linearGradient>
+  <linearGradient id="hillMid" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#BDE7BC"/><stop offset="1" stop-color="#A3DAA6"/></linearGradient>
+  <linearGradient id="ground" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A8DDAA"/><stop offset="1" stop-color="#8CCB92"/></linearGradient>
+  <radialGradient id="softShadow"><stop offset="0" stop-color="#3E6B4A" stop-opacity=".32"/><stop offset="1" stop-color="#3E6B4A" stop-opacity="0"/></radialGradient>
+  <radialGradient id="pigSkin" cx=".42" cy=".35" r=".75"><stop offset="0" stop-color="#FFE0E8"/><stop offset=".7" stop-color="#FFC4D3"/><stop offset="1" stop-color="#F7AEC2"/></radialGradient>
+  <radialGradient id="pigSnout" cx=".45" cy=".35" r=".7"><stop offset="0" stop-color="#FFC0D0"/><stop offset="1" stop-color="#FF9DB6"/></radialGradient>
+  <radialGradient id="wolfFur" cx=".42" cy=".32" r=".8"><stop offset="0" stop-color="#D3CFE6"/><stop offset=".75" stop-color="#BAB4D2"/><stop offset="1" stop-color="#A49DC2"/></radialGradient>
+  <linearGradient id="roofLilac" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B9ACD6"/><stop offset="1" stop-color="#9B8CC0"/></linearGradient>
+  <linearGradient id="roofStraw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE38E"/><stop offset="1" stop-color="#F6C552"/></linearGradient>
+  <linearGradient id="roofWood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D6A475"/><stop offset="1" stop-color="#B8865A"/></linearGradient>
+  <linearGradient id="wallShade" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6B3B2E" stop-opacity="0"/><stop offset="1" stop-color="#6B3B2E" stop-opacity=".16"/></linearGradient>
+  <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E4F4FF"/><stop offset="1" stop-color="#A9D6F5"/></linearGradient>
+  <pattern id="bricks" width="40" height="24" patternUnits="userSpaceOnUse">
+    <rect width="40" height="24" fill="#F29A86"/>
+    <path d="M0 12H40M0 24H40M20 0V12M0 12V24M40 12V24" stroke="#D9775F" stroke-width="2.5"/>
+  </pattern>
+  <pattern id="straw" width="18" height="18" patternUnits="userSpaceOnUse">
+    <rect width="18" height="18" fill="#FFE08A"/>
+    <path d="M2 18L6 0M10 18L13 0M15 18L18 4" stroke="#E7BE52" stroke-width="2" stroke-linecap="round"/>
+  </pattern>
+  <pattern id="sticks" width="22" height="40" patternUnits="userSpaceOnUse">
+    <rect width="22" height="40" fill="#D9A877"/>
+    <rect x="1" y="0" width="9" height="40" rx="4" fill="#C99364"/>
+    <circle cx="5.5" cy="14" r="1.6" fill="#A8744A"/>
+  </pattern>
+</defs>
+<g class="prop" data-id="straw" data-tap="straw" transform="translate(0 0) scale(1.0)"><ellipse cx="0" cy="3" rx="44" ry="9" fill="url(#softShadow)"/><g class="c-move">
+  <path d="M-34 0 L-20 -70 L20 -70 L34 0Z" fill="#FFE08A" stroke="#DDAE3C" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M-24 0 L-12 -66 M-8 0 L-4 -70 M8 0 L6 -70 M24 0 L14 -66" stroke="#E7BE52" stroke-width="3"/>
+  <rect x="-28" y="-40" width="56" height="9" rx="4" fill="#FF9EC0"/>
+</g></g></svg>

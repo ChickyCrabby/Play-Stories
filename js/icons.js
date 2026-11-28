@@ -16,5 +16,9 @@ export const icons = {
   ear:    s('<path d="M16 20a9 9 0 1 1 17 4c-2 3-5 4-5 8a5 5 0 0 1-9 2"/><path d="M21 21a3 3 0 1 1 5 2"/>'),
   sound:  s('<path d="M8 19v10h7l9 8V11l-9 8z" fill="currentColor"/><path d="M31 18a8 8 0 0 1 0 12M36 13a15 15 0 0 1 0 22"/>'),
   star:   s('<path d="m24 7 5 11 12 1-9 8 3 12-11-6-11 6 3-12-9-8 12-1z" fill="currentColor"/>'),
+  close:  s('<path d="M14 14l20 20M34 14 14 34"/>'),
+  cc:     s('<rect x="6" y="11" width="36" height="26" rx="7"/><path d="M21 21a4 4 0 1 0 0 6M33 21a4 4 0 1 0 0 6"/>'),
+  film:   s('<rect x="7" y="11" width="34" height="26" rx="6"/><path d="M21 18v12l10-6z" fill="currentColor"/>'),
+  rotate: s('<rect x="14" y="8" width="20" height="32" rx="5"/><path d="M6 30a18 18 0 0 0 10 12M42 18A18 18 0 0 0 32 6"/>'),
   hand:   s('<path d="M16 26V12a3 3 0 0 1 6 0v10M22 22V9a3 3 0 0 1 6 0v13M28 22v-9a3 3 0 0 1 6 0v15c0 8-5 13-12 13-5 0-8-3-11-8l-4-7a3 3 0 0 1 5-3l2 3"/>')
 };

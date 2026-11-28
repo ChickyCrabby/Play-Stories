@@ -2,6 +2,7 @@
 import { T, t, L, esc, activeLangs, getMode } from "./i18n.js";
 import { getPrefs, setPref, getProgress, resetProgress } from "./storage.js";
 import { audio } from "./audio.js";
+import { sfx } from "./sfx.js";
 import { icons } from "./icons.js";
 import { header, getLibrary, getStory, langSwitcher, APP_VERSION } from "./app.js";
 
@@ -64,6 +65,7 @@ export async function storyView(root, id) {
   const render = () => {
     const p = getProgress(id);
     const startPage = p && !p.completed && p.page > 1 ? Math.min(p.page, story.pages.length) : 1;
+    const modeBtn = (href, icon, key, cls, extra = "") => `<a class="mode-btn ${cls}" href="${href}" ${extra}>${icon}<span class="mode-label">${T(key)}</span></a>`;
     const soonBtn = (icon, key, cls) => `<button class="mode-btn soon ${cls}" data-soon>
         ${icon}<span class="mode-label">${T(key)}</span><span class="badge">${T("comingSoon")}</span></button>`;
     root.innerHTML = `${header({ backHref: "#/" })}
@@ -78,8 +80,9 @@ export async function storyView(root, id) {
           <a class="mode-btn primary" href="#/read/${id}/${startPage}">
             ${icons.play}<span class="mode-label">${T("readToMe")}</span>
             ${startPage > 1 ? `<span class="badge">${T("continueFrom", { n: startPage })}</span>` : ""}</a>
-          ${soonBtn(icons.hand, "readAndPlay", "m-play")}
-          ${soonBtn(icons.puzzle, "miniGames", "m-games")}
+          ${modeBtn(`#/play/${id}/1`, icons.hand, "readAndPlay", "m-play")}
+          ${modeBtn(`#/cinema/${id}/1`, icons.film, "storyCinema", "m-cinema", "data-cinema-link")}
+          ${story.learn ? modeBtn(`#/learn/${id}`, icons.puzzle, "miniGames", "m-games") : soonBtn(icons.puzzle, "miniGames", "m-games")}
           ${soonBtn(icons.moon, "bedtimeStory", "m-bed")}
         </div>
         ${startPage > 1 ? `<a class="text-btn" href="#/read/${id}/1">${icons.replay}${T("startAgain")}</a>` : ""}
@@ -133,6 +136,11 @@ export async function parentsView(root) {
         ${seg("animLevel", [["off", T("animOff")], ["gentle", T("animGentle")], ["interactive", T("animInteractive")]], p.animLevel)}
         <p class="note">${T("animNote")}</p>
         ${matchMedia("(prefers-reduced-motion: reduce)").matches ? `<p class="note">${T("reducedMotion")}</p>` : ""}</section>
+      <section class="setting"><h2>${T("sfxSetting")}</h2>
+        ${seg("sfx", [[true, T("on")], [false, T("off")]], p.sfx)}
+        <p class="note">${T("sfxNote")}</p></section>
+      <section class="setting"><h2>${T("musicSetting")}</h2>
+        <p class="note">${T("musicNote")}</p></section>
       <section class="setting"><h2>${T("previewSetting")}</h2>
         ${seg("previewVoice", [[true, T("on")], [false, T("off")]], p.previewVoice)}
         <p class="note">${T("previewNote")}</p></section>
@@ -165,6 +173,7 @@ export async function parentsView(root) {
       if (v === "true" || v === "false") v = v === "true";
       setPref(b.dataset.set, v);
       audio.configure(getPrefs());
+      sfx.configure(getPrefs());
       b.parentElement.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b));
       return;
     }
@@ -221,3 +230,20 @@ export async function notFoundView(root, isError = false) {
 }
 
 export { getMode };
+
+// ---------------- Games hub ----------------
+export async function gamesView(root) {
+  const lib = await getLibrary();
+  const render = () => {
+    const cards = lib.stories.map(s => s.status === "available"
+      ? `<a class="story-card" href="#/learn/${s.id}" style="--card:${s.color}">
+          <div class="card-cover"><img src="${s.cover}" alt="" loading="lazy" width="800" height="600"></div>
+          <div class="card-body"><h3 class="card-title">${L(s.title, { cls: "card-title-line" })}</h3>
+          <p class="meta">${icons.puzzle}${T("storyGames", {}, { cls: "meta-part" })}</p></div></a>`
+      : "").join("");
+    root.innerHTML = `${header({ backHref: "#/" })}
+    <main class="home"><h1 class="page-title">${T("games")}</h1><div class="story-grid">${cards}</div></main>`;
+  };
+  render();
+  return { onLangChange: render };
+}

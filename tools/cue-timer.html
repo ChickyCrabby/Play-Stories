@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Play Stories · Cue timer (for grown-ups)</title>
+<style>
+  body { font: 16px/1.45 system-ui, -apple-system, "PingFang SC", sans-serif; margin: 0; background: #FFF8F0; color: #4A3F63; }
+  header { padding: 16px 20px; background: #FFD6E0; }
+  h1 { margin: 0 0 4px; font-size: 22px; }
+  main { padding: 12px 20px 40px; max-width: 1000px; }
+  .row { display: grid; grid-template-columns: 90px 1fr auto; gap: 10px; align-items: center; padding: 10px; margin: 8px 0; background: #fff; border-radius: 14px; }
+  .row.missing { opacity: .55; }
+  .file { font: 12px ui-monospace, monospace; color: #6E6488; }
+  button { min-height: 40px; padding: 0 14px; border-radius: 999px; border: 0; background: #E6DEFF; font-weight: 700; cursor: pointer; }
+  button.mark { background: #FFF1B8; }
+  button:disabled { opacity: .4; cursor: default; }
+  .cues { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+  .t { font: 13px ui-monospace, monospace; }
+  .bar { position: sticky; top: 0; display: flex; gap: 8px; flex-wrap: wrap; padding: 10px 20px; background: #FFF8F0; border-bottom: 1px solid #eee; }
+  select { min-height: 40px; border-radius: 10px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Cue timer · 动画时间点</h1>
+  <p>For grown-ups preparing the narration. Play each recorded sentence and press the cue word button <b>the moment you hear the word</b>.
+  The time is saved as <code>"at"</code> for that language so the pictures move exactly with the narrator. Then download the updated story file and replace
+  <code>data/stories/three-little-pigs.json</code>. Sentences without an MP3 (status "missing" in the audio manifest) are greyed out.</p>
+</header>
+<div class="bar">
+  <select id="lang"><option value="en">English</option><option value="zh">中文</option></select>
+  <button id="download">Download updated story JSON</button>
+  <span id="msg" aria-live="polite"></span>
+</div>
+<main id="list">Loading…</main>
+<script>
+{
+  const STORY = "../data/stories/three-little-pigs.json";
+  const MANIFEST = "../data/audio-manifest.json";
+  const PLAYABLE = new Set(["draft", "review", "approved"]);
+  const audio = new Audio();
+  let story, manifest = {}, lang = "en", current = null;
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+  const render = () => {
+    const rows = [];
+    story.pages.forEach(p => p.sentences.forEach(s => {
+      const file = s.audio[lang];
+      const ok = PLAYABLE.has(manifest[file]?.status);
+      const cues = p.animation.cues.map((c, i) => ({ c, i })).filter(x => x.c.sentence === s.id && x.c.word);
+      rows.push(`<div class="row ${ok ? "" : "missing"}">
+        <div><b>${p.id.toUpperCase()}</b> ${s.id}</div>
+        <div>${esc(s.text[lang])}<div class="file">${esc(file)} · ${esc(manifest[file]?.status || "missing")}</div>
+          <div class="cues">${cues.map(({ c, i }) => `<button class="mark" data-page="${p.id}" data-cue="${i}" ${ok ? "" : "disabled"}>
+            ${esc(c.word[lang])} → ${esc(c.action)} <span class="t">${typeof c.at?.[lang] === "number" ? c.at[lang].toFixed(2) + " s" : "—"}</span></button>`).join("") || "<i>no cue words</i>"}</div></div>
+        <button data-play="${esc(file)}" ${ok ? "" : "disabled"}>▶ Play</button></div>`);
+    }));
+    document.getElementById("list").innerHTML = rows.join("");
+  };
+
+  document.addEventListener("click", e => {
+    const play = e.target.closest("[data-play]");
+    if (play) { current = play.dataset.play; audio.src = "../" + current; audio.currentTime = 0; audio.play(); return; }
+    const mark = e.target.closest("[data-cue]");
+    if (mark) {
+      if (audio.paused || !audio.src) { msg("Play the sentence first, then press the word when you hear it."); return; }
+      const page = story.pages.find(p => p.id === mark.dataset.page);
+      const cue = page.animation.cues[Number(mark.dataset.cue)];
+      // Several cues may share one word: mark them all.
+      page.animation.cues.filter(c => c.sentence === cue.sentence && c.word && c.word[lang] === cue.word[lang])
+        .forEach(c => { c.at = Object.assign({}, c.at, { [lang]: Math.round(audio.currentTime * 100) / 100 }); });
+      msg(`Marked “${cue.word[lang]}” at ${audio.currentTime.toFixed(2)} s`);
+      render();
+    }
+  });
+  document.getElementById("lang").addEventListener("change", e => { lang = e.target.value; render(); });
+  document.getElementById("download").addEventListener("click", () => {
+    const blob = new Blob([JSON.stringify(story, null, 2) + "\n"], { type: "application/json" });
+    const a = Object.assign(document.createElement("a"), { href: URL.createObjectURL(blob), download: "three-little-pigs.json" });
+    a.click();
+  });
+  const msg = t => { document.getElementById("msg").textContent = t; };
+
+  Promise.all([fetch(STORY).then(r => r.json()), fetch(MANIFEST).then(r => r.json())]).then(([s, m]) => {
+    story = s;
+    for (const f of m.files) manifest[f.file] = f;
+    render();
+  }).catch(() => { document.getElementById("list").textContent = "Could not load the story. Open this page from the website (not as a file)."; });
+}
+</script>
+</body>
+</html>

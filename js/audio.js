@@ -1,19 +1,24 @@
-// Play Stories – audio manager.
-// • One audio channel: starting anything new stops whatever was playing (no overlaps).
-// • Pre-generated MP3 is the primary source. data/audio-manifest.json says which files exist.
-// • If an MP3 is missing, a clearly-labelled temporary device voice can be used (parent setting),
-//   otherwise the reader shows "Audio coming soon". It is never substituted silently.
-// • Mobile browsers only allow sound after a tap, so unlock() runs on the first touch.
+// Play Stories – narration audio manager.
+// • One voice channel: narration, vocabulary and prompts never overlap (anything new stops the old).
+// • Pre-recorded MP3 first (one file per sentence); data/audio-manifest.json says which files exist.
+// • Missing MP3 → clearly labelled temporary device voice (parent setting) or "Audio coming soon".
+// • True pause / resume: MP3 resumes from the same moment; the device voice restarts the
+//   current sentence (browsers cannot resume speech reliably).
+// • Publishes a timeline (start / pause / resume / end / stop per sentence) for text highlighting
+//   and animation sync.
+// • Mobile browsers only allow sound after a tap: unlock() runs on the first touch.
+import { sfx } from "./sfx.js";
 
 const SILENT_WAV = "data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=";
 const PLAYABLE = new Set(["draft", "review", "approved"]);
-const RATE = { normal: 1.0, slow: 0.85 };                 // MP3 playbackRate
+const RATE = { normal: 1.0, slow: 0.85 };                 // MP3 playbackRate (pitch preserved)
 const TTS_RATE = { en: 0.9, zh: 0.85 };                   // device-voice base rate (toddler pace)
 const PREFERRED_VOICES = {
   en: ["Serena", "Kate", "Stephanie", "Martha", "Libby", "Sonia", "Google UK English Female", "Karen", "Samantha"],
   zh: ["Tingting", "Ting-Ting", "Xiaoxiao", "Huihui", "Yaoyao", "Google 普通话", "Lili", "Meijia"]
 };
 const LOCALE = { en: "en-GB", zh: "zh-CN" };
+const GAP_SAME_LANG = 300, GAP_NEW_LANG = 550;            // pauses between sentences (ms)
 
 class AudioManager {
   constructor() {
@@ -25,12 +30,15 @@ class AudioManager {
     this.speed = "normal";
     this.previewVoice = true;
     this.listeners = new Set();
-    this.clipListeners = new Set();                  // narration timeline events for the animation engine
-    this.clip = null;                                 // { id, lang, text, source, kind, startedAt, est, charIndex }
+    this.clipListeners = new Set();
+    this.state = { playing: false, paused: false, source: null };
+    this.clip = null;
     this.clipSeq = 0;
-    this.state = { playing: false, source: null };   // source: "mp3" | "preview" | "missing"
+    this.session = 0;
     this.voices = [];
-    this._utter = null;                               // keep a reference (iOS garbage-collects utterances)
+    this._utter = null;
+    this._resume = null;          // resolves when resume() is called
+    this._preloaded = new Map();
     if ("speechSynthesis" in window) {
       const load = () => { this.voices = speechSynthesis.getVoices(); };
       load();
@@ -56,6 +64,7 @@ class AudioManager {
   unlock() {
     if (this.unlocked) return;
     this.unlocked = true;
+    try { if (navigator.audioSession) navigator.audioSession.type = "playback"; } catch { /* Safari 16.4+ only */ }
     try {
       this.el.src = SILENT_WAV;
       const p = this.el.play();
@@ -64,94 +73,177 @@ class AudioManager {
     if ("speechSynthesis" in window) {
       try { const u = new SpeechSynthesisUtterance(" "); u.volume = 0; speechSynthesis.speak(u); } catch { /* ignore */ }
     }
+    sfx.unlock();
   }
 
   onChange(fn) { this.listeners.add(fn); return () => this.listeners.delete(fn); }
   _set(patch) { this.state = { ...this.state, ...patch }; this.listeners.forEach(fn => fn(this.state)); }
 
-  /** Timeline events: { type: "start" | "end" | "stop", clip }. */
+  /** Timeline events: { type: "start" | "pause" | "resume" | "end" | "stop", clip }. */
   onClip(fn) { this.clipListeners.add(fn); return () => this.clipListeners.delete(fn); }
-  _emitClip(type) { const clip = this.clip; if (clip) this.clipListeners.forEach(fn => fn({ type, clip })); }
+  _emit(type) { const clip = this.clip; if (clip) this.clipListeners.forEach(fn => fn({ type, clip })); }
 
-  /** Estimated spoken length in seconds (used when there is no MP3 timing). */
+  hasFile(src) { return !!src && PLAYABLE.has(this.manifest[src]?.status); }
+
+  /** Estimated spoken length in seconds (used when there is no MP3). */
   estimate(text, lang) {
-    const perSec = lang === "zh" ? 4.2 : 13;
-    return (0.5 + (text || "").length / perSec) / (this.speed === "slow" ? 0.82 : 1);
+    const perSec = lang === "zh" ? 3.6 : 12;
+    return (0.6 + (text || "").length / perSec) / (this.speed === "slow" ? 0.82 : 1);
   }
 
-  /** Where the current clip is right now: { id, lang, source, t (s), frac (0–1), charIndex }. */
+  /** Where the current clip is: { id, lang, sentence, source, kind, t (s), frac (0–1), charIndex, paused }. */
   progress() {
     const c = this.clip;
     if (!c) return null;
-    let t = (performance.now() - c.startedAt) / 1000, dur = c.est;
+    let t, dur = c.est;
     if (c.source === "mp3") {
       t = this.el.currentTime || 0;
       if (isFinite(this.el.duration) && this.el.duration > 0) dur = this.el.duration;
+    } else {
+      const now = c.pausedAt ?? performance.now();
+      t = Math.max(0, (now - c.startedAt - c.pausedTotal) / 1000);
     }
-    return { id: c.id, lang: c.lang, source: c.source, kind: c.kind, t, frac: Math.min(1, t / dur), charIndex: c.charIndex };
+    return { id: c.id, lang: c.lang, sentence: c.sentence, source: c.source, kind: c.kind,
+             t, frac: Math.min(1, t / dur), charIndex: c.charIndex, paused: !!c.pausedAt };
   }
 
-  hasFile(src) { return !!src && PLAYABLE.has(this.manifest[src]?.status); }
+  /** Warm the cache for the next page's sentences (only files that exist). */
+  preload(srcs) {
+    for (const src of srcs) {
+      if (!this.hasFile(src) || this._preloaded.has(src)) continue;
+      const a = new Audio();
+      a.preload = "auto";
+      a.src = src;
+      this._preloaded.set(src, a);
+      if (this._preloaded.size > 16) this._preloaded.delete(this._preloaded.keys().next().value);
+    }
+  }
 
   /** Stop everything immediately. */
   stop() {
     this.token++;
-    if (this.clip) { this._emitClip("stop"); this.clip = null; }
+    if (this.clip) { this._emit("stop"); this.clip = null; }
+    this._resume?.(false);
+    this._resume = null;
+    this._fileDone?.();
     try { this.el.pause(); this.el.removeAttribute("src"); this.el.load(); } catch { /* ignore */ }
     if ("speechSynthesis" in window) { try { speechSynthesis.cancel(); } catch { /* ignore */ } }
     this._utter = null;
-    this._set({ playing: false });
+    this._set({ playing: false, paused: false });
   }
 
+  /** Pause the current narration (keeps the place). */
+  pause() {
+    if (!this.state.playing || this.state.paused) return;
+    const c = this.clip;
+    this._set({ playing: false, paused: true });
+    if (c) {
+      c.pausedAt = performance.now();
+      if (c.source === "mp3") { try { this.el.pause(); } catch { /* ignore */ } }
+      if (c.source === "preview") {
+        c.restart = true;
+        try { speechSynthesis.cancel(); } catch { /* ignore */ }
+        c._abort?.();                      // some browsers never report the cancel: finish the attempt ourselves
+      }
+      this._emit("pause");
+    }
+  }
+
+  /** Continue after pause(). */
+  resume() {
+    if (!this.state.paused) return false;
+    const c = this.clip;
+    this._set({ playing: true, paused: false });
+    if (c) {
+      if (c.source === "preview") {           // speech restarts the sentence
+        c.startedAt = performance.now(); c.pausedTotal = 0; c.charIndex = null;
+      } else {
+        c.pausedTotal += performance.now() - c.pausedAt;
+      }
+      c.pausedAt = null;
+      if (c.source === "mp3") { const p = this.el.play(); if (p && p.catch) p.catch(() => {}); }
+      this._emit("resume");
+    }
+    const r = this._resume; this._resume = null; r?.(true);
+    return true;
+  }
+
+  togglePause() { if (this.state.paused) this.resume(); else this.pause(); }
+
+  _waitResume() { return new Promise(r => { this._resume = r; }); }
+
   /**
-   * Play clips one after another: [{ src, text, lang }]. Resolves true when all finished,
-   * false if interrupted by stop() / another play().
+   * Play clips one after another: [{ src, text, lang, sentence?, speaker?, pitch?, rate? }].
+   * meta.kind: "narration" | "word" | "prompt". Resolves true when all finished, false if stopped.
    */
   async play(clips, meta = {}) {
     this.stop();
     const my = this.token;
-    this._set({ playing: true, source: null });
+    const session = ++this.session;
+    this._set({ playing: true, paused: false, source: null });
     for (let i = 0; i < clips.length; i++) {
       if (my !== this.token) return false;
-      if (i > 0) await wait(450);                    // short gap between English and Mandarin
+      if (i > 0) await this._gap(clips[i].lang !== clips[i - 1].lang ? GAP_NEW_LANG : GAP_SAME_LANG, my);
       if (my !== this.token) return false;
-      await this._playOne(clips[i], my, meta.kind || "other");
+      await this._playOne(clips[i], my, meta.kind || "other", session, i);
     }
     if (my !== this.token) return false;
     this._set({ playing: false });
     return true;
   }
 
-  async _playOne({ src, text, lang }, my, kind) {
+  async _gap(ms, my) {
+    let left = ms;
+    while (left > 0 && my === this.token) {
+      if (this.state.paused && !(await this._waitResume())) return;
+      const step = Math.min(left, 50);
+      await wait(step);
+      if (!this.state.paused) left -= step;
+    }
+  }
+
+  async _playOne(clipIn, my, kind, session, index) {
+    const { src, text, lang } = clipIn;
     const source = this.hasFile(src) ? "mp3"
       : (this.previewVoice && text && "speechSynthesis" in window) ? "preview" : "missing";
     this._set({ source });
-    this.clip = { id: ++this.clipSeq, lang, text: text || "", source, kind,
-                  startedAt: performance.now(), est: this.estimate(text, lang), charIndex: null };
-    this._emitClip("start");
+    this.clip = { ...clipIn, id: ++this.clipSeq, session, index, text: text || "", source, kind,
+                  startedAt: performance.now(), pausedAt: null, pausedTotal: 0,
+                  est: this.estimate(text, lang), charIndex: null };
+    this._emit("start");
     if (source === "mp3") await this._playFile(src, my);
-    else if (source === "preview") await this._speak(text, lang, my);
-    else await wait(this.clip.est * 1000);           // no audio: keep pictures & page-turn timing natural
-    if (my === this.token && this.clip) { this._emitClip("end"); this.clip = null; }
+    else if (source === "preview") await this._speak(this.clip, my);
+    else await this._timer(this.clip.est * 1000, my);
+    if (my === this.token && this.clip) { this._emit("end"); this.clip = null; }
+  }
+
+  async _timer(ms, my) {                       // "no audio" clips still take natural time (pausable)
+    let left = ms;
+    while (left > 0 && my === this.token) {
+      if (this.state.paused && !(await this._waitResume())) return;
+      const step = Math.min(left, 50);
+      await wait(step);
+      if (!this.state.paused) left -= step;
+    }
   }
 
   _playFile(src, my) {
     return new Promise(resolve => {
       const el = this.el;
-      const done = () => { el.onended = el.onerror = null; resolve(); };
+      const done = () => { el.onended = el.onerror = null; this._fileDone = null; resolve(); };
+      this._fileDone = done;
       el.onended = done;
       el.onerror = done;
       el.src = src;
       el.playbackRate = RATE[this.speed] || 1;
       if ("preservesPitch" in el) el.preservesPitch = true;
       const p = el.play();
-      if (p && p.catch) p.catch(done);
+      if (p && p.catch) p.catch(err => { if (err?.name !== "AbortError") done(); });
       if (my !== this.token) done();
     });
   }
 
   _pickVoice(lang) {
-    const locale = LOCALE[lang];
     const all = this.voices.length ? this.voices : (speechSynthesis.getVoices?.() || []);
     const matches = all.filter(v => v.lang && v.lang.replace("_", "-").toLowerCase().startsWith(lang === "zh" ? "zh-cn" : "en-gb"));
     const pool = matches.length ? matches
@@ -163,26 +255,34 @@ class AudioManager {
     return pool[0] || null;
   }
 
-  _speak(text, lang, my) {
-    return new Promise(resolve => {
-      const u = new SpeechSynthesisUtterance(text);
-      u.lang = LOCALE[lang];
-      const v = this._pickVoice(lang);
-      if (v) u.voice = v;
-      u.rate = TTS_RATE[lang] * (this.speed === "slow" ? 0.82 : 1);
-      u.pitch = 1.08;
-      let finished = false;
-      const done = () => { if (finished) return; finished = true; clearTimeout(guard); resolve(); };
-      // Safety net: some mobile browsers never fire onend.
-      const guard = setTimeout(done, 2500 + text.length * (lang === "zh" ? 420 : 160));
-      u.onend = done;
-      u.onerror = done;
-      u.onboundary = e => { if (this.clip && typeof e.charIndex === "number") this.clip.charIndex = e.charIndex; };
-      u.onstart = () => { if (this.clip) this.clip.startedAt = performance.now(); };
-      this._utter = u;
-      if (my !== this.token) return done();
-      speechSynthesis.speak(u);
-    });
+  /** Device voice for one sentence; survives pause (restarts the sentence on resume). */
+  async _speak(clip, my) {
+    while (my === this.token) {
+      const finished = await new Promise(resolve => {
+        const u = new SpeechSynthesisUtterance(clip.text);
+        u.lang = LOCALE[clip.lang];
+        const v = this._pickVoice(clip.lang);
+        if (v) u.voice = v;
+        u.rate = TTS_RATE[clip.lang] * (clip.rate || 1) * (this.speed === "slow" ? 0.82 : 1);
+        u.pitch = Math.min(2, clip.pitch || 1.08);
+        let settled = false;
+        const done = ok => { if (settled) return; settled = true; clearTimeout(guard); resolve(ok); };
+        // Safety net: some mobile browsers never fire onend.
+        const guard = setTimeout(() => done(true), 2500 + clip.text.length * (clip.lang === "zh" ? 420 : 160));
+        clip._abort = () => done(false);
+        u.onend = () => done(!clip.restart);
+        u.onerror = () => done(!clip.restart);
+        u.onboundary = e => { if (this.clip === clip && typeof e.charIndex === "number") clip.charIndex = e.charIndex; };
+        u.onstart = () => { if (this.clip === clip && !clip.pausedAt) { clip.startedAt = performance.now(); clip.pausedTotal = 0; } };
+        this._utter = u;
+        if (my !== this.token) return done(true);
+        speechSynthesis.speak(u);
+      });
+      if (finished || my !== this.token) return;
+      // Paused mid-sentence: wait, then say the sentence again.
+      clip.restart = false;
+      if (this.state.paused && !(await this._waitResume())) return;
+    }
   }
 }
 

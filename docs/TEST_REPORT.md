@@ -1,3 +1,40 @@
+# Test Report — v0.3.0 (2026-11-28) · Storytelling experience
+
+**Environment:** headless Google Chrome (Playwright) served locally, with touch emulation at iPhone (390×844), iPhone SE (375×667), iPhone landscape (844×390), iPad (820×1180) and iPad landscape (1180×820) sizes. The narrator was simulated with a mock device voice that sends word-boundary events, so timing and order could be checked. MP3 pause/resume and MP3 cue timing were checked with temporary test tones, which were removed afterwards.
+
+**NOT tested yet:** real iPhone Safari, iPad Safari or Android Chrome; real narration recordings (none exist); real device voices; how the draft sound effects actually sound; Web Audio with the iPhone silent switch; real browser full-screen on iPad.
+
+## Feature checks: 54/54 passing
+- Story page: Read to Me, Read & Play, Story Cinema and Games active; Bedtime still "coming soon" ✅
+- Narration plays sentence by sentence in order; the current sentence is highlighted, and the highlight clears at the end ✅
+- Story actions run in **Gentle** (default): waves, nods for each colour word in order, hops ✅
+- Pause freezes actions and keeps the highlight; Resume continues the same sentence (not the start of the page); the build finishes; build sounds play ✅
+- Bilingual: 3 English sentences, then 3 Mandarin; the brick build replays for Mandarin ✅
+- Character voices: wolf lower and pigs higher than the narrator (preview pitch); wolf walk + footsteps ✅
+- Gentle: tap says the word without a tap animation · Interactive: tap pig → wave + pig sound · Off: no animations, house complete ✅
+- Sound-effects setting applied ✅
+- Read & Play, all 8 pages complete (count with a wrong answer first, find straw with a miss first, find sticks, build 5 taps, find wolf, blow 3 taps, choose house, wave to all pigs); Next pulses; praise + chime ✅
+- Learning games: wrong answers never advance; all 7 questions → "All done", 7 stars, no scores or timers shown ✅
+- Story Cinema: picture fills the screen; narration starts automatically; subtitle = current sentence; controls fade after 3 s and return on tap; subtitles can be hidden or switched to 中文; pause/resume; next page; automatic page turn 7 → 8; The End card; exit returns to the story page ✅
+
+## Other checks
+- MP3 pause at 1.29 s → resume at 1.29 s (continues in place); "Preview voice" badge hidden for MP3 ✅
+- MP3 cue time (`at`) fires at the recorded second ✅ (v0.2 check, same code path)
+- Regression, 13/13: home → story, language switch keeps the page and reads Mandarin, `<html lang>`, language saved, next page, continue from page, end screen offers games, invalid page, unknown route, bedtime placeholder, parents gate, new settings, swipe ✅
+- Reduce Motion: reader and cinema fully still, nothing hidden ✅ · Background: scene animations paused ✅
+- Layout: no horizontal scrolling and **no text scrolling** on any tested size in English and EN+中 (pages 1 and 8, the longest). Smallest iPhone in bilingual mode hides the duplicate word buttons to fit ✅
+- No console errors from the app ✅
+
+## Known issues / limits
+1. **No recorded narration.** The device voice is used and labelled; quality varies by device.
+2. Device-voice resume restarts the current sentence (browser limitation); recorded MP3 resumes exactly.
+3. Draft sound effects haven't been listened to by a person. Web Audio may be muted by the iPhone silent switch on older iOS (iOS 16.4+ is asked to use "playback" mode).
+4. iPhone Safari has no real full-screen for pages, so Story Cinema uses a full-window layout there. "Add to Home Screen" gives the cleanest view.
+5. Cue timings in the story are word-position estimates until real MP3s are timed with `tools/cue-timer.html`.
+6. Illustrations are refined generated art, not hand-painted.
+
+---
+
 # Test Report — v0.2.0 (2026-11-28) · Animations
 
 **Environment:** headless Google Chrome (Playwright), local web server, iPhone (390×844, touch) and iPad (820×1180) sizes. The narrator was simulated with a mock device voice that sends word-boundary events, so timing could be checked. The MP3 timing path was checked with a temporary 2-second test tone (removed afterwards).

@@ -2,7 +2,15 @@
 
 Bilingual (English / 简体中文) interactive picture stories for children aged 2–4. No ads, no accounts, no tracking.
 
-**Version:** 0.2.0 (Phase 1 + living picture book animations) — see `CHANGELOG.md`.
+**Version:** 0.3.0 — storytelling experience (see `CHANGELOG.md`). **Live:** https://chickycrabby.github.io/Play-Stories/
+
+| | Status |
+|---|---|
+| Story Library, Read to Me (sentence highlighting, pause/resume), Read & Play, Story Cinema, learning games, animations, sound-effect system | ✅ built, tested in desktop Chrome at phone/tablet sizes |
+| Illustrations (layered SVG v0.3), 12 sound effects | 🟡 draft — needs review |
+| Narration and all spoken audio (170 clips) | ⬜ missing — device "Preview voice" used meanwhile |
+| Real iPhone / iPad / Android testing | ⬜ not done yet |
+| Bedtime mode, offline/PWA | ⬜ Phase 4 |
 
 ## Run locally
 ES modules need a web server:
@@ -13,20 +21,23 @@ python3 -m http.server 8000
 ```
 
 ## Deploy to GitHub Pages
+See `docs/DEPLOYMENT.md` (already set up). Summary:
 1. Create a **new** repository named `Play-Stories` (do not reuse Play ABC).
 2. Upload the contents of this folder to the `main` branch (keep `.nojekyll`).
 3. Settings › Pages › Source: *Deploy from a branch* › `main` / root.
 4. The site will be at `https://<username>.github.io/Play-Stories/`. All paths are relative, so it works in a sub-folder.
 
 ## Add narration audio
-See `docs/ASSET_CHECKLIST.md`. Drop MP3s in `assets/audio/…`, then run `python3 tools/build_audio_manifest.py`.
+Recording script: `docs/AUDIO_SCRIPT.md`. Drop MP3s in `assets/audio/…`, run `python3 tools/build_audio_manifest.py`, then time the cue words with `tools/cue-timer.html`.
 
 ## Edit or add a story
 Story content is JSON in `data/stories/`. Add the story to `data/stories.json` with `"status": "available"`. The same reader is used for every story.
 
 ## Docs
 - `docs/PLAN.md` — structure, design, language system, file layout, roadmap
-- `docs/ANIMATION.md` — animation levels, layer contract, narration sync, taps
+- `docs/ANIMATION.md` — animation levels, narration sync, sound effects, Read & Play
+- `docs/AUDIO_SCRIPT.md` — recording script (EN + 中文, voices, cue words)
+- `docs/DEPLOYMENT.md` — GitHub Pages
 - `docs/ASSET_CHECKLIST.md` — illustrations and audio needed
 - `docs/DECISION_LOG.md` — decisions and open questions
 - `docs/TEST_REPORT.md` — what was tested and known issues
