@@ -38,22 +38,22 @@ _Generated from the story JSON by `tools/export_audio_script.py` – do not edit
 ### Page 2
 | File | Speaker | English | 中文 | Cue words (mark these) | Status en / zh |
 |---|---|---|---|---|---|
-| `page-02-s1.mp3` | Narrator | The pig in the yellow hat built a house of straw. | 戴黄帽子的小猪，用稻草盖了一座房子。 | built / 盖 | 🟡 draft / 🟡 draft |
-| `page-02-s2.mp3` | Narrator | Swish, swish! It was done in no time. | 沙沙，沙沙！一下子就盖好了。 | — | 🟡 draft / 🟡 draft |
+| `page-02-s1.mp3` | Narrator | The pig in the yellow hat built a house of straw. | 戴黄帽子的小猪，用稻草盖了一座房子。 | built / 盖; straw / 稻草 | 🟡 draft / 🟡 draft |
+| `page-02-s2.mp3` | Narrator | Swish, swish! It was done in no time. | 沙沙，沙沙！一下子就盖好了。 | Swish / 沙沙 | 🟡 draft / 🟡 draft |
 | `page-02-s3.mp3` | Pig in the yellow hat | “My straw house is ready!” | “我的草房子盖好啦！” | — | 🟡 draft / 🟡 draft |
 
 ### Page 3
 | File | Speaker | English | 中文 | Cue words (mark these) | Status en / zh |
 |---|---|---|---|---|---|
-| `page-03-s1.mp3` | Narrator | The pig in the green hat built a house of sticks. | 戴绿帽子的小猪，用木棍盖了一座房子。 | built / 盖 | 🟡 draft / 🟡 draft |
-| `page-03-s2.mp3` | Narrator | Tap, tap, tap! Up went the sticks, one by one. | 嗒、嗒、嗒！木棍一根一根地立起来了。 | — | 🟡 draft / 🟡 draft |
+| `page-03-s1.mp3` | Narrator | The pig in the green hat built a house of sticks. | 戴绿帽子的小猪，用木棍盖了一座房子。 | built / 盖; sticks / 木棍 | 🟡 draft / 🟡 draft |
+| `page-03-s2.mp3` | Narrator | Tap, tap, tap! Up went the sticks, one by one. | 嗒、嗒、嗒！木棍一根一根地立起来了。 | Tap / 嗒 | 🟡 draft / 🟡 draft |
 | `page-03-s3.mp3` | Pig in the green hat | “My stick house is ready!” | “我的木房子盖好啦！” | — | 🟡 draft / 🟡 draft |
 
 ### Page 4
 | File | Speaker | English | 中文 | Cue words (mark these) | Status en / zh |
 |---|---|---|---|---|---|
-| `page-04-s1.mp3` | Narrator | The pig in the blue cap built a house of bricks. | 戴蓝帽子的小猪，用砖块盖了一座房子。 | built / 盖 | 🟡 draft / 🟡 draft |
-| `page-04-s2.mp3` | Narrator | Brick by brick, slowly and carefully. | 一块又一块，慢慢地、仔细地盖。 | — | 🟡 draft / 🟡 draft |
+| `page-04-s1.mp3` | Narrator | The pig in the blue cap built a house of bricks. | 戴蓝帽子的小猪，用砖块盖了一座房子。 | bricks / 砖块; built / 盖 | 🟡 draft / 🟡 draft |
+| `page-04-s2.mp3` | Narrator | Brick by brick, slowly and carefully. | 一块又一块，慢慢地、仔细地盖。 | Brick by brick / 一块又一块 | 🟡 draft / 🟡 draft |
 | `page-04-s3.mp3` | Pig in the blue cap | “My brick house is nice and strong!” | “我的砖房子又漂亮又结实！” | strong / 结实 | 🟡 draft / 🟡 draft |
 
 ### Page 5
@@ -74,7 +74,7 @@ _Generated from the story JSON by `tools/export_audio_script.py` – do not edit
 |---|---|---|---|---|---|
 | `page-07-s1.mp3` | Narrator | The three little pigs were safe inside the brick house. | 三只小猪在砖房子里，很安全。 | brick house / 砖房子; safe / 安全 | 🟡 draft / 🟡 draft |
 | `page-07-s2.mp3` | All three pigs | “Hooray! We are safe!” | “太好了！我们很安全！” | — | 🟡 draft / 🟡 draft |
-| `page-07-s3.mp3` | Narrator | The wolf was all out of puff. | 狼吹得一点力气也没有了。 | — | 🟡 draft / 🟡 draft |
+| `page-07-s3.mp3` | Narrator | The wolf was all out of puff. | 狼吹得一点力气也没有了。 | puff / 力气 | 🟡 draft / 🟡 draft |
 
 ### Page 8
 | File | Speaker | English | 中文 | Cue words (mark these) | Status en / zh |
