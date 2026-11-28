@@ -1,3 +1,13 @@
+# Test Report — v0.6.0 (2026-11-28) · All pages painted, blinks
+
+- All 8 pages render the painted scenes; no missing files (no HTTP errors) ✅
+- Blink frames checked visually for all 3 pigs (front and waving) and 3 wolf poses: same face, no jump or rim ✅
+- Whole story in EN+中 with the MP3s: every word-cued action, including the new page 7 wolf nod and page 8 wolf leave, starts within 0.02 s of its word ✅. Page 6 wind gusts have no target in the painted scene (the wind is painted on the wolf). This was already the case in v0.5.1 ❕
+- Feature suite 54/54 · regression 13/13 · layouts at 5 sizes, no overflow ✅
+- **Not done:** real iPhone/iPad; owner review of the new pages in motion.
+
+---
+
 # Test Report — v0.5.0 (2026-11-28) · ChatGPT art on page 4
 
 - Page 4 painted scene renders on iPad and iPhone sizes; no missing files (no HTTP errors) ✅

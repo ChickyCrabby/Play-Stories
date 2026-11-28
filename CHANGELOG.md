@@ -1,5 +1,15 @@
 # Changelog
 
+## v0.6.0 — 2026-11-28 — All 8 pages painted, every character blinks
+- **Pages 7 and 8 now use painted art.** Page 7: the three pigs safe at the strong brick house and a tired wolf who nods when he is "all out of puff". Page 8: the rainbow meadow, two pigs waving, the blue-cap pig and the brick house, and the wolf saying goodbye.
+- **Every pig and the wolf blink** on all pages. Pig blinks are drawn onto the original art: the open eyes are painted over with skin and soft closed-eye lines are added. ChatGPT's eyes-closed versions were redrawn up to 76 px off, so swapping them in would make the face jump. The wolf uses ChatGPT's own eyes-closed sheet, which lines up exactly.
+- New action **leave**: the wolf takes a few steps away, fades, then comes back to his spot. It runs on "Goodbye" / 再见 (before, he walked in).
+- The painted **rainbow** swells and brightens when tapped.
+- New **cover** (three pigs with straw, sticks and a brick in front of the brick house) for the library, story page and end screen.
+- `tools/process_art.py round3` and `tools/audio/fill_cue_times.py` (sets cue times from the existing word timings without regenerating audio).
+- Not used: the blue-pig waving pictures, wolf-goodbye, the pig with straw and the pig with sticks (outlined style, a star on the cap, a small fang); the titled cover (frowning wolf); the window-pigs house (only in the small overview sheet, with a coloured haze). Originals kept in `art-source/`.
+- Removed the ChatGPT upload test file.
+
 ## v0.5.1 — 2026-11-28 — Pages 1–6 painted (ChatGPT art)
 - Painted scenes now on **pages 1, 2, 3, 4, 5 and 6**: meadow and path backgrounds, straw / stick / brick houses (built band by band in time with the narration), straw bundle, stick pile, brick stack, the three pigs (from the character sheet) and the lilac wolf (3/4 view walking in, blowing pose).
 - Game picture choices now all use the painted art (houses, straw, sticks, bricks, pigs, wolf).

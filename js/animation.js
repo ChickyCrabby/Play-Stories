@@ -22,6 +22,7 @@ export const ANIM_LEVELS = ["off", "gentle", "interactive"];
 const ACTIONS = {
   wave: { ms: 2300 }, hop: { ms: 1550, sfx: "boing" }, bob: { ms: 1700 }, nod: { ms: 1450 }, talk: { ms: 1700 },
   build: { prep: true }, walk: { ms: 3100, prep: true, sfx: "footsteps" },
+  leave: { ms: 4300, sfx: "footsteps" },
   blow: { ms: 2950, sfx: "wind" }, gust: { ms: 3400 }, shine: { ms: 2800, sfx: "sparkle" },
   wiggle: { ms: 1250, sfx: "boing" }, bloom: { ms: 1050, sfx: "pop" }, glow: { ms: 1550, sfx: "sparkle" },
   flutter: { ms: 1650, sfx: "pop" }, puff: { ms: 1050, sfx: "pop" }, shake: { ms: 1250, sfx: "straw" },

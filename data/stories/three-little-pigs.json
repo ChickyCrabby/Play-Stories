@@ -1,7 +1,7 @@
 {
   "id": "three-little-pigs",
   "schemaVersion": 2,
-  "contentVersion": "0.3.0",
+  "contentVersion": "0.4.0",
   "title": {
     "en": "The Three Little Pigs",
     "zh": "三只小猪"
@@ -13,7 +13,7 @@
   },
   "durationMin": 4,
   "ageRange": "2-4",
-  "cover": "assets/images/three-little-pigs/cover.svg",
+  "cover": "assets/images/three-little-pigs/cover.webp",
   "theme": {
     "color": "#FFD6E0",
     "accent": "#F29A86"
@@ -558,7 +558,7 @@
       },
       "scene": {
         "enabled": true,
-        "status": "ChatGPT artwork (draft). Character poses from the character sheets until page-specific poses arrive.",
+        "status": "ChatGPT artwork (draft, owner review). Blinks on every character.",
         "size": [
           800,
           600
@@ -583,7 +583,8 @@
               560
             ],
             "w": 205,
-            "h": 272
+            "h": 272,
+            "blink": "assets/images/three-little-pigs/raster/characters/pig-yellow-front-blink.webp"
           },
           {
             "type": "char",
@@ -596,7 +597,8 @@
               572
             ],
             "w": 196,
-            "h": 308
+            "h": 308,
+            "blink": "assets/images/three-little-pigs/raster/characters/pig-green-front-blink.webp"
           },
           {
             "type": "char",
@@ -609,7 +611,8 @@
               560
             ],
             "w": 197,
-            "h": 290
+            "h": 290,
+            "blink": "assets/images/three-little-pigs/raster/characters/pig-blue-front-blink.webp"
           }
         ]
       }
@@ -750,7 +753,7 @@
       },
       "scene": {
         "enabled": true,
-        "status": "ChatGPT artwork (draft). Character poses from the character sheets until page-specific poses arrive.",
+        "status": "ChatGPT artwork (draft, owner review). Blinks on every character.",
         "size": [
           800,
           600
@@ -797,7 +800,8 @@
               578
             ],
             "w": 226,
-            "h": 300
+            "h": 300,
+            "blink": "assets/images/three-little-pigs/raster/characters/pig-yellow-front-blink.webp"
           }
         ]
       }
@@ -938,7 +942,7 @@
       },
       "scene": {
         "enabled": true,
-        "status": "ChatGPT artwork (draft). Character poses from the character sheets until page-specific poses arrive.",
+        "status": "ChatGPT artwork (draft, owner review). Blinks on every character.",
         "size": [
           800,
           600
@@ -985,7 +989,8 @@
               580
             ],
             "w": 210,
-            "h": 330
+            "h": 330,
+            "blink": "assets/images/three-little-pigs/raster/characters/pig-green-front-blink.webp"
           }
         ]
       }
@@ -1135,7 +1140,7 @@
       },
       "scene": {
         "enabled": true,
-        "status": "ChatGPT artwork v1 (draft, owner review). Talk overlay and foreground not supplied yet.",
+        "status": "ChatGPT artwork (draft, owner review). Blinks on every character.",
         "size": [
           800,
           600
@@ -1307,7 +1312,7 @@
       },
       "scene": {
         "enabled": true,
-        "status": "ChatGPT artwork (draft). Character poses from the character sheets until page-specific poses arrive.",
+        "status": "ChatGPT artwork (draft, owner review). Blinks on every character.",
         "size": [
           800,
           600
@@ -1365,7 +1370,8 @@
               575
             ],
             "w": 199,
-            "h": 330
+            "h": 330,
+            "blink": "assets/images/three-little-pigs/raster/characters/wolf-34-blink.webp"
           }
         ]
       }
@@ -1549,7 +1555,7 @@
       },
       "scene": {
         "enabled": true,
-        "status": "ChatGPT artwork (draft). Character poses from the character sheets until page-specific poses arrive.",
+        "status": "ChatGPT artwork (draft, owner review). Blinks on every character.",
         "size": [
           800,
           600
@@ -1610,8 +1616,8 @@
           },
           "pinyin": "xiǎo zhū",
           "hotspot": {
-            "x": 43,
-            "y": 66,
+            "x": 66,
+            "y": 70,
             "r": 10
           },
           "target": "pig-green"
@@ -1624,9 +1630,9 @@
           },
           "pinyin": "zhuān fángzi",
           "hotspot": {
-            "x": 61,
-            "y": 78,
-            "r": 10
+            "x": 57,
+            "y": 36,
+            "r": 12
           },
           "target": "brick-house"
         },
@@ -1695,6 +1701,19 @@
               "pig-blue"
             ],
             "stagger": 150
+          },
+          {
+            "sentence": "s3",
+            "action": "nod",
+            "target": "wolf",
+            "word": {
+              "en": "puff",
+              "zh": "力气"
+            },
+            "at": {
+              "en": 1.481,
+              "zh": 1.044
+            }
           }
         ],
         "taps": {
@@ -1763,6 +1782,91 @@
           "en": "It is made of bricks.",
           "zh": "它是用砖块盖的。"
         }
+      },
+      "scene": {
+        "enabled": true,
+        "status": "ChatGPT artwork (draft). Pigs at the door until a full-size 'pigs in the window' picture arrives.",
+        "size": [
+          800,
+          600
+        ],
+        "layers": [
+          {
+            "type": "image",
+            "src": "assets/images/three-little-pigs/raster/shared/background-meadow.webp",
+            "x": 0,
+            "y": 0,
+            "w": 800,
+            "h": 600
+          },
+          {
+            "type": "build",
+            "id": "brick-house",
+            "tap": "brick-house",
+            "src": "assets/images/three-little-pigs/raster/shared/house-brick.webp",
+            "x": 250,
+            "y": 92,
+            "w": 420,
+            "h": 390,
+            "bands": 8
+          },
+          {
+            "type": "char",
+            "id": "wolf",
+            "tap": "wolf",
+            "kind": "wolf",
+            "src": "assets/images/three-little-pigs/raster/characters/wolf-front.webp",
+            "feet": [
+              92,
+              560
+            ],
+            "w": 118,
+            "h": 189,
+            "blink": "assets/images/three-little-pigs/raster/characters/wolf-front-blink.webp"
+          },
+          {
+            "type": "char",
+            "id": "pig-yellow",
+            "tap": "pig",
+            "kind": "pig",
+            "src": "assets/images/three-little-pigs/raster/characters/pig-yellow-front.webp",
+            "feet": [
+              372,
+              566
+            ],
+            "w": 170,
+            "h": 226,
+            "blink": "assets/images/three-little-pigs/raster/characters/pig-yellow-front-blink.webp"
+          },
+          {
+            "type": "char",
+            "id": "pig-green",
+            "tap": "pig",
+            "kind": "pig",
+            "src": "assets/images/three-little-pigs/raster/characters/pig-green-front.webp",
+            "feet": [
+              530,
+              578
+            ],
+            "w": 165,
+            "h": 260,
+            "blink": "assets/images/three-little-pigs/raster/characters/pig-green-front-blink.webp"
+          },
+          {
+            "type": "char",
+            "id": "pig-blue",
+            "tap": "pig",
+            "kind": "pig",
+            "src": "assets/images/three-little-pigs/raster/characters/pig-blue-front.webp",
+            "feet": [
+              688,
+              566
+            ],
+            "w": 166,
+            "h": 244,
+            "blink": "assets/images/three-little-pigs/raster/characters/pig-blue-front-blink.webp"
+          }
+        ]
       }
     },
     {
@@ -1829,7 +1933,7 @@
           },
           {
             "sentence": "s1",
-            "action": "walk",
+            "action": "leave",
             "target": "wolf",
             "word": {
               "en": "Goodbye",
@@ -1937,6 +2041,102 @@
           "en": "Tap a little pig.",
           "zh": "点一点小猪。"
         }
+      },
+      "scene": {
+        "enabled": true,
+        "status": "ChatGPT artwork (draft). Blue pig uses the front pose (its waving picture is in a different style).",
+        "size": [
+          800,
+          600
+        ],
+        "layers": [
+          {
+            "type": "image",
+            "src": "assets/images/three-little-pigs/raster/shared/background-rainbow.webp",
+            "x": 0,
+            "y": 0,
+            "w": 800,
+            "h": 600
+          },
+          {
+            "type": "image",
+            "id": "rainbow",
+            "tap": "rainbow",
+            "kind": "raster-glow",
+            "src": "assets/images/three-little-pigs/raster/shared/rainbow.webp",
+            "x": 113.1,
+            "y": 41,
+            "w": 631.8,
+            "h": 215.7
+          },
+          {
+            "type": "image",
+            "id": "brick-house",
+            "tap": "brick-house",
+            "kind": "prop",
+            "src": "assets/images/three-little-pigs/raster/shared/house-brick.webp",
+            "x": 575,
+            "y": 228,
+            "w": 150,
+            "h": 139
+          },
+          {
+            "type": "char",
+            "id": "pig-yellow",
+            "tap": "pig",
+            "kind": "pig",
+            "src": "assets/images/three-little-pigs/raster/characters/pig-yellow-wave.webp",
+            "feet": [
+              150,
+              568
+            ],
+            "w": 200,
+            "h": 248,
+            "blink": "assets/images/three-little-pigs/raster/characters/pig-yellow-wave-blink.webp"
+          },
+          {
+            "type": "char",
+            "id": "pig-green",
+            "tap": "pig",
+            "kind": "pig",
+            "src": "assets/images/three-little-pigs/raster/characters/pig-green-wave.webp",
+            "feet": [
+              335,
+              580
+            ],
+            "w": 190,
+            "h": 278,
+            "blink": "assets/images/three-little-pigs/raster/characters/pig-green-wave-blink.webp"
+          },
+          {
+            "type": "char",
+            "id": "pig-blue",
+            "tap": "pig",
+            "kind": "pig",
+            "src": "assets/images/three-little-pigs/raster/characters/pig-blue-front.webp",
+            "feet": [
+              505,
+              568
+            ],
+            "w": 178,
+            "h": 262,
+            "blink": "assets/images/three-little-pigs/raster/characters/pig-blue-front-blink.webp"
+          },
+          {
+            "type": "char",
+            "id": "wolf",
+            "tap": "wolf",
+            "kind": "wolf",
+            "src": "assets/images/three-little-pigs/raster/characters/wolf-34.webp",
+            "feet": [
+              700,
+              566
+            ],
+            "w": 128,
+            "h": 213,
+            "blink": "assets/images/three-little-pigs/raster/characters/wolf-34-blink.webp"
+          }
+        ]
       }
     }
   ]

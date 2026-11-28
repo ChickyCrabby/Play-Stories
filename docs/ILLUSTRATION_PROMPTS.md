@@ -83,6 +83,16 @@ Optional (smoother waving): `pig-blue-arm.png`, the same 1024 × 1280 canvas wit
 
 ---
 
+## Round 4 (optional): three replacements
+
+All 8 pages already have painted art. These would make pages 7 and 8 closer to the story:
+
+| # | File name | Page | What |
+|---|---|---|---|
+| 1 | house-brick-window-pigs | 7 | The full-size image again (not the overview sheet), white background |
+| 2 | pig-blue-wave | 8 | EDIT pig-blue-front: wave one hand. Same soft style: **no dark outlines, no star on the cap** |
+| 3 | wolf-goodbye | 8 | EDIT the wolf sheet front pose: waving. Same soft style: **no outlines, cream belly, no teeth** |
+
 ## Round 2: images still needed (after page 4)
 
 Continue in the **same ChatGPT chat** (the character sheets must stay in that conversation). Ask for a **transparent background** on all character and object images. Save with these names:

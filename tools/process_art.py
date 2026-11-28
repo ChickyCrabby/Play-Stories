@@ -17,6 +17,11 @@ import numpy as np
 from PIL import Image, ImageFilter
 from scipy import ndimage
 
+try:                       # OpenCV is only needed for drawn blinks (inpainting the open eyes)
+    import cv2
+except ImportError:        # pragma: no cover
+    cv2 = None
+
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "art-source" / "three-little-pigs"
 OUT = ROOT / "assets" / "images" / "three-little-pigs"
@@ -161,5 +166,124 @@ def main():
         save(part.crop(bbox(part)), (items if name == "wolf" else OUT / "raster" / "characters") / f"{name}.webp", max_w=480)
 
 
+def find_eyes(im, region, dark=95):
+    """The two largest dark blobs (pupils) inside `region` = the eyes, as boxes, left to right."""
+    a = np.asarray(im).astype(np.int16)
+    x0, y0, x1, y1 = region
+    sub = a[y0:y1, x0:x1]
+    mask = (sub[..., :3].max(axis=2) < dark) & (sub[..., 3] > 200)
+    lab, n = ndimage.label(mask)
+    if n < 2:
+        raise ValueError("could not find two eyes")
+    sizes = ndimage.sum(mask, lab, range(1, n + 1))
+    eyes = []
+    for k in np.argsort(sizes)[::-1][:2]:
+        ys, xs = np.where(lab == k + 1)
+        eyes.append((x0 + xs.min(), y0 + ys.min(), x0 + xs.max(), y0 + ys.max()))
+    return sorted(eyes)
+
+
+def drawn_blink(im, region, color=(58, 36, 26), grow=0.45):
+    """Blink overlay drawn onto the character itself: the open eyes are painted over with the
+    surrounding skin (inpainting) and replaced by soft closed-eye arcs in the artwork's style.
+    Used when ChatGPT's eyes-closed version was redrawn and does not line up with the original."""
+    from PIL import ImageDraw
+    eyes = find_eyes(im, region)
+    a = np.asarray(im).copy()
+    H, W = a.shape[:2]
+    mask = np.zeros((H, W), np.uint8)
+    for ex0, ey0, ex1, ey1 in eyes:
+        cx, cy, rx, ry = (ex0 + ex1) / 2, (ey0 + ey1) / 2, (ex1 - ex0) / 2, (ey1 - ey0) / 2
+        cv2.ellipse(mask, (int(cx), int(cy)), (int(rx * (1 + grow) + 3), int(ry * (1 + grow) + 3)), 0, 0, 360, 255, -1)
+    rgb = cv2.inpaint(np.ascontiguousarray(a[..., :3]), mask, 9, cv2.INPAINT_TELEA)
+    S = 4
+    arcs = Image.new("RGBA", (W * S, H * S), (0, 0, 0, 0))
+    d = ImageDraw.Draw(arcs)
+    for ex0, ey0, ex1, ey1 in eyes:
+        w = (ex1 - ex0) * 1.3
+        cx, cy = (ex0 + ex1) / 2, (ey0 + ey1) / 2 + (ey1 - ey0) * 0.08
+        h, t = w * 0.45, max(3, w * 0.16)
+        d.arc([(cx - w / 2) * S, (cy - h / 2) * S, (cx + w / 2) * S, (cy + h * 1.1) * S], 200, 340, fill=color + (255,), width=int(t * S))
+    arcs = arcs.resize((W, H), Image.LANCZOS)
+    out = Image.alpha_composite(Image.fromarray(np.dstack([rgb, a[..., 3]]), "RGBA"), arcs)
+    m = cv2.GaussianBlur(cv2.dilate(mask, np.ones((9, 9), np.uint8)), (0, 0), 3)
+    o = np.asarray(out).copy()
+    o[..., 3] = np.minimum(m, a[..., 3])
+    return Image.fromarray(o, "RGBA")
+
+
+def char_with_blink(base, out_dir, name, max_w, region=(.2, .22, .8, .48), variant=None):
+    """Write <name>.webp and <name>-blink.webp with the SAME crop and size.
+    region = fraction box (x0, y0, x1, y1) where the eyes are.
+    variant = an aligned eyes-closed image (face swap); otherwise the blink is drawn."""
+    box = bbox(base, variant) if variant is not None else bbox(base)
+    b = base.crop(box)
+    r = (int(b.width * region[0]), int(b.height * region[1]), int(b.width * region[2]), int(b.height * region[3]))
+    blink = face_overlay(b, variant.crop(box), region=r) if variant is not None else drawn_blink(b, r)
+    save(b, out_dir / f"{name}.webp", max_w=max_w)
+    save(blink, out_dir / f"{name}-blink.webp", max_w=max_w)
+    return b
+
+
+def split_sheet(sheet, min_w=120):
+    """Column ranges of the separate poses on a character sheet (split at empty columns)."""
+    cols = (np.asarray(sheet.getchannel("A")) > 12).any(axis=0)
+    poses, inside, start = [], False, 0
+    for x, c in enumerate(cols):
+        if c and not inside:
+            inside, start = True, x
+        elif not c and inside:
+            inside = False
+            if x - start > min_w:
+                poses.append((start, x))
+    if inside:
+        poses.append((start, len(cols)))
+    return poses
+
+
+def round3():
+    """Round 3 (v0.6): blinks for every character, waving pigs, rainbow, cover."""
+    chars = OUT / "raster" / "characters"
+    shared = OUT / "raster" / "shared"
+    # pigs: drawn blinks (ChatGPT's eyes-closed redraws are shifted up to 76 px)
+    for name in ("pig-yellow-front", "pig-green-front", "pig-blue-front", "pig-yellow-wave", "pig-green-wave"):
+        char_with_blink(remove_white(rgba(SRC / f"{name}.png")), chars, name, 560)
+    # wolf: the eyes-closed sheet lines up (shift 0-1 px), so its real closed eyes are used
+    sheet = remove_white(rgba(SRC / "wolf-sheet.png"))
+    closed = remove_white(rgba(SRC / "wolf-sheet-eyes-closed.png"))
+    for (sx, ex), name in zip(split_sheet(sheet), ["wolf-front", "wolf-34", "wolf-blow"]):
+        char_with_blink(sheet.crop((sx, 0, ex, sheet.height)), chars, name, 480,
+                        region=(.1, .1, .95, .4), variant=closed.crop((sx, 0, ex, closed.height)))
+    background("background-rainbow.png", shared / "background-rainbow.webp", x_offset=171)
+    rainbow_band(shared / "rainbow.webp")
+    cover = Image.open(SRC / "cover.png").convert("RGB")
+    w43 = round(cover.height * 4 / 3)
+    cover = cover.crop((171, 0, 171 + w43, cover.height)).resize((1200, 900), Image.LANCZOS)
+    save(cover, OUT / "cover.webp", quality=84)
+
+
+def rainbow_band(out):
+    """Just the rainbow arc from the rainbow background (feathered), so it can glow when tapped."""
+    bg = Image.open(out.parent / "background-rainbow.webp").convert("RGBA")
+    a = np.asarray(bg).astype(np.int16)
+    r, g, b = a[..., 0], a[..., 1], a[..., 2]
+    sky = (b > r + 25) & (g > r - 5)                               # blue sky (violet has red > green)
+    cloud = (a[..., :3].min(axis=2) > 225)
+    yy, xx = np.mgrid[0:a.shape[0], 0:a.shape[1]]
+    keep = ~sky & ~cloud & (yy < a.shape[0] * .42) & (xx > a.shape[1] * .14) & (xx < a.shape[1] * .98)
+    keep = ndimage.binary_opening(keep, iterations=2)
+    lab, n = ndimage.label(keep)
+    sizes = ndimage.sum(keep, lab, range(1, n + 1))
+    keep = np.isin(lab, [i + 1 for i, v in enumerate(sizes) if v > sizes.max() * .05])   # the arc bands
+    keep = ndimage.binary_closing(keep, iterations=6)
+    m = Image.fromarray((keep * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(4))
+    bg.putalpha(m)
+    box = m.point(lambda v: 255 if v > 8 else 0).getbbox()
+    out_im = bg.crop(box)
+    save(out_im, out)
+    print("  rainbow box (in the 4:3 background):", box, "of", bg.size)
+
+
 if __name__ == "__main__":
-    main()
+    import sys
+    round3() if "round3" in sys.argv else main()

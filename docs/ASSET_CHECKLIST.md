@@ -41,9 +41,10 @@ Made by `tools/make_sfx.py` from simple waveforms, so there are no licensing iss
 
 **ChatGPT artwork:** see `docs/ILLUSTRATION_PROMPTS.md` (Round 2 list).
 - ✅ received: meadow background, brick house, brick stack, pig in blue cap with brick (+ eyes closed), three pigs front, wolf sheet (front, 3/4, blowing)
-- 🟡 in use: **pages 1–6** (painted scenes enabled); all game picture choices
-- ❌ not used (off-model): yellow pig in a cap, pigs with bricks in caps, grey wolf with a red bandana, collapsing stick house
-- ⬜ still needed: Round 2 list (blink versions, straw and stick houses and props, pigs holding straw/stick, wolf walking, path background, rainbow background, house with pigs in the window, waving pigs, cover)
+- ✅ received (round 3): eyes-closed green and blue pigs, eyes-closed wolf sheet, yellow and green waving pigs (+ eyes closed), rainbow background, cover
+- 🟡 in use: **all 8 pages** (painted scenes), cover, all game picture choices; blinks on every pig and the wolf
+- ❌ not used: yellow pig in a cap, pigs with bricks in caps, grey wolf with a red bandana, collapsing stick house; outlined-style blue waving pig, wolf-goodbye (small fang), pig with straw, pig with sticks; titled cover (frowning wolf)
+- ⬜ optional (round 4): full-size *house-brick-window-pigs* (page 7), *pig-blue-wave* and *wolf-goodbye* in the soft no-outline style (page 8)
 
 **Current vector art (fallback):** 🟡 draft v0.3 (layered SVG, original)
 

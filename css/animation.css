@@ -140,6 +140,17 @@
 .act-walk .c-leg-f { animation: legSwing .5s ease-in-out 6 alternate-reverse; }
 .act-walk .c-tail { animation: tailWag .9s ease-in-out 3; }
 @keyframes walkIn { from { transform: translateX(-150px); } to { transform: translateX(0); } }
+/* leave (wolf says goodbye): a few steps away, fades, then gently comes back to his spot */
+.act-leave .c-move { animation: walkOut 4.2s ease-in-out both; }
+.act-leave .c-sway { animation: walkBob .5s ease-in-out 5 alternate; }
+.act-leave .c-leg-b { animation: legSwing .5s ease-in-out 5 alternate; }
+.act-leave .c-leg-f { animation: legSwing .5s ease-in-out 5 alternate-reverse; }
+@keyframes walkOut { 0% { transform: translateX(0); opacity: 1; } 55% { transform: translateX(150px); opacity: 0; }
+  75% { transform: translateX(0); opacity: 0; } 100% { transform: translateX(0); opacity: 1; } }
+/* painted rainbow: an invisible copy over the background swells and brightens when tapped */
+.raster-glow .c-move { opacity: 0; }
+.raster-glow.act-glow .c-move { animation: rainbowSwell 1.5s ease-in-out both; }
+@keyframes rainbowSwell { 0%, 100% { opacity: 0; transform: scale(1); } 45% { opacity: 1; transform: scale(1.06); } }
 @keyframes walkBob { from { transform: translateY(0); } to { transform: translateY(-5px); } }
 @keyframes legSwing { from { transform: rotate(-14deg); } to { transform: rotate(14deg); } }
 

@@ -53,3 +53,7 @@
 | D49 | 2026-11-28 | Blink overlay = only the eye area of the eyes-closed image, kept inside the outline | ChatGPT edits shift other pixels slightly; this keeps perfect alignment | Adopted |
 | D50 | 2026-11-28 | Painted characters: wave/talk/nod shown as gentle whole-body moves unless arm/mouth layers are supplied | Fewer images needed from ChatGPT | Proposed |
 | D51 | 2026-11-28 | Pages switch to painted art one at a time (`scene.enabled`); others keep the vector art meanwhile | Nothing breaks during the transition | Adopted |
+| D52 | 2026-11-28 | ChatGPT images go to Claude in bulk via chat; ChatGPT's GitHub connector is not used for images | The connector can only send base64 text that ChatGPT must type (millions of characters per image) | Adopted |
+| D53 | 2026-11-28 | Pig blinks are drawn onto the original art (inpaint eyes + closed-eye arcs); wolf blinks use the aligned eyes-closed sheet | Redrawn eyes-closed pigs were shifted up to 76 px | Adopted |
+| D54 | 2026-11-28 | Only soft-style (no outline) art in story scenes; the outlined variants are kept but not used | One consistent look on each page | Adopted |
+| D55 | 2026-11-28 | Page 7 shows the pigs at the brick house door until a full-size "pigs in the window" image arrives | The only copy was a small, hazy thumbnail | Interim |
