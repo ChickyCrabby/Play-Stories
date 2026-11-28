@@ -1,5 +1,17 @@
 # Changelog
 
+## v0.4.0 — 2026-11-28 — Free media workflow + page 4 sample
+**Completed and tested:**
+- **Edge TTS narration pipeline:** `tools/audio/generate_audio.py` (voices in `tools/audio/voices.json`) makes MP3s and records word timings. Each animation cue's `"at"` is set automatically per language.
+- **GitHub Actions:** *Generate audio (Edge TTS)* runs when `tools/audio/request.json` is pushed (or manually) and commits the MP3s back; *Validate story data* runs on every push.
+- **Page 4 sample, real audio:** 6 narration sentences (EN Sonia + 中文 Xiaoxiao), 4 vocabulary words, 6 activity prompts = 16 MP3s (draft, not yet listened to by a person). Brick build starts within 0.02 s of the narrator saying "built" / "盖".
+- 16 **voice auditions** (`assets/audio/auditions/`) to compare narrator, pig and wolf voices (Sonia, Libby, Ana, Maisie, Ryan, Thomas, Xiaoxiao, Xiaoyi, Yunxi, Yunxia).
+- **Layered raster scenes** (`js/raster.js`) for ChatGPT PNG/WebP artwork, using the same layer contract: blinking and talking overlays, bodies that breathe and sway, houses that build band by band, taps, Read & Play, Cinema. Tested with stand-in images; page 4 is configured but **off** until the real art is uploaded.
+- **ChatGPT illustration pack:** `docs/ILLUSTRATION_PROMPTS.md` (style block, character sheets, page 4 layers, sizes, names, upload steps).
+
+**Missing:** ChatGPT artwork (can't be generated from this environment). Audio for pages 1–3 and 5–8, the words, games and feedback (waiting for your approval of the sample voices).
+**Untested:** real devices; a person listening to the MP3s.
+
 ## v0.3.0 — 2026-11-28 — Storytelling experience
 **Completed (code, tested in desktop Chrome at iPhone/iPad sizes):**
 - Story rewritten: 23 sentences with dialogue across 8 pages, natural Mandarin, happy ending.

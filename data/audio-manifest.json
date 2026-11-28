@@ -159,7 +159,7 @@
       "speaker": "narrator",
       "text": "The pig in the blue cap built a house of bricks.",
       "voice": "Warm, gentle, youthful female storyteller. Clear and unhurried.",
-      "durationSec": null,
+      "durationSec": 3.48,
       "status": "draft",
       "reviewer": null,
       "notes": ""
@@ -174,7 +174,7 @@
       "speaker": "narrator",
       "text": "Brick by brick, slowly and carefully.",
       "voice": "Warm, gentle, youthful female storyteller. Clear and unhurried.",
-      "durationSec": null,
+      "durationSec": 3.38,
       "status": "draft",
       "reviewer": null,
       "notes": ""
@@ -189,7 +189,7 @@
       "speaker": "pig-blue",
       "text": "“My brick house is nice and strong!”",
       "voice": "Calm, kind and proud; steady, slightly lower than the other pigs.",
-      "durationSec": null,
+      "durationSec": 2.88,
       "status": "draft",
       "reviewer": null,
       "notes": ""
@@ -410,7 +410,7 @@
       "type": "vocab",
       "text": "house",
       "voice": "Warm, gentle, youthful female storyteller. Clear and unhurried.",
-      "durationSec": null,
+      "durationSec": 1.87,
       "status": "draft",
       "reviewer": null,
       "notes": ""
@@ -432,7 +432,7 @@
       "type": "vocab",
       "text": "bricks",
       "voice": "Warm, gentle, youthful female storyteller. Clear and unhurried.",
-      "durationSec": null,
+      "durationSec": 1.87,
       "status": "draft",
       "reviewer": null,
       "notes": ""
@@ -727,7 +727,7 @@
       "page": "p04",
       "text": "Tap the bricks to help build the house!",
       "voice": "Warm, gentle, youthful female storyteller. Clear and unhurried.",
-      "durationSec": null,
+      "durationSec": 2.9,
       "status": "draft",
       "reviewer": null,
       "notes": ""
@@ -740,7 +740,7 @@
       "page": "p04",
       "text": "You built a strong brick house!",
       "voice": "Warm, gentle, youthful female storyteller. Clear and unhurried.",
-      "durationSec": null,
+      "durationSec": 2.57,
       "status": "draft",
       "reviewer": null,
       "notes": ""
@@ -753,7 +753,7 @@
       "page": "p04",
       "text": "Tap the pile of bricks.",
       "voice": "Warm, gentle, youthful female storyteller. Clear and unhurried.",
-      "durationSec": null,
+      "durationSec": 2.14,
       "status": "draft",
       "reviewer": null,
       "notes": ""
@@ -1156,7 +1156,7 @@
       "speaker": "narrator",
       "text": "戴蓝帽子的小猪，用砖块盖了一座房子。",
       "voice": "Warm, gentle, youthful female storyteller. Clear and unhurried.",
-      "durationSec": null,
+      "durationSec": 4.44,
       "status": "draft",
       "reviewer": null,
       "notes": ""
@@ -1171,7 +1171,7 @@
       "speaker": "narrator",
       "text": "一块又一块，慢慢地、仔细地盖。",
       "voice": "Warm, gentle, youthful female storyteller. Clear and unhurried.",
-      "durationSec": null,
+      "durationSec": 4.06,
       "status": "draft",
       "reviewer": null,
       "notes": ""
@@ -1186,7 +1186,7 @@
       "speaker": "pig-blue",
       "text": "“我的砖房子又漂亮又结实！”",
       "voice": "Calm, kind and proud; steady, slightly lower than the other pigs.",
-      "durationSec": null,
+      "durationSec": 3.36,
       "status": "draft",
       "reviewer": null,
       "notes": ""
@@ -1411,7 +1411,7 @@
       "pinyin": "fángzi",
       "text": "房子",
       "voice": "Warm, gentle, youthful female storyteller. Clear and unhurried.",
-      "durationSec": null,
+      "durationSec": 1.87,
       "status": "draft",
       "reviewer": null,
       "notes": ""
@@ -1435,7 +1435,7 @@
       "pinyin": "zhuānkuài",
       "text": "砖块",
       "voice": "Warm, gentle, youthful female storyteller. Clear and unhurried.",
-      "durationSec": null,
+      "durationSec": 1.87,
       "status": "draft",
       "reviewer": null,
       "notes": ""
@@ -1745,7 +1745,7 @@
       "page": "p04",
       "text": "点一点砖块，帮小猪盖房子！",
       "voice": "Warm, gentle, youthful female storyteller. Clear and unhurried.",
-      "durationSec": null,
+      "durationSec": 3.48,
       "status": "draft",
       "reviewer": null,
       "notes": ""
@@ -1758,7 +1758,7 @@
       "page": "p04",
       "text": "你盖了一座结实的砖房子！",
       "voice": "Warm, gentle, youthful female storyteller. Clear and unhurried.",
-      "durationSec": null,
+      "durationSec": 2.98,
       "status": "draft",
       "reviewer": null,
       "notes": ""
@@ -1771,7 +1771,7 @@
       "page": "p04",
       "text": "点一点那堆砖块。",
       "voice": "Warm, gentle, youthful female storyteller. Clear and unhurried.",
-      "durationSec": null,
+      "durationSec": 2.33,
       "status": "draft",
       "reviewer": null,
       "notes": ""

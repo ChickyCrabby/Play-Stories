@@ -1,4 +1,4 @@
-# Play Stories — Plan (v0.3.0)
+# Play Stories — Plan (v0.4.0)
 
 Master spec: `Play_Stories_Project.docx`. This repository is independent of Play ABC; nothing in Play ABC is touched.
 
@@ -68,6 +68,7 @@ Play-Stories/
 │   ├── activities.js          Read & Play activities + shared encouragement
 │   ├── learn.js               Post-story learning games
 │   ├── cinema.js              Story Cinema (full-screen / simulated full-screen)
+│   ├── raster.js              Layered PNG/WebP scenes (ChatGPT artwork) using the same layer contract
 │   ├── views.js               Home/Library, Story detail, Parents, Coming soon
 │   └── icons.js               Inline SVG icons
 ├── data/
@@ -90,7 +91,10 @@ Play-Stories/
 │   ├── build_audio_manifest.py    Rebuilds data/audio-manifest.json from story JSON
 │   ├── export_audio_script.py     Writes docs/AUDIO_SCRIPT.md (recording script)
 │   ├── make_sfx.py                Synthesises the draft sound effects
-│   └── cue-timer.html             Marks cue times in recorded narration
+│   ├── cue-timer.html             Marks cue times in recorded narration
+│   ├── validate.py                Data/asset checks (GitHub Actions)
+│   └── audio/                     generate_audio.py (Edge TTS), voices.json, request.json
+├── .github/workflows/  generate-audio.yml · validate.yml
 ├── docs/  PLAN.md · ANIMATION.md · AUDIO_SCRIPT.md · ASSET_CHECKLIST.md · DECISION_LOG.md · TEST_REPORT.md · DEPLOYMENT.md
 ├── CHANGELOG.md
 └── README.md

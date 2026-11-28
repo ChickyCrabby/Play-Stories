@@ -1,3 +1,32 @@
+# Test Report — v0.4.0 (2026-11-28) · Free media workflow + page 4 sample
+
+**Environment:** GitHub Actions (ubuntu, edge-tts 7.3.1) for audio generation; headless Chrome (Playwright) for the app.
+
+## Audio generation (real run on GitHub)
+- Run *Generate audio (Edge TTS)* (push trigger): 318 Edge voices available; 16 page-4 clips + 16 auditions generated; 4 cue times set; `validate.py` 0 errors; assets committed back by the workflow ✅
+- Files: MP3 24 kHz / 48 kbps mono. English sentences 2.9–3.5 s, Mandarin 3.4–4.4 s ✅
+- Word timings look sensible (e.g. "built" at 1.619 s, 盖 at 2.550 s) ✅
+- **Not done:** no person has listened to the audio yet (pronunciation, tone, character voices). All files are `draft`.
+
+## App with real page 4 audio (desktop Chrome, iPad landscape size)
+- Page 4 plays MP3s sentence by sentence (EN → 中文), highlight follows each sentence, no "Preview voice" badge ✅
+- Brick build starts at 1.634 s (word 1.619 s) in English and 2.562 s (word 2.550 s) in Mandarin ✅
+- Vocabulary word and Read & Play prompt play their MP3s ✅
+
+## Layered raster scene (stand-in PNG/WebP made from the current art, not committed)
+- 8/8: image layers render; same layer contract; blink overlay animates in Gentle; house hidden before "built" and building after it (MP3 cue); house complete at the end; Read & Play brick building works; Cinema renders it ✅
+
+## Regression
+- v0.3 feature suite 54/54 ✅ · regression 13/13 ✅ · layouts (5 sizes, EN and EN+中) no overflow ✅
+
+## Known issues / limits
+1. ChatGPT artwork isn't created yet (needs the owner). Page 4's raster scene is switched off until it's uploaded.
+2. Only page 4 has real audio; other pages still use the labelled device voice.
+3. Edge TTS needs internet at generation time (GitHub Actions); the app itself only plays the stored MP3s.
+4. Real iPhone/iPad testing still pending.
+
+---
+
 # Test Report — v0.3.0 (2026-11-28) · Storytelling experience
 
 **Environment:** headless Google Chrome (Playwright) served locally, with touch emulation at iPhone (390×844), iPhone SE (375×667), iPhone landscape (844×390), iPad (820×1180) and iPad landscape (1180×820) sizes. The narrator was simulated with a mock device voice that sends word-boundary events, so timing and order could be checked. MP3 pause/resume and MP3 cue timing were checked with temporary test tones, which were removed afterwards.

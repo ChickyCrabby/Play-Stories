@@ -39,3 +39,11 @@
 | D35 | 2026-11-28 | Read & Play choices placed beside/below the picture (never over it) | Counting needs the pigs visible | Proposed |
 | D36 | 2026-11-28 | Learning games: 7 questions, stars instead of scores, auto-advance after praise | No rankings/penalties | Proposed |
 | D37 | 2026-11-28 | Illustrations v0.3: shading/shadows/details added in the generator, layers unchanged; wolf added to p08 | Brief §1 without losing animation | Proposed — a professional illustrator remains an option |
+| D38 | 2026-11-28 | **Edge TTS** (free) for narration, run in **GitHub Actions** (the dev environment can't install it) | Owner's cost-free workflow; real MP3s + word timings | Adopted — supersedes D32 |
+| D39 | 2026-11-28 | Default voices: en-GB-SoniaNeural / zh-CN-XiaoxiaoNeural for everyone; characters by pitch/rate (pigs higher, wolf lower). Alternatives in auditions | Keeps one consistent British/Mandarin accent; owner chooses after listening | Proposed — listen to auditions |
+| D40 | 2026-11-28 | Cue `"at"` times filled automatically from Edge TTS word boundaries | Exact sync without manual timing (cue-timer still available for human recordings) | Adopted |
+| D41 | 2026-11-28 | Edge TTS output kept at its native 24 kHz / 48 kbps mono | Clear speech, small files (~20 KB/sentence) | Proposed |
+| D42 | 2026-11-28 | Illustrations come from the owner's **ChatGPT** image generation; Claude provides prompts, layer spec and integration (`js/raster.js`) | Claude can't operate ChatGPT; no paid services | Adopted |
+| D43 | 2026-11-28 | Raster scenes reuse the vector layer contract: characters as a body + same-size blink/talk overlays (+ optional arm); houses assembled from horizontal bands | Animations, taps and activities unchanged; realistic for ChatGPT image editing | Proposed |
+| D44 | 2026-11-28 | Vector SVG art stays as the fallback for any page whose raster scene isn't enabled | Nothing breaks while art arrives page by page | Adopted |
+| D45 | 2026-11-28 | Third-party terms: Edge TTS (Microsoft) and ChatGPT images (OpenAI) must be checked before commercial release or App Store | Owner instruction | Open |

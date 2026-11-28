@@ -944,6 +944,70 @@
           "en": "Tap the pile of bricks.",
           "zh": "点一点那堆砖块。"
         }
+      },
+      "scene": {
+        "enabled": false,
+        "status": "awaiting ChatGPT artwork (docs/ILLUSTRATION_PROMPTS.md). Files go in assets/images/three-little-pigs/raster/p04/. Set enabled:true once uploaded and checked.",
+        "size": [
+          800,
+          600
+        ],
+        "layers": [
+          {
+            "type": "image",
+            "src": "assets/images/three-little-pigs/raster/p04/background.webp",
+            "x": 0,
+            "y": 0,
+            "w": 800,
+            "h": 600
+          },
+          {
+            "type": "build",
+            "id": "brick-house",
+            "tap": "brick-house",
+            "src": "assets/images/three-little-pigs/raster/p04/house-brick.png",
+            "x": 315,
+            "y": 179,
+            "w": 310,
+            "h": 293,
+            "bands": 7
+          },
+          {
+            "type": "image",
+            "id": "bricks",
+            "tap": "bricks",
+            "kind": "prop",
+            "src": "assets/images/three-little-pigs/raster/p04/bricks.png",
+            "x": 601,
+            "y": 440,
+            "w": 198,
+            "h": 132
+          },
+          {
+            "type": "char",
+            "id": "pig-blue",
+            "tap": "pig",
+            "kind": "pig",
+            "src": "assets/images/three-little-pigs/raster/p04/pig-blue.png",
+            "blink": "assets/images/three-little-pigs/raster/p04/pig-blue-blink.png",
+            "talk": "assets/images/three-little-pigs/raster/p04/pig-blue-talk.png",
+            "feet": [
+              200,
+              553
+            ],
+            "w": 245,
+            "h": 306
+          },
+          {
+            "type": "image",
+            "src": "assets/images/three-little-pigs/raster/p04/foreground.png",
+            "x": 0,
+            "y": 0,
+            "w": 800,
+            "h": 600,
+            "front": true
+          }
+        ]
       }
     },
     {

@@ -9,7 +9,7 @@ import { icons } from "./icons.js";
 import { getStory, langSwitcher, navigate } from "./app.js";
 import { notFoundView } from "./views.js";
 import { SceneAnimator, loadSVG, makeSVG } from "./animation.js";
-import { clipsFor, sentencesHTML, bindHighlight, fitText, preloadPage, vocabSrc } from "./story-helpers.js";
+import { clipsFor, sentencesHTML, bindHighlight, fitText, preloadPage, vocabSrc, sceneText } from "./story-helpers.js";
 import { createActivity } from "./activities.js";
 
 const END_TEXT = { en: "The end!", zh: "故事讲完啦！" };
@@ -27,7 +27,7 @@ export async function readerView(root, id, pageParam, mode = "read") {
   if (!(n >= 1 && n <= total)) { location.replace(`#/${base}/${id}/1`); return null; }
   const page = story.pages[n - 1];
   setProgress(id, n);
-  const svgText = await loadSVG(page.image).catch(() => null);
+  const svgText = await sceneText(page).catch(() => null);
 
   let autoTimer = null, bubbleTimer = null, swipeX = null, alive = true, animator = null, activity = null;
   const href = p => (p > total ? `#/${base}/${id}/end` : `#/${base}/${id}/${p}`);

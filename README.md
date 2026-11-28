@@ -2,13 +2,14 @@
 
 Bilingual (English / 简体中文) interactive picture stories for children aged 2–4. No ads, no accounts, no tracking.
 
-**Version:** 0.3.0 — storytelling experience (see `CHANGELOG.md`). **Live:** https://chickycrabby.github.io/Play-Stories/
+**Version:** 0.4.0 — free media workflow (Edge TTS via GitHub Actions, ChatGPT art pipeline) (see `CHANGELOG.md`). **Live:** https://chickycrabby.github.io/Play-Stories/
 
 | | Status |
 |---|---|
 | Story Library, Read to Me (sentence highlighting, pause/resume), Read & Play, Story Cinema, learning games, animations, sound-effect system | ✅ built, tested in desktop Chrome at phone/tablet sizes |
 | Illustrations (layered SVG v0.3), 12 sound effects | 🟡 draft — needs review |
-| Narration and all spoken audio (170 clips) | ⬜ missing — device "Preview voice" used meanwhile |
+| Narration (Edge TTS) | 🟡 page 4 sample generated (16 MP3, draft); other pages ⬜ — generate with *Actions › Generate audio* |
+| ChatGPT illustrations | ⬜ prompts ready (`docs/ILLUSTRATION_PROMPTS.md`); raster scene support built |
 | Real iPhone / iPad / Android testing | ⬜ not done yet |
 | Bedtime mode, offline/PWA | ⬜ Phase 4 |
 
@@ -37,7 +38,8 @@ Story content is JSON in `data/stories/`. Add the story to `data/stories.json` w
 - `docs/PLAN.md` — structure, design, language system, file layout, roadmap
 - `docs/ANIMATION.md` — animation levels, narration sync, sound effects, Read & Play
 - `docs/AUDIO_SCRIPT.md` — recording script (EN + 中文, voices, cue words)
-- `docs/DEPLOYMENT.md` — GitHub Pages
+- `docs/DEPLOYMENT.md` — GitHub Pages, audio generation, uploading art
+- `docs/ILLUSTRATION_PROMPTS.md` — ChatGPT prompts and layer specs
 - `docs/ASSET_CHECKLIST.md` — illustrations and audio needed
 - `docs/DECISION_LOG.md` — decisions and open questions
 - `docs/TEST_REPORT.md` — what was tested and known issues

@@ -35,6 +35,11 @@
 .anim-gentle .env-sun .c-eyes { animation: blink 7s 2s infinite; }
 
 @keyframes blink { 0%, 93%, 100% { transform: scaleY(1); } 95.5% { transform: scaleY(.1); } }
+/* Raster artwork: blinking / talking are same-size overlay images (eyes closed, mouth open) */
+.anim-gentle .char .c-blink { animation: blinkOverlay var(--blink, 5s) var(--blink-delay, 0s) infinite; }
+@keyframes blinkOverlay { 0%, 94%, 97.5%, 100% { opacity: 0; } 94.5%, 97% { opacity: 1; } }
+.act-talk .c-talk { animation: talkOverlay .34s steps(1) 5 alternate; }
+@keyframes talkOverlay { 0% { opacity: 1; } 100% { opacity: 0; } }
 @keyframes breathe { 0%, 100% { transform: scale(1, 1); } 50% { transform: scale(1.012, 1.025); } }
 @keyframes sway { 0%, 100% { transform: rotate(-1.1deg); } 50% { transform: rotate(1.1deg); } }
 @keyframes tilt { 0%, 30%, 100% { transform: rotate(0); } 45%, 60% { transform: rotate(-4deg); } 75% { transform: rotate(2deg); } }

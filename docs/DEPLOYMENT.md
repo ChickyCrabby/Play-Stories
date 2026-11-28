@@ -12,7 +12,17 @@
 - Push to `main`. GitHub rebuilds the site automatically within 1–3 minutes (Actions tab shows "pages build and deployment").
 - Phones may keep the old version for a short while: close and reopen the tab, or pull down to refresh.
 
-## Adding audio later
+## Generating narration (Edge TTS, free)
+1. Edit `tools/audio/request.json` on GitHub (for example `"pages": ["all"]`, `"types": ["narration","vocab","glossary","activity","learn","feedback","title"]`, bump `"run"`), then commit. Or go to **Actions › Generate audio (Edge TTS) › Run workflow**.
+2. Wait about 1–5 minutes. The workflow commits the MP3s, `data/timings/…`, the updated story cue times, the audio manifest and `docs/AUDIO_SCRIPT.md`.
+3. Listen and review, then mark files `approved` (with `reviewer`) in `data/audio-manifest.json`.
+4. To change voices, edit `tools/audio/voices.json` and run again with *force* on.
+Locally: `pip install edge-tts && python3 tools/audio/generate_audio.py --request tools/audio/request.json`.
+
+## Adding ChatGPT illustrations
+Follow `docs/ILLUSTRATION_PROMPTS.md`. Upload to `assets/images/three-little-pigs/raster/pNN/`, then set that page's `scene.enabled` to `true` in the story JSON (or ask Claude to integrate and check it).
+
+## Adding recorded audio (alternative)
 1. Add MP3s under `assets/audio/…` (names in `docs/AUDIO_SCRIPT.md`).
 2. Run `python3 tools/build_audio_manifest.py` and `python3 tools/export_audio_script.py`.
 3. Use `https://chickycrabby.github.io/Play-Stories/tools/cue-timer.html` to mark cue times; replace `data/stories/three-little-pigs.json` with the downloaded file.

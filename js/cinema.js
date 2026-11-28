@@ -12,7 +12,7 @@ import { icons } from "./icons.js";
 import { getStory, langSwitcher, navigate } from "./app.js";
 import { notFoundView } from "./views.js";
 import { SceneAnimator, loadSVG, makeSVG } from "./animation.js";
-import { clipsFor, preloadPage } from "./story-helpers.js";
+import { clipsFor, preloadPage, sceneText } from "./story-helpers.js";
 
 const HIDE_AFTER_MS = 3000;
 const TURN_DELAY_MS = 1800;
@@ -134,7 +134,7 @@ export async function cinemaView(root, id, pageParam) {
     updateProgress();
     sub.innerHTML = "";
     const page = story.pages[i];
-    const text = await loadSVG(page.image).catch(() => null);
+    const text = await sceneText(page).catch(() => null);
     if (!alive || index !== i) return;
     animator?.destroy();
     const scene = $("[data-scene]");

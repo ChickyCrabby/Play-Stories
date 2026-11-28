@@ -3,6 +3,13 @@ import { activeLangs, esc, HTML_LANG } from "./i18n.js";
 import { audio } from "./audio.js";
 import { sfx } from "./sfx.js";
 import { loadSVG } from "./animation.js";
+import { rasterSceneSVG } from "./raster.js";
+
+/** Scene markup for a page: layered raster artwork when enabled, otherwise the vector SVG. */
+export async function sceneText(page, label = "") {
+  if (page.scene?.enabled) return rasterSceneSVG(page.scene, label);
+  return loadSVG(page.image);
+}
 
 /** Narration clips for a page: every sentence, English first then Mandarin in bilingual mode. */
 export function clipsFor(story, page, langs = activeLangs()) {
@@ -46,7 +53,8 @@ export function fitText(box, target, { max = 42, min = 15 } = {}) {
 /** Preload the next page: illustration, narration files that exist and the sounds it uses. */
 export function preloadPage(story, page) {
   if (!page) return;
-  loadSVG(page.image).catch(() => {});
+  if (page.scene?.enabled) (page.scene.layers || []).forEach(l => [l.src, l.blink, l.talk, l.arm?.src].filter(Boolean).forEach(src => { new Image().src = src; }));
+  else loadSVG(page.image).catch(() => {});
   audio.preload(clipsFor(story, page).map(c => c.src));
   const names = new Set([page.animation?.ambience, "chime", "sparkle", "boing", "pop", "pig", "straw", "stick", "brick", "wind", "footsteps"]);
   sfx.preload([...names].filter(Boolean));

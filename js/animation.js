@@ -75,7 +75,7 @@ export class SceneAnimator {
 
     if (this.level !== "off") {
       for (const id of this.cfg.focus || []) this.$$(id).forEach(el => el.classList.add("is-focus"));
-      svg.querySelectorAll(".char .c-eyes").forEach(el => {      // natural, unsynchronised blinking
+      svg.querySelectorAll(".char .c-eyes, .char .c-blink").forEach(el => {      // natural, unsynchronised blinking
         el.style.setProperty("--blink", `${(4 + Math.random() * 3).toFixed(2)}s`);
         el.style.setProperty("--blink-delay", `${(-Math.random() * 5).toFixed(2)}s`);
       });
