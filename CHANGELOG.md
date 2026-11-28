@@ -1,5 +1,14 @@
 # Changelog
 
+## v0.9.2 — 2026-11-28 — Offline download only when a parent chooses it
+- **No automatic download** of pictures and voices (≈7.2 MB). Only the app itself (≈0.3 MB) is kept automatically, so it still opens without internet.
+- **Parents settings › Use without internet:**
+  - Status (not downloaded / downloading % / "Ready … 302/302").
+  - **Download for offline (7.2 MB)** and **Remove downloaded stories**.
+  - After a download, files changed by an update are fetched automatically when the app opens with internet. After Remove, nothing downloads again.
+  - Note that on iPhone / iPad the Home Screen app keeps its own copy, separate from Safari.
+- **Parents' tip on the home page** (browser only, never in the Home Screen app; can be closed): Share › Add to Home Screen › open from the icon › Settings › Use without internet › Download.
+
 ## v0.9.1 — 2026-11-28 — Offline download made reliable on iPhone
 - Owner's iPhone test (airplane mode): the app opened, but no pictures or voices had been saved. The background download relied on the service worker staying alive, which iPhone Safari doesn't guarantee, and nothing showed that the download wasn't finished.
 - Pictures and voices are now stored **while the app installs** (best effort), and **every time the app opens with internet the page itself fetches anything still missing**. It also retries when the connection comes back.

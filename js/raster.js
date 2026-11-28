@@ -13,8 +13,8 @@
 //   ]
 // }
 // Character overlays (blink, talk, arm) must use the SAME canvas size as the body image.
-import { ver } from "./version.js?v=0.9.1";
-import { esc } from "./i18n.js?v=0.9.1";
+import { ver } from "./version.js?v=0.9.2";
+import { esc } from "./i18n.js?v=0.9.2";
 
 const num = v => Math.round(v * 10) / 10;
 

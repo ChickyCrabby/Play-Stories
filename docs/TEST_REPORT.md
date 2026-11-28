@@ -1,3 +1,16 @@
+# Test Report — v0.9.2 (2026-11-28) · Manual offline download
+Chrome with the service worker: 11/11 ✅
+- First visit and browsing online store only the app (36 files).
+- Parents: Download → 302/302 → pictures and narration work offline.
+- After opting in, missing files are fetched on the next online start.
+- Remove → back to 36 files, and no re-download.
+- The app still opens offline without the download.
+- The tip appears in the browser and stays closed once closed.
+
+**iPhone:** v0.9.1 offline confirmed by the owner from the Home Screen app; v0.9.2 flow not yet tested on iPhone.
+
+---
+
 # Test Report — v0.9.1 (2026-11-28)
 - Chrome: install stores all 302 files; offline suite 10/10 ✅
 - Interrupted download simulated (150 pictures/voices removed): opening with internet re-fetched them (home note 67% → 84% → ✓), then page 1 offline showed 11/11 pictures ✅

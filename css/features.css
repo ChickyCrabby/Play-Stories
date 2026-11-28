@@ -200,3 +200,14 @@ html.in-cinema, html.in-cinema body { background: #1F1A2E; overflow: hidden; }
 .off-pill.ok { background: #DDF5E5; }
 .off-pill.warn { background: #FFF1C9; }
 .off-pill span { display: block; }
+/* v0.9.2: parents' tip (browser only) */
+.install-tip { position: relative; margin: 22px auto 8px; max-width: 760px; padding: 14px 52px 14px 16px; border-radius: 18px;
+  background: #FFF4D6; color: var(--ink); box-shadow: var(--shadow); text-align: left; }
+.install-tip h2 { margin: 0 0 6px; font-size: 17px; }
+.install-tip p { margin: 0; font-size: 15px; line-height: 1.45; }
+.install-tip h2 > span, .install-tip p > span { display: block; }
+.install-tip p > span + span { margin-top: 4px; }
+.install-tip .tip-close { position: absolute; top: 8px; right: 8px; width: 40px; height: 40px; }
+.parents .off-dl { margin: 8px 0; min-height: 60px; flex-direction: row; gap: 10px; padding: 0 22px; font-size: 18px; width: auto; }
+.parents .off-dl .icon { width: 26px; height: 26px; }
+.install-tip { margin: 6px auto 16px; }

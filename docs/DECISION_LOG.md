@@ -73,3 +73,5 @@
 | D69 | 2026-11-28 | Offline via a service worker; the whole story (7.2 MB) downloads automatically in the background after the first visit | Owner: works without internet; small enough to store fully | Adopted |
 | D70 | 2026-11-28 | Files cached by content fingerprint (`data/offline.json`), pages internet-first | Updates download only what changed; no stale app | Adopted |
 | D71 | 2026-11-28 | Service worker off on the local test server unless asked for | Development always sees fresh files | Adopted |
+| D72 | 2026-11-28 | Stories are downloaded for offline use only when a parent taps Download; the small app shell is kept automatically; changed files auto-update only after opting in | Owner: don't download automatically, let parents decide | Agreed |
+| D73 | 2026-11-28 | Parents' "Add to Home Screen" tip on the home page in the browser only, dismissible | iOS keeps the Home Screen app's storage separate from Safari | Agreed |

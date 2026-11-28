@@ -1,12 +1,12 @@
 // Play Stories – Home (story library), Story detail, Parents, Coming-soon and Not-found screens.
-import { ver } from "./version.js?v=0.9.1";
-import { offlineStatus, onOfflineStatus, syncOffline } from "./offline.js?v=0.9.1";
-import { T, t, L, esc, activeLangs, getMode } from "./i18n.js?v=0.9.1";
-import { getPrefs, setPref, getProgress, resetProgress } from "./storage.js?v=0.9.1";
-import { audio } from "./audio.js?v=0.9.1";
-import { sfx } from "./sfx.js?v=0.9.1";
-import { icons } from "./icons.js?v=0.9.1";
-import { header, getLibrary, getStory, langSwitcher, APP_VERSION } from "./app.js?v=0.9.1";
+import { ver } from "./version.js?v=0.9.2";
+import { offlineStatus, onOfflineStatus, downloadOffline, removeOffline } from "./offline.js?v=0.9.2";
+import { T, t, L, esc, activeLangs, getMode } from "./i18n.js?v=0.9.2";
+import { getPrefs, setPref, getProgress, resetProgress } from "./storage.js?v=0.9.2";
+import { audio } from "./audio.js?v=0.9.2";
+import { sfx } from "./sfx.js?v=0.9.2";
+import { icons } from "./icons.js?v=0.9.2";
+import { header, getLibrary, getStory, langSwitcher, APP_VERSION } from "./app.js?v=0.9.2";
 
 const metaLine = s => `${T("minutes", { n: s.durationMin }, { cls: "meta-part" })}`;
 
@@ -20,6 +20,17 @@ function wiggle(el) {
 }
 
 // ---------------- Home / Story Library ----------------
+/** Tip for parents, only in the browser (not in the Home Screen app), until closed. */
+function installTip() {
+  const standalone = window.matchMedia?.("(display-mode: standalone)").matches || navigator.standalone === true;
+  let hidden = false;
+  try { hidden = localStorage.getItem("ps.tipHidden") === "1"; } catch { /* ignore */ }
+  if (standalone || hidden || !("serviceWorker" in navigator)) return "";
+  return `<aside class="install-tip" data-install-tip>
+    <button class="icon-btn small tip-close" data-tip-close aria-label="${t("close")}">${icons.close}</button>
+    <h2>${T("installTitle")}</h2><p>${T("installBody")}</p></aside>`;
+}
+
 export async function homeView(root) {
   const lib = await getLibrary();
   const card = s => {
@@ -46,6 +57,7 @@ export async function homeView(root) {
       <a class="nav-tile tile-games" href="#/games">${icons.puzzle}<span>${T("games")}</span></a>
       <a class="nav-tile tile-bed" href="#/bedtime">${icons.moon}<span>${T("bedtime")}</span></a>
     </nav>
+    ${installTip()}
     <section aria-label="${t("stories")}">
       <div class="story-grid">${lib.stories.map(card).join("")}</div>
     </section>
@@ -68,6 +80,11 @@ export async function homeView(root) {
   const offPill = onOfflineStatus(pill);
 
   const onClick = e => {
+    if (e.target.closest("[data-tip-close]")) {
+      try { localStorage.setItem("ps.tipHidden", "1"); } catch { /* ignore */ }
+      root.querySelector("[data-install-tip]")?.remove();
+      return;
+    }
     const soon = e.target.closest("[data-soon]");
     if (soon) wiggle(soon);
   };
@@ -180,11 +197,13 @@ export async function parentsView(root) {
       : s.state === "ready" ? `✓ ${T("offReady", { mb })} · ${s.done}/${s.total}`
       : s.state === "working" ? `${T("offWorking")} ${pct}%`
       : s.state === "partial" ? `${T("offPartial")} (${s.done}/${s.total})`
-      : s.state === "error" ? T("offError") : T("offOff");
+      : s.state === "error" ? T("offError") : T("offNotYet", { mb: mb || "7" });
+    const btn = !s.supported || s.state === "working" ? ""
+      : s.state === "ready" ? `<button class="text-btn danger" data-offline-remove>${icons.close}${T("offRemove")}</button>`
+      : `<button class="mode-btn primary off-dl" data-offline-sync>${icons.next}<span class="mode-label">${T("offDownload", { mb: mb || "7" })}</span></button>`;
     return `<h2>${T("offTitle")}</h2><p class="note">${line}</p>
       ${s.state === "working" ? `<div class="off-bar" aria-hidden="true"><span style="width:${pct}%"></span></div>` : ""}
-      ${s.supported && s.state !== "working" ? `<button class="text-btn" data-offline-sync>${icons.replay}${T("offCheck")}</button>` : ""}
-      <p class="note">${T("offHint")}</p>`;
+      ${btn}<p class="note">${T("offHint")}</p>`;
   };
   const offOff = onOfflineStatus(() => { const el = root.querySelector("[data-offline]"); if (el) el.innerHTML = offlineHTML(); });
 
@@ -203,7 +222,8 @@ export async function parentsView(root) {
   };
   const onClick = e => {
     if (!unlocked) return;
-    if (e.target.closest("[data-offline-sync]")) { syncOffline(); return; }
+    if (e.target.closest("[data-offline-sync]")) { downloadOffline(); return; }
+    if (e.target.closest("[data-offline-remove]")) { removeOffline(); return; }
     const b = e.target.closest("[data-set]");
     if (b) {
       let v = b.dataset.val;
