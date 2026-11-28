@@ -1,11 +1,11 @@
 // Play Stories – Home (story library), Story detail, Parents, Coming-soon and Not-found screens.
-import { ver } from "./version.js?v=0.8.0";
-import { T, t, L, esc, activeLangs, getMode } from "./i18n.js?v=0.8.0";
-import { getPrefs, setPref, getProgress, resetProgress } from "./storage.js?v=0.8.0";
-import { audio } from "./audio.js?v=0.8.0";
-import { sfx } from "./sfx.js?v=0.8.0";
-import { icons } from "./icons.js?v=0.8.0";
-import { header, getLibrary, getStory, langSwitcher, APP_VERSION } from "./app.js?v=0.8.0";
+import { ver } from "./version.js?v=0.8.1";
+import { T, t, L, esc, activeLangs, getMode } from "./i18n.js?v=0.8.1";
+import { getPrefs, setPref, getProgress, resetProgress } from "./storage.js?v=0.8.1";
+import { audio } from "./audio.js?v=0.8.1";
+import { sfx } from "./sfx.js?v=0.8.1";
+import { icons } from "./icons.js?v=0.8.1";
+import { header, getLibrary, getStory, langSwitcher, APP_VERSION } from "./app.js?v=0.8.1";
 
 const metaLine = s => `${T("minutes", { n: s.durationMin }, { cls: "meta-part" })}`;
 

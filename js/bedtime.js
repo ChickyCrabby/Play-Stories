@@ -9,16 +9,16 @@
 //   (where the browser allows it).
 // • Sleep timer: when the time is up the current sentence finishes, then "Good night" is said and
 //   the screen goes dark. Without a timer the story ends the same gentle way.
-import { T, t, L, esc, activeLangs, HTML_LANG, getMode } from "./i18n.js?v=0.8.0";
-import { getPrefs, setPref, setProgress } from "./storage.js?v=0.8.0";
-import { audio } from "./audio.js?v=0.8.0";
-import { sfx } from "./sfx.js?v=0.8.0";
-import { icons } from "./icons.js?v=0.8.0";
-import { getStory, getLibrary, header, langSwitcher, navigate } from "./app.js?v=0.8.0";
-import { notFoundView } from "./views.js?v=0.8.0";
-import { SceneAnimator, makeSVG } from "./animation.js?v=0.8.0";
-import { clipsFor, sceneText, pageImagesReady, preloadPage } from "./story-helpers.js?v=0.8.0";
-import { ver } from "./version.js?v=0.8.0";
+import { T, t, L, esc, activeLangs, HTML_LANG, getMode } from "./i18n.js?v=0.8.1";
+import { getPrefs, setPref, setProgress } from "./storage.js?v=0.8.1";
+import { audio } from "./audio.js?v=0.8.1";
+import { sfx } from "./sfx.js?v=0.8.1";
+import { icons } from "./icons.js?v=0.8.1";
+import { getStory, getLibrary, header, langSwitcher, navigate } from "./app.js?v=0.8.1";
+import { notFoundView } from "./views.js?v=0.8.1";
+import { SceneAnimator, makeSVG } from "./animation.js?v=0.8.1";
+import { clipsFor, sceneText, pageImagesReady, preloadPage } from "./story-helpers.js?v=0.8.1";
+import { ver } from "./version.js?v=0.8.1";
 
 const HIDE_AFTER_MS = 5000;
 const TURN_DELAY_MS = 4000;          // a slower rhythm than Story Cinema
@@ -92,7 +92,7 @@ export async function bedtimeView(root, id, pageParam) {
   // Bedtime recordings are already slow: play them at normal speed, restore the parent setting after.
   const prevSpeed = audio.speed;
   audio.configure({ speed: "normal" });
-  audio.keepInBackground = listenOnly;          // listen only: keep reading when the screen locks
+  audio.keepInBackground = true;                // bedtime: keep reading when the screen locks (both modes)
   sfx.stop();
 
   document.documentElement.classList.add("in-bedtime", "in-cinema");
@@ -222,10 +222,10 @@ export async function bedtimeView(root, id, pageParam) {
     if (i + 1 >= total) return goodNight();
     if (autoTurn) {
       gap = true; updateToggle();
+      if (document.hidden) audio.keepAlive();
       turnTimer = setTimeout(() => {
         gap = false;
         if (!alive || i !== index || token !== showToken) return;
-        if (document.hidden && !listenOnly) return;
         showPage(i + 1);
       }, TURN_DELAY_MS);
     } else { auto = false; waitingNext = true; updateToggle(); }
@@ -295,7 +295,7 @@ export async function bedtimeView(root, id, pageParam) {
     try { wakeLock = await navigator.wakeLock.request("screen"); wakeLock.addEventListener?.("release", () => { wakeLock = null; }); } catch { /* not allowed */ }
   };
   const onVisible = () => {
-    if (document.hidden) { if (!listenOnly) pauseAll(); return; }
+    if (document.hidden) { if (gap) audio.keepAlive(); return; }   // keep going while the screen is locked
     showUI(); requestWake(); updateTimer();
   };
   const onKey = e => {
@@ -306,6 +306,25 @@ export async function bedtimeView(root, id, pageParam) {
 
   const onDown = () => showUI();              // any touch brings the controls back
   root.addEventListener("pointerdown", onDown);
+
+  // Lock screen / Control Centre: story title, cover and play / pause / previous / next.
+  const ms = navigator.mediaSession;
+  const setSession = () => {
+    if (!ms) return;
+    try {
+      ms.metadata = new MediaMetadata({ title: story.title[getMode() === "zh" ? "zh" : "en"], artist: "Play Stories · 故事乐园",
+        album: t("bedTitle"), artwork: [{ src: new URL(ver(story.cover), location.href).href, sizes: "1200x900", type: "image/webp" }] });
+      const h = {
+        play: () => { if (atNight) return; if (audio.state.paused) { auto = true; audio.resume(); } else if (gapHeld) { gapHeld = false; showPage(index + 1); } else if (!isPlaying()) play(); },
+        pause: () => pauseAll(),
+        previoustrack: () => { if (!atNight && index > 0) showPage(index - 1); },
+        nexttrack: () => { if (!atNight) (index + 1 < total ? showPage(index + 1) : goodNight()); }
+      };
+      for (const [k, fn] of Object.entries(h)) { try { ms.setActionHandler(k, fn); } catch { /* not supported */ } }
+    } catch { /* ignore */ }
+  };
+  const offSession = audio.onChange(st => { try { if (ms) ms.playbackState = isPlaying(st) ? "playing" : "paused"; } catch { /* ignore */ } });
+  setSession();
   root.addEventListener("click", onClick);
   document.addEventListener("visibilitychange", onVisible);
   document.addEventListener("keydown", onKey);
@@ -320,7 +339,8 @@ export async function bedtimeView(root, id, pageParam) {
       alive = false;
       cancelTurn(); clearTimeout(hideTimer); clearInterval(tickTimer);
       animator?.destroy();
-      offClip(); offState();
+      offClip(); offState(); offSession();
+      if (ms) { try { ms.metadata = null; ["play", "pause", "previoustrack", "nexttrack"].forEach(k => ms.setActionHandler(k, null)); } catch { /* ignore */ } }
       audio.keepInBackground = false;
       audio.configure({ speed: prevSpeed });
       root.removeEventListener("click", onClick);

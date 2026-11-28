@@ -1,5 +1,14 @@
 # Changelog
 
+## v0.8.1 — 2026-11-28 — Bedtime keeps reading when the screen locks
+- Owner's iPhone test: after locking the screen, Bedtime showed "paused" and needed Play. Causes: picture mode paused on purpose in the background, and iOS can end a web page's audio in the silent gaps between sentences.
+- Bedtime (pictures **and** listen only) now keeps reading while the screen is locked:
+  - a quiet 1-second silence loop (`assets/audio/silence-1s.wav`) fills the gaps between sentences and pages while the page is hidden;
+  - pages keep turning;
+  - if iOS pauses a sentence anyway, it continues by itself when the screen is unlocked.
+- Lock screen / Control Centre (Media Session): story title and cover, with play, pause, previous and next.
+- Read to Me, Read & Play and Story Cinema still pause in the background, as before.
+
 ## v0.8.0 — 2026-11-28 — Bedtime mode
 - **New Bedtime mode** (home page moon tile, or "Bedtime Story" on the story page). Two parts:
   - **Start screen** `#/bedtime`: pick a story and set the parent options, remembered on this device:

@@ -1,10 +1,10 @@
 // Play Stories – helpers shared by the reader, Read & Play and Story Cinema.
-import { ver } from "./version.js?v=0.8.0";
-import { activeLangs, esc, HTML_LANG } from "./i18n.js?v=0.8.0";
-import { audio } from "./audio.js?v=0.8.0";
-import { sfx } from "./sfx.js?v=0.8.0";
-import { loadSVG } from "./animation.js?v=0.8.0";
-import { rasterSceneSVG } from "./raster.js?v=0.8.0";
+import { ver } from "./version.js?v=0.8.1";
+import { activeLangs, esc, HTML_LANG } from "./i18n.js?v=0.8.1";
+import { audio } from "./audio.js?v=0.8.1";
+import { sfx } from "./sfx.js?v=0.8.1";
+import { loadSVG } from "./animation.js?v=0.8.1";
+import { rasterSceneSVG } from "./raster.js?v=0.8.1";
 
 /** Scene markup for a page: layered raster artwork when enabled, otherwise the vector SVG. */
 export async function sceneText(page, label = "") {

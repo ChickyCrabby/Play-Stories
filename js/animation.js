@@ -13,9 +13,9 @@
 //
 // Cue timing inside its sentence (each language separately):
 //   1. recorded MP3 + `at` seconds   2. device-voice word boundary   3. word position × sentence length
-import { ver } from "./version.js?v=0.8.0";
-import { audio } from "./audio.js?v=0.8.0";
-import { sfx } from "./sfx.js?v=0.8.0";
+import { ver } from "./version.js?v=0.8.1";
+import { audio } from "./audio.js?v=0.8.1";
+import { sfx } from "./sfx.js?v=0.8.1";
 
 export const ANIM_LEVELS = ["off", "gentle", "interactive"];
 

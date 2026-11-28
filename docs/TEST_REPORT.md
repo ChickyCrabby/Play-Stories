@@ -1,3 +1,11 @@
+# Test Report — v0.8.1 (2026-11-28) · Bedtime with a locked screen
+- Chrome with the page hidden (simulated lock), picture mode: narration continued, silence filled the gaps, page 2 → page 3 turned by itself ✅
+- Sentence paused by the system, then the page shown again: playback continued by itself ✅
+- Media Session title "The Three Little Pigs", state "playing" ✅ · bedtime suite unchanged (19/21, the 2 are test-hook artefacts) ✅
+- **Not done:** real iPhone screen lock. This is the check that matters and needs the owner's test.
+
+---
+
 # Test Report — v0.8.0 (2026-11-28) · Bedtime mode
 
 **Environment:** headless desktop Chrome (iPad landscape size) and Chrome emulating iPhone screens (844×390, 390×844). **No real iPhone / Safari.**

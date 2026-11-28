@@ -7,9 +7,10 @@
 // • Publishes a timeline (start / pause / resume / end / stop per sentence) for text highlighting
 //   and animation sync.
 // • Mobile browsers only allow sound after a tap: unlock() runs on the first touch.
-import { ver } from "./version.js?v=0.8.0";
-import { sfx } from "./sfx.js?v=0.8.0";
+import { ver } from "./version.js?v=0.8.1";
+import { sfx } from "./sfx.js?v=0.8.1";
 
+const SILENCE = "assets/audio/silence-1s.wav";   // looped quietly in gaps so iOS keeps the audio session (Bedtime)
 const SILENT_WAV = "data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=";
 const PLAYABLE = new Set(["draft", "review", "approved"]);
 const RATE = { normal: 1.0, slow: 0.85 };                 // MP3 playbackRate (pitch preserved)
@@ -29,7 +30,8 @@ class AudioManager {
     this.token = 0;
     this.unlocked = false;
     this.speed = "normal";
-    this.keepInBackground = false;   // Bedtime "listen only": don't pause when the page is hidden
+    this.keepInBackground = false;   // Bedtime: keep reading when the page is hidden / the screen locks
+    this._quiet = false;             // true while the silent keep-alive loop plays
     this.previewVoice = true;
     this.listeners = new Set();
     this.clipListeners = new Set();
@@ -121,9 +123,34 @@ class AudioManager {
     }
   }
 
+  /** Bedtime: play near-silence (looped) between sentences and pages, so iOS doesn't end the audio
+   *  session while the screen is locked. Replaced by the next sentence automatically. */
+  keepAlive() {
+    if (!this.keepInBackground || !this.unlocked) return;
+    const el = this.el;
+    el.onended = el.onerror = null;
+    el.loop = true;
+    el.src = ver(SILENCE);
+    this._quiet = true;
+    const p = el.play();
+    if (p && p.catch) p.catch(() => {});
+  }
+
+  /** After the screen is unlocked: if iOS paused our sentence by itself, continue it. */
+  recover() {
+    const el = this.el, c = this.clip;
+    if (!this.state.playing || this.state.paused) return;
+    if (el.paused && !el.ended && (this._quiet || c?.source === "mp3")) {
+      const p = el.play();
+      if (p && p.catch) p.catch(() => {});
+    }
+  }
+
   /** Stop everything immediately. */
   stop() {
     this.token++;
+    this._quiet = false;
+    this.el.loop = false;
     if (this.clip) { this._emit("stop"); this.clip = null; }
     this._resume?.(false);
     this._resume = null;
@@ -195,6 +222,7 @@ class AudioManager {
   }
 
   async _gap(ms, my) {
+    if (this.keepInBackground && document.hidden) this.keepAlive();
     let left = ms;
     while (left > 0 && my === this.token) {
       if (this.state.paused && !(await this._waitResume())) return;
@@ -236,6 +264,8 @@ class AudioManager {
       this._fileDone = done;
       el.onended = done;
       el.onerror = done;
+      el.loop = false;
+      this._quiet = false;
       el.src = ver(src);
       el.playbackRate = RATE[this.speed] || 1;
       if ("preservesPitch" in el) el.preservesPitch = true;

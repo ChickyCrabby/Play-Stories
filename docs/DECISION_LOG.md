@@ -68,4 +68,5 @@
 | D64 | 2026-11-28 | Bedtime uses separate recordings: one female narrator reads every line (incl. the wolf), slower (−20 % / −22 %, −2 Hz) | Spec: gentle female narration and slower speed; a male wolf voice is not calming | Adopted — listen and approve |
 | D65 | 2026-11-28 | Bedtime: calm animation profile only, no sound effects, no activities; dimmed pictures | Spec §8 | Adopted |
 | D66 | 2026-11-28 | Sleep timer finishes the current sentence, says good night, then dims (never cuts mid-word; iOS ignores volume fades) | Gentle ending | Adopted |
-| D67 | 2026-11-28 | "Listen only" may keep playing while the page is hidden; picture mode pauses in the background like the rest of the app | Audio-only bedtime is meant for a locked/dark screen | Adopted — verify on iPhone |
+| D67 | 2026-11-28 | "Listen only" may keep playing while the page is hidden; picture mode pauses in the background like the rest of the app | Audio-only bedtime is meant for a locked/dark screen | Superseded by D68 |
+| D68 | 2026-11-28 | Bedtime (both modes) keeps reading when the screen locks: silent keep-alive in gaps, auto-continue on unlock, lock-screen controls | Owner's iPhone test: locking showed "paused" | Adopted — re-test on iPhone |
