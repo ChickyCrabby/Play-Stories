@@ -124,53 +124,53 @@
       ]
     },
     "assets/audio/en/three-little-pigs/page-04-s3.mp3": {
-      "hash": "4b4a03feadd6",
-      "voice": "en-GB-SoniaNeural",
-      "rate": "-10%",
-      "pitch": "+12Hz",
+      "hash": "3b813d59b8d5",
+      "voice": "en-GB-LibbyNeural",
+      "rate": "-8%",
+      "pitch": "+14Hz",
       "text": "“My brick house is nice and strong!”",
-      "duration": 2.88,
+      "duration": 3.34,
       "words": [
         {
           "text": "My",
-          "start": 0.101,
-          "end": 0.365,
+          "start": 0.104,
+          "end": 0.254,
           "char": 1
         },
         {
           "text": "brick",
-          "start": 0.379,
-          "end": 0.699,
+          "start": 0.349,
+          "end": 0.607,
           "char": 4
         },
         {
           "text": "house",
-          "start": 0.713,
-          "end": 1.157,
+          "start": 0.661,
+          "end": 1.001,
           "char": 10
         },
         {
           "text": "is",
-          "start": 1.171,
-          "end": 1.365,
+          "start": 1.055,
+          "end": 1.232,
           "char": 16
         },
         {
           "text": "nice",
-          "start": 1.379,
-          "end": 1.796,
+          "start": 1.259,
+          "end": 1.626,
           "char": 19
         },
         {
           "text": "and",
-          "start": 1.81,
-          "end": 1.935,
+          "start": 1.64,
+          "end": 1.762,
           "char": 24
         },
         {
           "text": "strong",
-          "start": 1.949,
-          "end": 2.504,
+          "start": 1.83,
+          "end": 2.21,
           "char": 28
         }
       ]
@@ -486,53 +486,53 @@
       ]
     },
     "assets/audio/zh/three-little-pigs/page-04-s3.mp3": {
-      "hash": "65031db343e4",
+      "hash": "14a480e137d5",
       "voice": "zh-CN-XiaoxiaoNeural",
-      "rate": "-12%",
-      "pitch": "+12Hz",
+      "rate": "-10%",
+      "pitch": "+22Hz",
       "text": "“我的砖房子又漂亮又结实！”",
-      "duration": 3.36,
+      "duration": 3.29,
       "words": [
         {
           "text": "我",
-          "start": 0.107,
-          "end": 0.263,
+          "start": 0.106,
+          "end": 0.258,
           "char": 1
         },
         {
           "text": "的",
-          "start": 0.263,
-          "end": 0.377,
+          "start": 0.258,
+          "end": 0.369,
           "char": 2
         },
         {
           "text": "砖房子",
-          "start": 0.391,
-          "end": 1.229,
+          "start": 0.383,
+          "end": 1.203,
           "char": 3
         },
         {
           "text": "又",
-          "start": 1.343,
-          "end": 1.485,
+          "start": 1.314,
+          "end": 1.453,
           "char": 6
         },
         {
           "text": "漂亮",
-          "start": 1.499,
-          "end": 1.882,
+          "start": 1.467,
+          "end": 1.842,
           "char": 7
         },
         {
           "text": "又",
-          "start": 1.911,
-          "end": 2.081,
+          "start": 1.869,
+          "end": 2.036,
           "char": 9
         },
         {
           "text": "结实",
-          "start": 2.095,
-          "end": 2.692,
+          "start": 2.05,
+          "end": 2.633,
           "char": 10
         }
       ]
@@ -716,6 +716,6058 @@
           "start": 1.073,
           "end": 1.669,
           "char": 5
+        }
+      ]
+    },
+    "assets/audio/en/three-little-pigs/title.mp3": {
+      "hash": "566ff0d66f7f",
+      "voice": "en-GB-SoniaNeural",
+      "rate": "-10%",
+      "pitch": "+0Hz",
+      "text": "The Three Little Pigs",
+      "duration": 2.11,
+      "words": [
+        {
+          "text": "The",
+          "start": 0.147,
+          "end": 0.272,
+          "char": 0
+        },
+        {
+          "text": "Three",
+          "start": 0.286,
+          "end": 0.619,
+          "char": 4
+        },
+        {
+          "text": "Little",
+          "start": 0.633,
+          "end": 1.008,
+          "char": 10
+        },
+        {
+          "text": "Pigs",
+          "start": 1.022,
+          "end": 1.689,
+          "char": 17
+        }
+      ]
+    },
+    "assets/audio/en/three-little-pigs/the-end.mp3": {
+      "hash": "1de9f38eb202",
+      "voice": "en-GB-SoniaNeural",
+      "rate": "-10%",
+      "pitch": "+0Hz",
+      "text": "The end!",
+      "duration": 1.87,
+      "words": [
+        {
+          "text": "The",
+          "start": 0.101,
+          "end": 0.393,
+          "char": 0
+        },
+        {
+          "text": "end",
+          "start": 0.407,
+          "end": 0.851,
+          "char": 4
+        }
+      ]
+    },
+    "assets/audio/en/three-little-pigs/page-01-s1.mp3": {
+      "hash": "231132230245",
+      "voice": "en-GB-SoniaNeural",
+      "rate": "-10%",
+      "pitch": "+0Hz",
+      "text": "Once upon a time, there were three little pigs.",
+      "duration": 3.65,
+      "words": [
+        {
+          "text": "Once",
+          "start": 0.147,
+          "end": 0.481,
+          "char": 0
+        },
+        {
+          "text": "upon",
+          "start": 0.494,
+          "end": 0.786,
+          "char": 5
+        },
+        {
+          "text": "a",
+          "start": 0.8,
+          "end": 0.869,
+          "char": 10
+        },
+        {
+          "text": "time",
+          "start": 0.883,
+          "end": 1.369,
+          "char": 12
+        },
+        {
+          "text": "there",
+          "start": 1.661,
+          "end": 1.772,
+          "char": 18
+        },
+        {
+          "text": "were",
+          "start": 1.786,
+          "end": 1.939,
+          "char": 24
+        },
+        {
+          "text": "three",
+          "start": 1.953,
+          "end": 2.286,
+          "char": 29
+        },
+        {
+          "text": "little",
+          "start": 2.3,
+          "end": 2.606,
+          "char": 35
+        },
+        {
+          "text": "pigs",
+          "start": 2.619,
+          "end": 3.231,
+          "char": 42
+        }
+      ]
+    },
+    "assets/audio/en/three-little-pigs/page-01-s2.mp3": {
+      "hash": "35eef784faa1",
+      "voice": "en-GB-SoniaNeural",
+      "rate": "-10%",
+      "pitch": "+0Hz",
+      "text": "One had a yellow hat, one had a green hat, and one had a blue cap.",
+      "duration": 5.23,
+      "words": [
+        {
+          "text": "One",
+          "start": 0.147,
+          "end": 0.397,
+          "char": 0
+        },
+        {
+          "text": "had",
+          "start": 0.411,
+          "end": 0.619,
+          "char": 4
+        },
+        {
+          "text": "a",
+          "start": 0.633,
+          "end": 0.689,
+          "char": 8
+        },
+        {
+          "text": "yellow",
+          "start": 0.703,
+          "end": 1.064,
+          "char": 10
+        },
+        {
+          "text": "hat",
+          "start": 1.078,
+          "end": 1.55,
+          "char": 17
+        },
+        {
+          "text": "one",
+          "start": 1.869,
+          "end": 2.092,
+          "char": 22
+        },
+        {
+          "text": "had",
+          "start": 2.106,
+          "end": 2.286,
+          "char": 26
+        },
+        {
+          "text": "a",
+          "start": 2.3,
+          "end": 2.369,
+          "char": 30
+        },
+        {
+          "text": "green",
+          "start": 2.383,
+          "end": 2.703,
+          "char": 32
+        },
+        {
+          "text": "hat",
+          "start": 2.717,
+          "end": 3.147,
+          "char": 38
+        },
+        {
+          "text": "and",
+          "start": 3.425,
+          "end": 3.536,
+          "char": 43
+        },
+        {
+          "text": "one",
+          "start": 3.55,
+          "end": 3.758,
+          "char": 47
+        },
+        {
+          "text": "had",
+          "start": 3.772,
+          "end": 3.967,
+          "char": 51
+        },
+        {
+          "text": "a",
+          "start": 3.981,
+          "end": 4.05,
+          "char": 55
+        },
+        {
+          "text": "blue",
+          "start": 4.064,
+          "end": 4.314,
+          "char": 57
+        },
+        {
+          "text": "cap",
+          "start": 4.328,
+          "end": 4.828,
+          "char": 62
+        }
+      ]
+    },
+    "assets/audio/en/three-little-pigs/page-01-s3.mp3": {
+      "hash": "b2a09f9e2429",
+      "voice": "en-GB-LibbyNeural",
+      "rate": "-4%",
+      "pitch": "+20Hz",
+      "text": "“Let's build our own houses!”",
+      "duration": 2.86,
+      "words": [
+        {
+          "text": "Let's",
+          "start": 0.102,
+          "end": 0.336,
+          "char": 1
+        },
+        {
+          "text": "build",
+          "start": 0.402,
+          "end": 0.688,
+          "char": 7
+        },
+        {
+          "text": "our",
+          "start": 0.714,
+          "end": 0.896,
+          "char": 13
+        },
+        {
+          "text": "own",
+          "start": 0.975,
+          "end": 1.183,
+          "char": 17
+        },
+        {
+          "text": "houses",
+          "start": 1.222,
+          "end": 1.73,
+          "char": 21
+        }
+      ]
+    },
+    "assets/audio/en/vocab/pig.mp3": {
+      "hash": "ff86d39756ca",
+      "voice": "en-GB-SoniaNeural",
+      "rate": "-10%",
+      "pitch": "+0Hz",
+      "text": "pig",
+      "duration": 1.87,
+      "words": [
+        {
+          "text": "pig",
+          "start": 0.147,
+          "end": 0.633,
+          "char": 0
+        }
+      ]
+    },
+    "assets/audio/en/vocab/three.mp3": {
+      "hash": "5676a98c638e",
+      "voice": "en-GB-SoniaNeural",
+      "rate": "-10%",
+      "pitch": "+0Hz",
+      "text": "three",
+      "duration": 1.87,
+      "words": [
+        {
+          "text": "three",
+          "start": 0.119,
+          "end": 0.717,
+          "char": 0
+        }
+      ]
+    },
+    "assets/audio/en/three-little-pigs/activity-01-prompt.mp3": {
+      "hash": "5e63eb747167",
+      "voice": "en-GB-SoniaNeural",
+      "rate": "-10%",
+      "pitch": "+0Hz",
+      "text": "How many little pigs? Let's count!",
+      "duration": 3.46,
+      "words": [
+        {
+          "text": "How",
+          "start": 0.147,
+          "end": 0.342,
+          "char": 0
+        },
+        {
+          "text": "many",
+          "start": 0.356,
+          "end": 0.675,
+          "char": 4
+        },
+        {
+          "text": "little",
+          "start": 0.689,
+          "end": 1.05,
+          "char": 9
+        },
+        {
+          "text": "pigs",
+          "start": 1.064,
+          "end": 1.744,
+          "char": 16
+        },
+        {
+          "text": "Let's",
+          "start": 2.153,
+          "end": 2.472,
+          "char": 22
+        },
+        {
+          "text": "count",
+          "start": 2.486,
+          "end": 3.056,
+          "char": 28
+        }
+      ]
+    },
+    "assets/audio/en/three-little-pigs/activity-01-praise.mp3": {
+      "hash": "fd7e72595b06",
+      "voice": "en-GB-SoniaNeural",
+      "rate": "-10%",
+      "pitch": "+0Hz",
+      "text": "Yes! Three little pigs!",
+      "duration": 2.74,
+      "words": [
+        {
+          "text": "Yes",
+          "start": 0.119,
+          "end": 0.564,
+          "char": 0
+        },
+        {
+          "text": "Three",
+          "start": 0.972,
+          "end": 1.319,
+          "char": 5
+        },
+        {
+          "text": "little",
+          "start": 1.333,
+          "end": 1.722,
+          "char": 11
+        },
+        {
+          "text": "pigs",
+          "start": 1.736,
+          "end": 2.333,
+          "char": 18
+        }
+      ]
+    },
+    "assets/audio/en/three-little-pigs/activity-01-hint.mp3": {
+      "hash": "c3e76ffe05b0",
+      "voice": "en-GB-SoniaNeural",
+      "rate": "-10%",
+      "pitch": "+0Hz",
+      "text": "Let's count together: one, two, three!",
+      "duration": 3.86,
+      "words": [
+        {
+          "text": "Let's",
+          "start": 0.106,
+          "end": 0.425,
+          "char": 0
+        },
+        {
+          "text": "count",
+          "start": 0.439,
+          "end": 0.758,
+          "char": 6
+        },
+        {
+          "text": "together",
+          "start": 0.772,
+          "end": 1.286,
+          "char": 12
+        },
+        {
+          "text": "one",
+          "start": 1.633,
+          "end": 2.064,
+          "char": 22
+        },
+        {
+          "text": "two",
+          "start": 2.356,
+          "end": 2.772,
+          "char": 27
+        },
+        {
+          "text": "three",
+          "start": 3.008,
+          "end": 3.481,
+          "char": 32
+        }
+      ]
+    },
+    "assets/audio/en/three-little-pigs/page-02-s1.mp3": {
+      "hash": "9f6d83783c1c",
+      "voice": "en-GB-SoniaNeural",
+      "rate": "-10%",
+      "pitch": "+0Hz",
+      "text": "The pig in the yellow hat built a house of straw.",
+      "duration": 3.46,
+      "words": [
+        {
+          "text": "The",
+          "start": 0.147,
+          "end": 0.3,
+          "char": 0
+        },
+        {
+          "text": "pig",
+          "start": 0.314,
+          "end": 0.592,
+          "char": 4
+        },
+        {
+          "text": "in",
+          "start": 0.606,
+          "end": 0.731,
+          "char": 8
+        },
+        {
+          "text": "the",
+          "start": 0.744,
+          "end": 0.828,
+          "char": 11
+        },
+        {
+          "text": "yellow",
+          "start": 0.842,
+          "end": 1.328,
+          "char": 15
+        },
+        {
+          "text": "hat",
+          "start": 1.342,
+          "end": 1.661,
+          "char": 22
+        },
+        {
+          "text": "built",
+          "start": 1.675,
+          "end": 1.967,
+          "char": 26
+        },
+        {
+          "text": "a",
+          "start": 1.981,
+          "end": 2.036,
+          "char": 32
+        },
+        {
+          "text": "house",
+          "start": 2.05,
+          "end": 2.369,
+          "char": 34
+        },
+        {
+          "text": "of",
+          "start": 2.383,
+          "end": 2.481,
+          "char": 40
+        },
+        {
+          "text": "straw",
+          "start": 2.494,
+          "end": 3.05,
+          "char": 43
+        }
+      ]
+    },
+    "assets/audio/en/three-little-pigs/page-02-s2.mp3": {
+      "hash": "4f429cd93064",
+      "voice": "en-GB-SoniaNeural",
+      "rate": "-10%",
+      "pitch": "+0Hz",
+      "text": "Swish, swish! It was done in no time.",
+      "duration": 4.01,
+      "words": [
+        {
+          "text": "Swish",
+          "start": 0.119,
+          "end": 0.744,
+          "char": 0
+        },
+        {
+          "text": "swish",
+          "start": 1.022,
+          "end": 1.578,
+          "char": 7
+        },
+        {
+          "text": "It",
+          "start": 1.986,
+          "end": 2.139,
+          "char": 14
+        },
+        {
+          "text": "was",
+          "start": 2.153,
+          "end": 2.347,
+          "char": 17
+        },
+        {
+          "text": "done",
+          "start": 2.361,
+          "end": 2.639,
+          "char": 21
+        },
+        {
+          "text": "in",
+          "start": 2.653,
+          "end": 2.806,
+          "char": 26
+        },
+        {
+          "text": "no",
+          "start": 2.819,
+          "end": 3.028,
+          "char": 29
+        },
+        {
+          "text": "time",
+          "start": 3.042,
+          "end": 3.611,
+          "char": 32
+        }
+      ]
+    },
+    "assets/audio/en/three-little-pigs/page-02-s3.mp3": {
+      "hash": "e09a61d20cbc",
+      "voice": "en-GB-LibbyNeural",
+      "rate": "-4%",
+      "pitch": "+20Hz",
+      "text": "“My straw house is ready!”",
+      "duration": 2.69,
+      "words": [
+        {
+          "text": "My",
+          "start": 0.102,
+          "end": 0.245,
+          "char": 1
+        },
+        {
+          "text": "straw",
+          "start": 0.349,
+          "end": 0.662,
+          "char": 4
+        },
+        {
+          "text": "house",
+          "start": 0.688,
+          "end": 1.027,
+          "char": 10
+        },
+        {
+          "text": "is",
+          "start": 1.079,
+          "end": 1.248,
+          "char": 16
+        },
+        {
+          "text": "ready",
+          "start": 1.287,
+          "end": 1.613,
+          "char": 19
+        }
+      ]
+    },
+    "assets/audio/en/vocab/straw.mp3": {
+      "hash": "daa25577f9d5",
+      "voice": "en-GB-SoniaNeural",
+      "rate": "-10%",
+      "pitch": "+0Hz",
+      "text": "straw",
+      "duration": 1.87,
+      "words": [
+        {
+          "text": "straw",
+          "start": 0.119,
+          "end": 0.828,
+          "char": 0
+        }
+      ]
+    },
+    "assets/audio/en/three-little-pigs/activity-02-prompt.mp3": {
+      "hash": "59654040ecba",
+      "voice": "en-GB-SoniaNeural",
+      "rate": "-10%",
+      "pitch": "+0Hz",
+      "text": "Can you find the straw? Tap it!",
+      "duration": 3.17,
+      "words": [
+        {
+          "text": "Can",
+          "start": 0.119,
+          "end": 0.3,
+          "char": 0
+        },
+        {
+          "text": "you",
+          "start": 0.314,
+          "end": 0.467,
+          "char": 4
+        },
+        {
+          "text": "find",
+          "start": 0.481,
+          "end": 0.897,
+          "char": 8
+        },
+        {
+          "text": "the",
+          "start": 0.911,
+          "end": 1.022,
+          "char": 13
+        },
+        {
+          "text": "straw",
+          "start": 1.036,
+          "end": 1.647,
+          "char": 17
+        },
+        {
+          "text": "Tap",
+          "start": 2.051,
+          "end": 2.426,
+          "char": 24
+        },
+        {
+          "text": "it",
+          "start": 2.44,
+          "end": 2.76,
+          "char": 28
+        }
+      ]
+    },
+    "assets/audio/en/three-little-pigs/activity-02-praise.mp3": {
+      "hash": "cb41b9423f38",
+      "voice": "en-GB-SoniaNeural",
+      "rate": "-10%",
+      "pitch": "+0Hz",
+      "text": "You found the straw!",
+      "duration": 1.87,
+      "words": [
+        {
+          "text": "You",
+          "start": 0.147,
+          "end": 0.3,
+          "char": 0
+        },
+        {
+          "text": "found",
+          "start": 0.314,
+          "end": 0.717,
+          "char": 4
+        },
+        {
+          "text": "the",
+          "start": 0.731,
+          "end": 0.856,
+          "char": 10
+        },
+        {
+          "text": "straw",
+          "start": 0.869,
+          "end": 1.383,
+          "char": 14
+        }
+      ]
+    },
+    "assets/audio/en/three-little-pigs/activity-02-hint.mp3": {
+      "hash": "514f1266038e",
+      "voice": "en-GB-SoniaNeural",
+      "rate": "-10%",
+      "pitch": "+0Hz",
+      "text": "The straw is yellow, next to the house.",
+      "duration": 3.26,
+      "words": [
+        {
+          "text": "The",
+          "start": 0.147,
+          "end": 0.272,
+          "char": 0
+        },
+        {
+          "text": "straw",
+          "start": 0.286,
+          "end": 0.731,
+          "char": 4
+        },
+        {
+          "text": "is",
+          "start": 0.744,
+          "end": 0.925,
+          "char": 10
+        },
+        {
+          "text": "yellow",
+          "start": 0.939,
+          "end": 1.397,
+          "char": 13
+        },
+        {
+          "text": "next",
+          "start": 1.675,
+          "end": 1.994,
+          "char": 21
+        },
+        {
+          "text": "to",
+          "start": 2.008,
+          "end": 2.092,
+          "char": 26
+        },
+        {
+          "text": "the",
+          "start": 2.106,
+          "end": 2.203,
+          "char": 29
+        },
+        {
+          "text": "house",
+          "start": 2.217,
+          "end": 2.856,
+          "char": 33
+        }
+      ]
+    },
+    "assets/audio/en/three-little-pigs/page-03-s1.mp3": {
+      "hash": "17c44a7fd333",
+      "voice": "en-GB-SoniaNeural",
+      "rate": "-10%",
+      "pitch": "+0Hz",
+      "text": "The pig in the green hat built a house of sticks.",
+      "duration": 3.55,
+      "words": [
+        {
+          "text": "The",
+          "start": 0.147,
+          "end": 0.286,
+          "char": 0
+        },
+        {
+          "text": "pig",
+          "start": 0.3,
+          "end": 0.564,
+          "char": 4
+        },
+        {
+          "text": "in",
+          "start": 0.578,
+          "end": 0.703,
+          "char": 8
+        },
+        {
+          "text": "the",
+          "start": 0.717,
+          "end": 0.828,
+          "char": 11
+        },
+        {
+          "text": "green",
+          "start": 0.842,
+          "end": 1.314,
+          "char": 15
+        },
+        {
+          "text": "hat",
+          "start": 1.328,
+          "end": 1.633,
+          "char": 21
+        },
+        {
+          "text": "built",
+          "start": 1.647,
+          "end": 1.939,
+          "char": 25
+        },
+        {
+          "text": "a",
+          "start": 1.953,
+          "end": 2.008,
+          "char": 31
+        },
+        {
+          "text": "house",
+          "start": 2.022,
+          "end": 2.328,
+          "char": 33
+        },
+        {
+          "text": "of",
+          "start": 2.342,
+          "end": 2.439,
+          "char": 39
+        },
+        {
+          "text": "sticks",
+          "start": 2.453,
+          "end": 3.133,
+          "char": 42
+        }
+      ]
+    },
+    "assets/audio/en/three-little-pigs/page-03-s2.mp3": {
+      "hash": "bbdc6fb683db",
+      "voice": "en-GB-SoniaNeural",
+      "rate": "-10%",
+      "pitch": "+0Hz",
+      "text": "Tap, tap, tap! Up went the sticks, one by one.",
+      "duration": 5.47,
+      "words": [
+        {
+          "text": "Tap",
+          "start": 0.119,
+          "end": 0.606,
+          "char": 0
+        },
+        {
+          "text": "tap",
+          "start": 0.911,
+          "end": 1.383,
+          "char": 5
+        },
+        {
+          "text": "tap",
+          "start": 1.675,
+          "end": 2.161,
+          "char": 10
+        },
+        {
+          "text": "Up",
+          "start": 2.569,
+          "end": 2.806,
+          "char": 15
+        },
+        {
+          "text": "went",
+          "start": 2.819,
+          "end": 3.083,
+          "char": 18
+        },
+        {
+          "text": "the",
+          "start": 3.097,
+          "end": 3.208,
+          "char": 23
+        },
+        {
+          "text": "sticks",
+          "start": 3.222,
+          "end": 3.833,
+          "char": 27
+        },
+        {
+          "text": "one",
+          "start": 4.097,
+          "end": 4.361,
+          "char": 35
+        },
+        {
+          "text": "by",
+          "start": 4.375,
+          "end": 4.583,
+          "char": 39
+        },
+        {
+          "text": "one",
+          "start": 4.597,
+          "end": 5.069,
+          "char": 42
+        }
+      ]
+    },
+    "assets/audio/en/three-little-pigs/page-03-s3.mp3": {
+      "hash": "652e878f52aa",
+      "voice": "en-GB-LibbyNeural",
+      "rate": "+0%",
+      "pitch": "+24Hz",
+      "text": "“My stick house is ready!”",
+      "duration": 2.54,
+      "words": [
+        {
+          "text": "My",
+          "start": 0.1,
+          "end": 0.225,
+          "char": 1
+        },
+        {
+          "text": "stick",
+          "start": 0.312,
+          "end": 0.575,
+          "char": 4
+        },
+        {
+          "text": "house",
+          "start": 0.637,
+          "end": 0.95,
+          "char": 10
+        },
+        {
+          "text": "is",
+          "start": 1.0,
+          "end": 1.163,
+          "char": 16
+        },
+        {
+          "text": "ready",
+          "start": 1.2,
+          "end": 1.512,
+          "char": 19
+        }
+      ]
+    },
+    "assets/audio/en/vocab/sticks.mp3": {
+      "hash": "6f8b9b96dc9c",
+      "voice": "en-GB-SoniaNeural",
+      "rate": "-10%",
+      "pitch": "+0Hz",
+      "text": "sticks",
+      "duration": 1.87,
+      "words": [
+        {
+          "text": "sticks",
+          "start": 0.119,
+          "end": 0.911,
+          "char": 0
+        }
+      ]
+    },
+    "assets/audio/en/three-little-pigs/activity-03-prompt.mp3": {
+      "hash": "d1b0b612a178",
+      "voice": "en-GB-SoniaNeural",
+      "rate": "-10%",
+      "pitch": "+0Hz",
+      "text": "Can you find the sticks? Tap them!",
+      "duration": 3.24,
+      "words": [
+        {
+          "text": "Can",
+          "start": 0.119,
+          "end": 0.3,
+          "char": 0
+        },
+        {
+          "text": "you",
+          "start": 0.314,
+          "end": 0.453,
+          "char": 4
+        },
+        {
+          "text": "find",
+          "start": 0.467,
+          "end": 0.856,
+          "char": 8
+        },
+        {
+          "text": "the",
+          "start": 0.869,
+          "end": 0.967,
+          "char": 13
+        },
+        {
+          "text": "sticks",
+          "start": 0.981,
+          "end": 1.689,
+          "char": 17
+        },
+        {
+          "text": "Tap",
+          "start": 2.093,
+          "end": 2.51,
+          "char": 25
+        },
+        {
+          "text": "them",
+          "start": 2.524,
+          "end": 2.857,
+          "char": 29
+        }
+      ]
+    },
+    "assets/audio/en/three-little-pigs/activity-03-praise.mp3": {
+      "hash": "833ebeb2e3d2",
+      "voice": "en-GB-SoniaNeural",
+      "rate": "-10%",
+      "pitch": "+0Hz",
+      "text": "You found the sticks!",
+      "duration": 1.87,
+      "words": [
+        {
+          "text": "You",
+          "start": 0.147,
+          "end": 0.3,
+          "char": 0
+        },
+        {
+          "text": "found",
+          "start": 0.314,
+          "end": 0.689,
+          "char": 4
+        },
+        {
+          "text": "the",
+          "start": 0.703,
+          "end": 0.828,
+          "char": 10
+        },
+        {
+          "text": "sticks",
+          "start": 0.842,
+          "end": 1.481,
+          "char": 14
+        }
+      ]
+    },
+    "assets/audio/en/three-little-pigs/activity-03-hint.mp3": {
+      "hash": "edd28f06c2c6",
+      "voice": "en-GB-SoniaNeural",
+      "rate": "-10%",
+      "pitch": "+0Hz",
+      "text": "The sticks are brown, on the grass.",
+      "duration": 2.95,
+      "words": [
+        {
+          "text": "The",
+          "start": 0.147,
+          "end": 0.258,
+          "char": 0
+        },
+        {
+          "text": "sticks",
+          "start": 0.272,
+          "end": 0.731,
+          "char": 4
+        },
+        {
+          "text": "are",
+          "start": 0.744,
+          "end": 0.8,
+          "char": 11
+        },
+        {
+          "text": "brown",
+          "start": 0.814,
+          "end": 1.356,
+          "char": 15
+        },
+        {
+          "text": "on",
+          "start": 1.606,
+          "end": 1.744,
+          "char": 22
+        },
+        {
+          "text": "the",
+          "start": 1.758,
+          "end": 1.856,
+          "char": 25
+        },
+        {
+          "text": "grass",
+          "start": 1.869,
+          "end": 2.536,
+          "char": 29
+        }
+      ]
+    },
+    "assets/audio/en/three-little-pigs/page-05-s1.mp3": {
+      "hash": "c3cc5a6c7469",
+      "voice": "en-GB-SoniaNeural",
+      "rate": "-10%",
+      "pitch": "+0Hz",
+      "text": "One day, a wolf came along.",
+      "duration": 2.74,
+      "words": [
+        {
+          "text": "One",
+          "start": 0.147,
+          "end": 0.439,
+          "char": 0
+        },
+        {
+          "text": "day",
+          "start": 0.453,
+          "end": 0.828,
+          "char": 4
+        },
+        {
+          "text": "a",
+          "start": 1.106,
+          "end": 1.133,
+          "char": 9
+        },
+        {
+          "text": "wolf",
+          "start": 1.147,
+          "end": 1.536,
+          "char": 11
+        },
+        {
+          "text": "came",
+          "start": 1.55,
+          "end": 1.814,
+          "char": 16
+        },
+        {
+          "text": "along",
+          "start": 1.828,
+          "end": 2.328,
+          "char": 21
+        }
+      ]
+    },
+    "assets/audio/en/three-little-pigs/page-05-s2.mp3": {
+      "hash": "e9daaa3205a2",
+      "voice": "en-GB-RyanNeural",
+      "rate": "-12%",
+      "pitch": "-4Hz",
+      "text": "“Little pigs, little pigs, let me come in!”",
+      "duration": 3.96,
+      "words": [
+        {
+          "text": "Little",
+          "start": 0.1,
+          "end": 0.498,
+          "char": 1
+        },
+        {
+          "text": "pigs",
+          "start": 0.512,
+          "end": 0.938,
+          "char": 8
+        },
+        {
+          "text": "little",
+          "start": 1.08,
+          "end": 1.364,
+          "char": 14
+        },
+        {
+          "text": "pigs",
+          "start": 1.378,
+          "end": 1.876,
+          "char": 21
+        },
+        {
+          "text": "let",
+          "start": 2.032,
+          "end": 2.202,
+          "char": 27
+        },
+        {
+          "text": "me",
+          "start": 2.216,
+          "end": 2.344,
+          "char": 31
+        },
+        {
+          "text": "come",
+          "start": 2.359,
+          "end": 2.628,
+          "char": 34
+        },
+        {
+          "text": "in",
+          "start": 2.643,
+          "end": 2.955,
+          "char": 39
+        }
+      ]
+    },
+    "assets/audio/en/three-little-pigs/page-05-s3.mp3": {
+      "hash": "6e720e9ab91f",
+      "voice": "en-GB-LibbyNeural",
+      "rate": "-4%",
+      "pitch": "+20Hz",
+      "text": "“No, no, no!”",
+      "duration": 2.5,
+      "words": [
+        {
+          "text": "No",
+          "start": 0.102,
+          "end": 0.376,
+          "char": 1
+        },
+        {
+          "text": "no",
+          "start": 0.571,
+          "end": 0.883,
+          "char": 5
+        },
+        {
+          "text": "no",
+          "start": 1.092,
+          "end": 1.378,
+          "char": 9
+        }
+      ]
+    },
+    "assets/audio/en/vocab/wolf.mp3": {
+      "hash": "fe882b9c9801",
+      "voice": "en-GB-SoniaNeural",
+      "rate": "-10%",
+      "pitch": "+0Hz",
+      "text": "wolf",
+      "duration": 1.87,
+      "words": [
+        {
+          "text": "wolf",
+          "start": 0.147,
+          "end": 0.758,
+          "char": 0
+        }
+      ]
+    },
+    "assets/audio/en/three-little-pigs/activity-05-prompt.mp3": {
+      "hash": "0bcd23710aad",
+      "voice": "en-GB-SoniaNeural",
+      "rate": "-10%",
+      "pitch": "+0Hz",
+      "text": "Where is the wolf? Tap the wolf!",
+      "duration": 3.19,
+      "words": [
+        {
+          "text": "Where",
+          "start": 0.133,
+          "end": 0.369,
+          "char": 0
+        },
+        {
+          "text": "is",
+          "start": 0.383,
+          "end": 0.592,
+          "char": 6
+        },
+        {
+          "text": "the",
+          "start": 0.606,
+          "end": 0.731,
+          "char": 9
+        },
+        {
+          "text": "wolf",
+          "start": 0.744,
+          "end": 1.369,
+          "char": 13
+        },
+        {
+          "text": "Tap",
+          "start": 1.792,
+          "end": 2.125,
+          "char": 19
+        },
+        {
+          "text": "the",
+          "start": 2.139,
+          "end": 2.25,
+          "char": 23
+        },
+        {
+          "text": "wolf",
+          "start": 2.264,
+          "end": 2.792,
+          "char": 27
+        }
+      ]
+    },
+    "assets/audio/en/three-little-pigs/activity-05-praise.mp3": {
+      "hash": "67fd6cd82146",
+      "voice": "en-GB-SoniaNeural",
+      "rate": "-10%",
+      "pitch": "+0Hz",
+      "text": "There he is! Hello, wolf!",
+      "duration": 3.0,
+      "words": [
+        {
+          "text": "There",
+          "start": 0.101,
+          "end": 0.351,
+          "char": 0
+        },
+        {
+          "text": "he",
+          "start": 0.365,
+          "end": 0.601,
+          "char": 6
+        },
+        {
+          "text": "is",
+          "start": 0.615,
+          "end": 0.949,
+          "char": 9
+        },
+        {
+          "text": "Hello",
+          "start": 1.389,
+          "end": 1.931,
+          "char": 13
+        },
+        {
+          "text": "wolf",
+          "start": 2.208,
+          "end": 2.667,
+          "char": 20
+        }
+      ]
+    },
+    "assets/audio/en/three-little-pigs/activity-05-hint.mp3": {
+      "hash": "f96682510424",
+      "voice": "en-GB-SoniaNeural",
+      "rate": "-10%",
+      "pitch": "+0Hz",
+      "text": "The wolf is grey, with a purple scarf.",
+      "duration": 3.31,
+      "words": [
+        {
+          "text": "The",
+          "start": 0.147,
+          "end": 0.258,
+          "char": 0
+        },
+        {
+          "text": "wolf",
+          "start": 0.272,
+          "end": 0.619,
+          "char": 4
+        },
+        {
+          "text": "is",
+          "start": 0.633,
+          "end": 0.8,
+          "char": 9
+        },
+        {
+          "text": "grey",
+          "start": 0.814,
+          "end": 1.272,
+          "char": 12
+        },
+        {
+          "text": "with",
+          "start": 1.55,
+          "end": 1.703,
+          "char": 18
+        },
+        {
+          "text": "a",
+          "start": 1.717,
+          "end": 1.786,
+          "char": 23
+        },
+        {
+          "text": "purple",
+          "start": 1.8,
+          "end": 2.244,
+          "char": 25
+        },
+        {
+          "text": "scarf",
+          "start": 2.258,
+          "end": 2.897,
+          "char": 32
+        }
+      ]
+    },
+    "assets/audio/en/three-little-pigs/page-06-s1.mp3": {
+      "hash": "2761f35fb4af",
+      "voice": "en-GB-RyanNeural",
+      "rate": "-12%",
+      "pitch": "-4Hz",
+      "text": "“Then I'll huff and I'll puff!”",
+      "duration": 2.64,
+      "words": [
+        {
+          "text": "Then",
+          "start": 0.1,
+          "end": 0.327,
+          "char": 1
+        },
+        {
+          "text": "I'll",
+          "start": 0.341,
+          "end": 0.483,
+          "char": 6
+        },
+        {
+          "text": "huff",
+          "start": 0.498,
+          "end": 0.753,
+          "char": 11
+        },
+        {
+          "text": "and",
+          "start": 0.768,
+          "end": 0.867,
+          "char": 16
+        },
+        {
+          "text": "I'll",
+          "start": 0.881,
+          "end": 1.08,
+          "char": 20
+        },
+        {
+          "text": "puff",
+          "start": 1.094,
+          "end": 1.634,
+          "char": 25
+        }
+      ]
+    },
+    "assets/audio/en/three-little-pigs/page-06-s2.mp3": {
+      "hash": "1e0e1e1fd824",
+      "voice": "en-GB-SoniaNeural",
+      "rate": "-10%",
+      "pitch": "+0Hz",
+      "text": "The wolf blew and blew, but the brick house did not move.",
+      "duration": 4.18,
+      "words": [
+        {
+          "text": "The",
+          "start": 0.133,
+          "end": 0.244,
+          "char": 0
+        },
+        {
+          "text": "wolf",
+          "start": 0.258,
+          "end": 0.619,
+          "char": 4
+        },
+        {
+          "text": "blew",
+          "start": 0.633,
+          "end": 0.939,
+          "char": 9
+        },
+        {
+          "text": "and",
+          "start": 0.953,
+          "end": 1.106,
+          "char": 14
+        },
+        {
+          "text": "blew",
+          "start": 1.119,
+          "end": 1.55,
+          "char": 18
+        },
+        {
+          "text": "but",
+          "start": 1.842,
+          "end": 2.008,
+          "char": 24
+        },
+        {
+          "text": "the",
+          "start": 2.022,
+          "end": 2.133,
+          "char": 28
+        },
+        {
+          "text": "brick",
+          "start": 2.147,
+          "end": 2.411,
+          "char": 32
+        },
+        {
+          "text": "house",
+          "start": 2.425,
+          "end": 2.786,
+          "char": 38
+        },
+        {
+          "text": "did",
+          "start": 2.8,
+          "end": 2.967,
+          "char": 44
+        },
+        {
+          "text": "not",
+          "start": 2.981,
+          "end": 3.244,
+          "char": 48
+        },
+        {
+          "text": "move",
+          "start": 3.258,
+          "end": 3.758,
+          "char": 52
+        }
+      ]
+    },
+    "assets/audio/en/vocab/blow.mp3": {
+      "hash": "cf9dd2ac473a",
+      "voice": "en-GB-SoniaNeural",
+      "rate": "-10%",
+      "pitch": "+0Hz",
+      "text": "blow",
+      "duration": 1.87,
+      "words": [
+        {
+          "text": "blow",
+          "start": 0.101,
+          "end": 0.685,
+          "char": 0
+        }
+      ]
+    },
+    "assets/audio/en/vocab/wind.mp3": {
+      "hash": "8e6b2e16cd72",
+      "voice": "en-GB-SoniaNeural",
+      "rate": "-10%",
+      "pitch": "+0Hz",
+      "text": "wind",
+      "duration": 1.87,
+      "words": [
+        {
+          "text": "wind",
+          "start": 0.133,
+          "end": 0.717,
+          "char": 0
+        }
+      ]
+    },
+    "assets/audio/en/three-little-pigs/activity-06-prompt.mp3": {
+      "hash": "2e70a4f66831",
+      "voice": "en-GB-SoniaNeural",
+      "rate": "-10%",
+      "pitch": "+0Hz",
+      "text": "Tap the wolf to help him puff!",
+      "duration": 2.57,
+      "words": [
+        {
+          "text": "Tap",
+          "start": 0.101,
+          "end": 0.449,
+          "char": 0
+        },
+        {
+          "text": "the",
+          "start": 0.463,
+          "end": 0.574,
+          "char": 4
+        },
+        {
+          "text": "wolf",
+          "start": 0.588,
+          "end": 1.004,
+          "char": 8
+        },
+        {
+          "text": "to",
+          "start": 1.018,
+          "end": 1.143,
+          "char": 13
+        },
+        {
+          "text": "help",
+          "start": 1.157,
+          "end": 1.435,
+          "char": 16
+        },
+        {
+          "text": "him",
+          "start": 1.449,
+          "end": 1.643,
+          "char": 21
+        },
+        {
+          "text": "puff",
+          "start": 1.657,
+          "end": 2.157,
+          "char": 25
+        }
+      ]
+    },
+    "assets/audio/en/three-little-pigs/activity-06-praise.mp3": {
+      "hash": "cbd78149a4ec",
+      "voice": "en-GB-SoniaNeural",
+      "rate": "-10%",
+      "pitch": "+0Hz",
+      "text": "Huff and puff! The brick house is still standing!",
+      "duration": 3.98,
+      "words": [
+        {
+          "text": "Huff",
+          "start": 0.147,
+          "end": 0.425,
+          "char": 0
+        },
+        {
+          "text": "and",
+          "start": 0.439,
+          "end": 0.592,
+          "char": 5
+        },
+        {
+          "text": "puff",
+          "start": 0.606,
+          "end": 1.106,
+          "char": 9
+        },
+        {
+          "text": "The",
+          "start": 1.514,
+          "end": 1.653,
+          "char": 15
+        },
+        {
+          "text": "brick",
+          "start": 1.667,
+          "end": 1.944,
+          "char": 19
+        },
+        {
+          "text": "house",
+          "start": 1.958,
+          "end": 2.389,
+          "char": 25
+        },
+        {
+          "text": "is",
+          "start": 2.403,
+          "end": 2.556,
+          "char": 31
+        },
+        {
+          "text": "still",
+          "start": 2.569,
+          "end": 2.917,
+          "char": 34
+        },
+        {
+          "text": "standing",
+          "start": 2.931,
+          "end": 3.653,
+          "char": 40
+        }
+      ]
+    },
+    "assets/audio/en/three-little-pigs/activity-06-hint.mp3": {
+      "hash": "04b78ce4e2bf",
+      "voice": "en-GB-SoniaNeural",
+      "rate": "-10%",
+      "pitch": "+0Hz",
+      "text": "Tap the wolf.",
+      "duration": 1.87,
+      "words": [
+        {
+          "text": "Tap",
+          "start": 0.119,
+          "end": 0.425,
+          "char": 0
+        },
+        {
+          "text": "the",
+          "start": 0.439,
+          "end": 0.55,
+          "char": 4
+        },
+        {
+          "text": "wolf",
+          "start": 0.564,
+          "end": 1.133,
+          "char": 8
+        }
+      ]
+    },
+    "assets/audio/en/three-little-pigs/page-07-s1.mp3": {
+      "hash": "47760141b1b6",
+      "voice": "en-GB-SoniaNeural",
+      "rate": "-10%",
+      "pitch": "+0Hz",
+      "text": "The three little pigs were safe inside the brick house.",
+      "duration": 3.98,
+      "words": [
+        {
+          "text": "The",
+          "start": 0.147,
+          "end": 0.258,
+          "char": 0
+        },
+        {
+          "text": "three",
+          "start": 0.272,
+          "end": 0.578,
+          "char": 4
+        },
+        {
+          "text": "little",
+          "start": 0.592,
+          "end": 0.925,
+          "char": 10
+        },
+        {
+          "text": "pigs",
+          "start": 0.939,
+          "end": 1.439,
+          "char": 17
+        },
+        {
+          "text": "were",
+          "start": 1.453,
+          "end": 1.592,
+          "char": 22
+        },
+        {
+          "text": "safe",
+          "start": 1.606,
+          "end": 2.05,
+          "char": 27
+        },
+        {
+          "text": "inside",
+          "start": 2.064,
+          "end": 2.578,
+          "char": 32
+        },
+        {
+          "text": "the",
+          "start": 2.592,
+          "end": 2.703,
+          "char": 39
+        },
+        {
+          "text": "brick",
+          "start": 2.717,
+          "end": 2.967,
+          "char": 43
+        },
+        {
+          "text": "house",
+          "start": 2.981,
+          "end": 3.578,
+          "char": 49
+        }
+      ]
+    },
+    "assets/audio/en/three-little-pigs/page-07-s2.mp3": {
+      "hash": "f3fd091fdba9",
+      "voice": "en-GB-LibbyNeural",
+      "rate": "-4%",
+      "pitch": "+20Hz",
+      "text": "“Hooray! We are safe!”",
+      "duration": 3.46,
+      "words": [
+        {
+          "text": "Hooray",
+          "start": 0.102,
+          "end": 0.454,
+          "char": 1
+        },
+        {
+          "text": "We",
+          "start": 1.628,
+          "end": 1.771,
+          "char": 9
+        },
+        {
+          "text": "are",
+          "start": 1.849,
+          "end": 1.901,
+          "char": 12
+        },
+        {
+          "text": "safe",
+          "start": 1.992,
+          "end": 2.331,
+          "char": 16
+        }
+      ]
+    },
+    "assets/audio/en/three-little-pigs/page-07-s3.mp3": {
+      "hash": "92caa80b21f8",
+      "voice": "en-GB-SoniaNeural",
+      "rate": "-10%",
+      "pitch": "+0Hz",
+      "text": "The wolf was all out of puff.",
+      "duration": 2.42,
+      "words": [
+        {
+          "text": "The",
+          "start": 0.147,
+          "end": 0.244,
+          "char": 0
+        },
+        {
+          "text": "wolf",
+          "start": 0.258,
+          "end": 0.675,
+          "char": 4
+        },
+        {
+          "text": "was",
+          "start": 0.689,
+          "end": 0.897,
+          "char": 9
+        },
+        {
+          "text": "all",
+          "start": 0.911,
+          "end": 1.119,
+          "char": 13
+        },
+        {
+          "text": "out",
+          "start": 1.133,
+          "end": 1.328,
+          "char": 17
+        },
+        {
+          "text": "of",
+          "start": 1.342,
+          "end": 1.467,
+          "char": 21
+        },
+        {
+          "text": "puff",
+          "start": 1.481,
+          "end": 2.022,
+          "char": 24
+        }
+      ]
+    },
+    "assets/audio/en/vocab/brick-house.mp3": {
+      "hash": "b344c13ccf06",
+      "voice": "en-GB-SoniaNeural",
+      "rate": "-10%",
+      "pitch": "+0Hz",
+      "text": "brick house",
+      "duration": 1.87,
+      "words": [
+        {
+          "text": "brick",
+          "start": 0.103,
+          "end": 0.45,
+          "char": 0
+        },
+        {
+          "text": "house",
+          "start": 0.464,
+          "end": 1.103,
+          "char": 6
+        }
+      ]
+    },
+    "assets/audio/en/vocab/safe.mp3": {
+      "hash": "e123e7225bd5",
+      "voice": "en-GB-SoniaNeural",
+      "rate": "-10%",
+      "pitch": "+0Hz",
+      "text": "safe",
+      "duration": 1.87,
+      "words": [
+        {
+          "text": "safe",
+          "start": 0.119,
+          "end": 0.772,
+          "char": 0
+        }
+      ]
+    },
+    "assets/audio/en/three-little-pigs/activity-07-prompt.mp3": {
+      "hash": "fe16392ca993",
+      "voice": "en-GB-SoniaNeural",
+      "rate": "-10%",
+      "pitch": "+0Hz",
+      "text": "Which house kept the pigs safe?",
+      "duration": 2.66,
+      "words": [
+        {
+          "text": "Which",
+          "start": 0.147,
+          "end": 0.411,
+          "char": 0
+        },
+        {
+          "text": "house",
+          "start": 0.425,
+          "end": 0.786,
+          "char": 6
+        },
+        {
+          "text": "kept",
+          "start": 0.8,
+          "end": 1.133,
+          "char": 12
+        },
+        {
+          "text": "the",
+          "start": 1.147,
+          "end": 1.244,
+          "char": 17
+        },
+        {
+          "text": "pigs",
+          "start": 1.258,
+          "end": 1.633,
+          "char": 21
+        },
+        {
+          "text": "safe",
+          "start": 1.647,
+          "end": 2.244,
+          "char": 26
+        }
+      ]
+    },
+    "assets/audio/en/three-little-pigs/activity-07-praise.mp3": {
+      "hash": "53bcb4a333bd",
+      "voice": "en-GB-SoniaNeural",
+      "rate": "-10%",
+      "pitch": "+0Hz",
+      "text": "Yes! The strong brick house!",
+      "duration": 2.93,
+      "words": [
+        {
+          "text": "Yes",
+          "start": 0.119,
+          "end": 0.578,
+          "char": 0
+        },
+        {
+          "text": "The",
+          "start": 1.014,
+          "end": 1.125,
+          "char": 5
+        },
+        {
+          "text": "strong",
+          "start": 1.139,
+          "end": 1.667,
+          "char": 9
+        },
+        {
+          "text": "brick",
+          "start": 1.681,
+          "end": 1.972,
+          "char": 16
+        },
+        {
+          "text": "house",
+          "start": 1.986,
+          "end": 2.528,
+          "char": 22
+        }
+      ]
+    },
+    "assets/audio/en/three-little-pigs/activity-07-hint.mp3": {
+      "hash": "6ab633003107",
+      "voice": "en-GB-SoniaNeural",
+      "rate": "-10%",
+      "pitch": "+0Hz",
+      "text": "It is made of bricks.",
+      "duration": 1.97,
+      "words": [
+        {
+          "text": "It",
+          "start": 0.119,
+          "end": 0.272,
+          "char": 0
+        },
+        {
+          "text": "is",
+          "start": 0.286,
+          "end": 0.439,
+          "char": 3
+        },
+        {
+          "text": "made",
+          "start": 0.453,
+          "end": 0.731,
+          "char": 6
+        },
+        {
+          "text": "of",
+          "start": 0.744,
+          "end": 0.897,
+          "char": 11
+        },
+        {
+          "text": "bricks",
+          "start": 0.911,
+          "end": 1.55,
+          "char": 14
+        }
+      ]
+    },
+    "assets/audio/en/three-little-pigs/page-08-s1.mp3": {
+      "hash": "326bda2916fb",
+      "voice": "en-GB-RyanNeural",
+      "rate": "-12%",
+      "pitch": "-4Hz",
+      "text": "“I'm sorry, little pigs. Goodbye!”",
+      "duration": 4.78,
+      "words": [
+        {
+          "text": "I'm",
+          "start": 0.1,
+          "end": 0.356,
+          "char": 1
+        },
+        {
+          "text": "sorry",
+          "start": 0.37,
+          "end": 0.853,
+          "char": 5
+        },
+        {
+          "text": "little",
+          "start": 1.165,
+          "end": 1.464,
+          "char": 12
+        },
+        {
+          "text": "pigs",
+          "start": 1.478,
+          "end": 2.032,
+          "char": 19
+        },
+        {
+          "text": "Goodbye",
+          "start": 3.019,
+          "end": 3.772,
+          "char": 25
+        }
+      ]
+    },
+    "assets/audio/en/three-little-pigs/page-08-s2.mp3": {
+      "hash": "932503335c2d",
+      "voice": "en-GB-SoniaNeural",
+      "rate": "-10%",
+      "pitch": "+0Hz",
+      "text": "The three little pigs waved goodbye.",
+      "duration": 2.9,
+      "words": [
+        {
+          "text": "The",
+          "start": 0.147,
+          "end": 0.258,
+          "char": 0
+        },
+        {
+          "text": "three",
+          "start": 0.272,
+          "end": 0.578,
+          "char": 4
+        },
+        {
+          "text": "little",
+          "start": 0.592,
+          "end": 0.911,
+          "char": 10
+        },
+        {
+          "text": "pigs",
+          "start": 0.925,
+          "end": 1.383,
+          "char": 17
+        },
+        {
+          "text": "waved",
+          "start": 1.397,
+          "end": 1.814,
+          "char": 22
+        },
+        {
+          "text": "goodbye",
+          "start": 1.828,
+          "end": 2.494,
+          "char": 28
+        }
+      ]
+    },
+    "assets/audio/en/three-little-pigs/page-08-s3.mp3": {
+      "hash": "dacdada059af",
+      "voice": "en-GB-SoniaNeural",
+      "rate": "-10%",
+      "pitch": "+0Hz",
+      "text": "And they lived happily together in their strong brick house.",
+      "duration": 3.98,
+      "words": [
+        {
+          "text": "And",
+          "start": 0.147,
+          "end": 0.286,
+          "char": 0
+        },
+        {
+          "text": "they",
+          "start": 0.3,
+          "end": 0.425,
+          "char": 4
+        },
+        {
+          "text": "lived",
+          "start": 0.439,
+          "end": 0.772,
+          "char": 9
+        },
+        {
+          "text": "happily",
+          "start": 0.786,
+          "end": 1.3,
+          "char": 15
+        },
+        {
+          "text": "together",
+          "start": 1.314,
+          "end": 1.925,
+          "char": 23
+        },
+        {
+          "text": "in",
+          "start": 1.939,
+          "end": 2.092,
+          "char": 32
+        },
+        {
+          "text": "their",
+          "start": 2.106,
+          "end": 2.258,
+          "char": 35
+        },
+        {
+          "text": "strong",
+          "start": 2.272,
+          "end": 2.689,
+          "char": 41
+        },
+        {
+          "text": "brick",
+          "start": 2.703,
+          "end": 2.953,
+          "char": 48
+        },
+        {
+          "text": "house",
+          "start": 2.967,
+          "end": 3.578,
+          "char": 54
+        }
+      ]
+    },
+    "assets/audio/en/vocab/wave.mp3": {
+      "hash": "654b7f74183e",
+      "voice": "en-GB-SoniaNeural",
+      "rate": "-10%",
+      "pitch": "+0Hz",
+      "text": "wave",
+      "duration": 1.87,
+      "words": [
+        {
+          "text": "wave",
+          "start": 0.119,
+          "end": 0.772,
+          "char": 0
+        }
+      ]
+    },
+    "assets/audio/en/vocab/rainbow.mp3": {
+      "hash": "7a06b6c6dbb9",
+      "voice": "en-GB-SoniaNeural",
+      "rate": "-10%",
+      "pitch": "+0Hz",
+      "text": "rainbow",
+      "duration": 1.87,
+      "words": [
+        {
+          "text": "rainbow",
+          "start": 0.103,
+          "end": 0.922,
+          "char": 0
+        }
+      ]
+    },
+    "assets/audio/en/vocab/happy.mp3": {
+      "hash": "bc1324a08628",
+      "voice": "en-GB-SoniaNeural",
+      "rate": "-10%",
+      "pitch": "+0Hz",
+      "text": "happy",
+      "duration": 1.87,
+      "words": [
+        {
+          "text": "happy",
+          "start": 0.119,
+          "end": 0.703,
+          "char": 0
+        }
+      ]
+    },
+    "assets/audio/en/three-little-pigs/activity-08-prompt.mp3": {
+      "hash": "9f79d9a56437",
+      "voice": "en-GB-SoniaNeural",
+      "rate": "-10%",
+      "pitch": "+0Hz",
+      "text": "Tap each little pig to wave goodbye!",
+      "duration": 3.07,
+      "words": [
+        {
+          "text": "Tap",
+          "start": 0.101,
+          "end": 0.476,
+          "char": 0
+        },
+        {
+          "text": "each",
+          "start": 0.49,
+          "end": 0.796,
+          "char": 4
+        },
+        {
+          "text": "little",
+          "start": 0.81,
+          "end": 1.143,
+          "char": 9
+        },
+        {
+          "text": "pig",
+          "start": 1.157,
+          "end": 1.546,
+          "char": 16
+        },
+        {
+          "text": "to",
+          "start": 1.56,
+          "end": 1.685,
+          "char": 20
+        },
+        {
+          "text": "wave",
+          "start": 1.699,
+          "end": 2.06,
+          "char": 23
+        },
+        {
+          "text": "goodbye",
+          "start": 2.074,
+          "end": 2.657,
+          "char": 28
+        }
+      ]
+    },
+    "assets/audio/en/three-little-pigs/activity-08-praise.mp3": {
+      "hash": "c4032752d620",
+      "voice": "en-GB-SoniaNeural",
+      "rate": "-10%",
+      "pitch": "+0Hz",
+      "text": "Goodbye, little pigs! See you next time!",
+      "duration": 4.08,
+      "words": [
+        {
+          "text": "Goodbye",
+          "start": 0.119,
+          "end": 0.717,
+          "char": 0
+        },
+        {
+          "text": "little",
+          "start": 1.036,
+          "end": 1.369,
+          "char": 9
+        },
+        {
+          "text": "pigs",
+          "start": 1.383,
+          "end": 1.981,
+          "char": 16
+        },
+        {
+          "text": "See",
+          "start": 2.389,
+          "end": 2.667,
+          "char": 22
+        },
+        {
+          "text": "you",
+          "start": 2.681,
+          "end": 2.847,
+          "char": 26
+        },
+        {
+          "text": "next",
+          "start": 2.861,
+          "end": 3.222,
+          "char": 30
+        },
+        {
+          "text": "time",
+          "start": 3.236,
+          "end": 3.708,
+          "char": 35
+        }
+      ]
+    },
+    "assets/audio/en/three-little-pigs/activity-08-hint.mp3": {
+      "hash": "db4b830f6897",
+      "voice": "en-GB-SoniaNeural",
+      "rate": "-10%",
+      "pitch": "+0Hz",
+      "text": "Tap a little pig.",
+      "duration": 1.87,
+      "words": [
+        {
+          "text": "Tap",
+          "start": 0.119,
+          "end": 0.397,
+          "char": 0
+        },
+        {
+          "text": "a",
+          "start": 0.411,
+          "end": 0.467,
+          "char": 4
+        },
+        {
+          "text": "little",
+          "start": 0.481,
+          "end": 0.856,
+          "char": 6
+        },
+        {
+          "text": "pig",
+          "start": 0.869,
+          "end": 1.397,
+          "char": 13
+        }
+      ]
+    },
+    "assets/audio/en/vocab/flower.mp3": {
+      "hash": "0f39fde7f451",
+      "voice": "en-GB-SoniaNeural",
+      "rate": "-10%",
+      "pitch": "+0Hz",
+      "text": "flower",
+      "duration": 1.87,
+      "words": [
+        {
+          "text": "flower",
+          "start": 0.101,
+          "end": 0.879,
+          "char": 0
+        }
+      ]
+    },
+    "assets/audio/en/vocab/sun.mp3": {
+      "hash": "d5ae5e199c94",
+      "voice": "en-GB-SoniaNeural",
+      "rate": "-10%",
+      "pitch": "+0Hz",
+      "text": "sun",
+      "duration": 1.87,
+      "words": [
+        {
+          "text": "sun",
+          "start": 0.119,
+          "end": 0.689,
+          "char": 0
+        }
+      ]
+    },
+    "assets/audio/en/vocab/butterfly.mp3": {
+      "hash": "861e86c301b9",
+      "voice": "en-GB-SoniaNeural",
+      "rate": "-10%",
+      "pitch": "+0Hz",
+      "text": "butterfly",
+      "duration": 1.87,
+      "words": [
+        {
+          "text": "butterfly",
+          "start": 0.119,
+          "end": 1.022,
+          "char": 0
+        }
+      ]
+    },
+    "assets/audio/en/vocab/cloud.mp3": {
+      "hash": "945f3e22558c",
+      "voice": "en-GB-SoniaNeural",
+      "rate": "-10%",
+      "pitch": "+0Hz",
+      "text": "cloud",
+      "duration": 1.87,
+      "words": [
+        {
+          "text": "cloud",
+          "start": 0.101,
+          "end": 0.824,
+          "char": 0
+        }
+      ]
+    },
+    "assets/audio/en/vocab/tree.mp3": {
+      "hash": "73e8599f4d7f",
+      "voice": "en-GB-SoniaNeural",
+      "rate": "-10%",
+      "pitch": "+0Hz",
+      "text": "tree",
+      "duration": 1.87,
+      "words": [
+        {
+          "text": "tree",
+          "start": 0.147,
+          "end": 0.675,
+          "char": 0
+        }
+      ]
+    },
+    "assets/audio/en/vocab/straw-house.mp3": {
+      "hash": "5b1defbad663",
+      "voice": "en-GB-SoniaNeural",
+      "rate": "-10%",
+      "pitch": "+0Hz",
+      "text": "straw house",
+      "duration": 1.87,
+      "words": [
+        {
+          "text": "straw",
+          "start": 0.103,
+          "end": 0.575,
+          "char": 0
+        },
+        {
+          "text": "house",
+          "start": 0.589,
+          "end": 1.242,
+          "char": 6
+        }
+      ]
+    },
+    "assets/audio/en/vocab/stick-house.mp3": {
+      "hash": "9efe9674dccd",
+      "voice": "en-GB-SoniaNeural",
+      "rate": "-10%",
+      "pitch": "+0Hz",
+      "text": "stick house",
+      "duration": 1.87,
+      "words": [
+        {
+          "text": "stick",
+          "start": 0.119,
+          "end": 0.508,
+          "char": 0
+        },
+        {
+          "text": "house",
+          "start": 0.522,
+          "end": 1.147,
+          "char": 6
+        }
+      ]
+    },
+    "assets/audio/en/three-little-pigs/learn-q1.mp3": {
+      "hash": "3ed6d0d09eb9",
+      "voice": "en-GB-SoniaNeural",
+      "rate": "-10%",
+      "pitch": "+0Hz",
+      "text": "Listen and tap: wolf!",
+      "duration": 2.35,
+      "words": [
+        {
+          "text": "Listen",
+          "start": 0.147,
+          "end": 0.606,
+          "char": 0
+        },
+        {
+          "text": "and",
+          "start": 0.619,
+          "end": 0.772,
+          "char": 7
+        },
+        {
+          "text": "tap",
+          "start": 0.786,
+          "end": 1.258,
+          "char": 11
+        },
+        {
+          "text": "wolf",
+          "start": 1.578,
+          "end": 2.05,
+          "char": 16
+        }
+      ]
+    },
+    "assets/audio/en/three-little-pigs/learn-q2.mp3": {
+      "hash": "613322de6769",
+      "voice": "en-GB-SoniaNeural",
+      "rate": "-10%",
+      "pitch": "+0Hz",
+      "text": "How many little pigs can you see?",
+      "duration": 2.69,
+      "words": [
+        {
+          "text": "How",
+          "start": 0.133,
+          "end": 0.328,
+          "char": 0
+        },
+        {
+          "text": "many",
+          "start": 0.342,
+          "end": 0.606,
+          "char": 4
+        },
+        {
+          "text": "little",
+          "start": 0.619,
+          "end": 0.953,
+          "char": 9
+        },
+        {
+          "text": "pigs",
+          "start": 0.967,
+          "end": 1.397,
+          "char": 16
+        },
+        {
+          "text": "can",
+          "start": 1.411,
+          "end": 1.606,
+          "char": 21
+        },
+        {
+          "text": "you",
+          "start": 1.619,
+          "end": 1.758,
+          "char": 25
+        },
+        {
+          "text": "see",
+          "start": 1.772,
+          "end": 2.286,
+          "char": 29
+        }
+      ]
+    },
+    "assets/audio/en/three-little-pigs/learn-q3.mp3": {
+      "hash": "21c38507fe86",
+      "voice": "en-GB-SoniaNeural",
+      "rate": "-10%",
+      "pitch": "+0Hz",
+      "text": "Can you find the bricks?",
+      "duration": 2.16,
+      "words": [
+        {
+          "text": "Can",
+          "start": 0.119,
+          "end": 0.314,
+          "char": 0
+        },
+        {
+          "text": "you",
+          "start": 0.328,
+          "end": 0.481,
+          "char": 4
+        },
+        {
+          "text": "find",
+          "start": 0.494,
+          "end": 0.925,
+          "char": 8
+        },
+        {
+          "text": "the",
+          "start": 0.939,
+          "end": 1.05,
+          "char": 13
+        },
+        {
+          "text": "bricks",
+          "start": 1.064,
+          "end": 1.744,
+          "char": 17
+        }
+      ]
+    },
+    "assets/audio/en/three-little-pigs/learn-q4.mp3": {
+      "hash": "b0a3fc605659",
+      "voice": "en-GB-SoniaNeural",
+      "rate": "-10%",
+      "pitch": "+0Hz",
+      "text": "Which pig has a blue cap?",
+      "duration": 2.4,
+      "words": [
+        {
+          "text": "Which",
+          "start": 0.147,
+          "end": 0.481,
+          "char": 0
+        },
+        {
+          "text": "pig",
+          "start": 0.494,
+          "end": 0.8,
+          "char": 6
+        },
+        {
+          "text": "has",
+          "start": 0.814,
+          "end": 1.036,
+          "char": 10
+        },
+        {
+          "text": "a",
+          "start": 1.05,
+          "end": 1.133,
+          "char": 14
+        },
+        {
+          "text": "blue",
+          "start": 1.147,
+          "end": 1.411,
+          "char": 16
+        },
+        {
+          "text": "cap",
+          "start": 1.425,
+          "end": 1.981,
+          "char": 21
+        }
+      ]
+    },
+    "assets/audio/en/three-little-pigs/learn-q5.mp3": {
+      "hash": "97ee046c274c",
+      "voice": "en-GB-SoniaNeural",
+      "rate": "-10%",
+      "pitch": "+0Hz",
+      "text": "Which house did the pig in the yellow hat build?",
+      "duration": 3.46,
+      "words": [
+        {
+          "text": "Which",
+          "start": 0.147,
+          "end": 0.425,
+          "char": 0
+        },
+        {
+          "text": "house",
+          "start": 0.439,
+          "end": 0.828,
+          "char": 6
+        },
+        {
+          "text": "did",
+          "start": 0.842,
+          "end": 1.008,
+          "char": 12
+        },
+        {
+          "text": "the",
+          "start": 1.022,
+          "end": 1.147,
+          "char": 16
+        },
+        {
+          "text": "pig",
+          "start": 1.161,
+          "end": 1.536,
+          "char": 20
+        },
+        {
+          "text": "in",
+          "start": 1.55,
+          "end": 1.689,
+          "char": 24
+        },
+        {
+          "text": "the",
+          "start": 1.703,
+          "end": 1.786,
+          "char": 27
+        },
+        {
+          "text": "yellow",
+          "start": 1.8,
+          "end": 2.161,
+          "char": 31
+        },
+        {
+          "text": "hat",
+          "start": 2.175,
+          "end": 2.494,
+          "char": 38
+        },
+        {
+          "text": "build",
+          "start": 2.508,
+          "end": 3.036,
+          "char": 42
+        }
+      ]
+    },
+    "assets/audio/en/three-little-pigs/learn-q6.mp3": {
+      "hash": "0d7625d647f0",
+      "voice": "en-GB-SoniaNeural",
+      "rate": "-10%",
+      "pitch": "+0Hz",
+      "text": "Which house was the strongest?",
+      "duration": 2.57,
+      "words": [
+        {
+          "text": "Which",
+          "start": 0.119,
+          "end": 0.425,
+          "char": 0
+        },
+        {
+          "text": "house",
+          "start": 0.439,
+          "end": 0.883,
+          "char": 6
+        },
+        {
+          "text": "was",
+          "start": 0.897,
+          "end": 1.092,
+          "char": 12
+        },
+        {
+          "text": "the",
+          "start": 1.106,
+          "end": 1.231,
+          "char": 16
+        },
+        {
+          "text": "strongest",
+          "start": 1.244,
+          "end": 2.161,
+          "char": 20
+        }
+      ]
+    },
+    "assets/audio/en/three-little-pigs/learn-q7.mp3": {
+      "hash": "ce24e6a7d219",
+      "voice": "en-GB-SoniaNeural",
+      "rate": "-10%",
+      "pitch": "+0Hz",
+      "text": "Who huffed and puffed?",
+      "duration": 2.02,
+      "words": [
+        {
+          "text": "Who",
+          "start": 0.147,
+          "end": 0.356,
+          "char": 0
+        },
+        {
+          "text": "huffed",
+          "start": 0.369,
+          "end": 0.772,
+          "char": 4
+        },
+        {
+          "text": "and",
+          "start": 0.786,
+          "end": 0.925,
+          "char": 11
+        },
+        {
+          "text": "puffed",
+          "start": 0.939,
+          "end": 1.592,
+          "char": 15
+        }
+      ]
+    },
+    "assets/audio/en/feedback/praise-1.mp3": {
+      "hash": "82c529602008",
+      "voice": "en-GB-SoniaNeural",
+      "rate": "-10%",
+      "pitch": "+0Hz",
+      "text": "Well done!",
+      "duration": 1.87,
+      "words": [
+        {
+          "text": "Well",
+          "start": 0.103,
+          "end": 0.422,
+          "char": 0
+        },
+        {
+          "text": "done",
+          "start": 0.436,
+          "end": 0.894,
+          "char": 5
+        }
+      ]
+    },
+    "assets/audio/en/feedback/praise-2.mp3": {
+      "hash": "9a8e6feb119c",
+      "voice": "en-GB-SoniaNeural",
+      "rate": "-10%",
+      "pitch": "+0Hz",
+      "text": "Yes, that's right!",
+      "duration": 2.04,
+      "words": [
+        {
+          "text": "Yes",
+          "start": 0.119,
+          "end": 0.592,
+          "char": 0
+        },
+        {
+          "text": "that's",
+          "start": 0.814,
+          "end": 1.161,
+          "char": 5
+        },
+        {
+          "text": "right",
+          "start": 1.175,
+          "end": 1.647,
+          "char": 12
+        }
+      ]
+    },
+    "assets/audio/en/feedback/praise-3.mp3": {
+      "hash": "a1d178389128",
+      "voice": "en-GB-SoniaNeural",
+      "rate": "-10%",
+      "pitch": "+0Hz",
+      "text": "Great job!",
+      "duration": 1.87,
+      "words": [
+        {
+          "text": "Great",
+          "start": 0.101,
+          "end": 0.518,
+          "char": 0
+        },
+        {
+          "text": "job",
+          "start": 0.532,
+          "end": 0.949,
+          "char": 6
+        }
+      ]
+    },
+    "assets/audio/en/feedback/try-again.mp3": {
+      "hash": "6f65487affd0",
+      "voice": "en-GB-SoniaNeural",
+      "rate": "-10%",
+      "pitch": "+0Hz",
+      "text": "Let's try again!",
+      "duration": 1.87,
+      "words": [
+        {
+          "text": "Let's",
+          "start": 0.103,
+          "end": 0.478,
+          "char": 0
+        },
+        {
+          "text": "try",
+          "start": 0.492,
+          "end": 0.783,
+          "char": 6
+        },
+        {
+          "text": "again",
+          "start": 0.797,
+          "end": 1.339,
+          "char": 10
+        }
+      ]
+    },
+    "assets/audio/en/feedback/try-again-2.mp3": {
+      "hash": "c03d2e468542",
+      "voice": "en-GB-SoniaNeural",
+      "rate": "-10%",
+      "pitch": "+0Hz",
+      "text": "Almost! Have another look.",
+      "duration": 2.93,
+      "words": [
+        {
+          "text": "Almost",
+          "start": 0.101,
+          "end": 0.935,
+          "char": 0
+        },
+        {
+          "text": "Have",
+          "start": 1.375,
+          "end": 1.583,
+          "char": 8
+        },
+        {
+          "text": "another",
+          "start": 1.597,
+          "end": 2.0,
+          "char": 13
+        },
+        {
+          "text": "look",
+          "start": 2.014,
+          "end": 2.514,
+          "char": 21
+        }
+      ]
+    },
+    "assets/audio/en/feedback/lets-play.mp3": {
+      "hash": "759559c6a747",
+      "voice": "en-GB-SoniaNeural",
+      "rate": "-10%",
+      "pitch": "+0Hz",
+      "text": "Let's play!",
+      "duration": 1.87,
+      "words": [
+        {
+          "text": "Let's",
+          "start": 0.101,
+          "end": 0.49,
+          "char": 0
+        },
+        {
+          "text": "play",
+          "start": 0.504,
+          "end": 0.921,
+          "char": 6
+        }
+      ]
+    },
+    "assets/audio/en/feedback/all-done.mp3": {
+      "hash": "45108a9ad386",
+      "voice": "en-GB-SoniaNeural",
+      "rate": "-10%",
+      "pitch": "+0Hz",
+      "text": "You did it! All done!",
+      "duration": 2.4,
+      "words": [
+        {
+          "text": "You",
+          "start": 0.119,
+          "end": 0.342,
+          "char": 0
+        },
+        {
+          "text": "did",
+          "start": 0.356,
+          "end": 0.578,
+          "char": 4
+        },
+        {
+          "text": "it",
+          "start": 0.592,
+          "end": 0.925,
+          "char": 8
+        },
+        {
+          "text": "All",
+          "start": 1.333,
+          "end": 1.556,
+          "char": 12
+        },
+        {
+          "text": "done",
+          "start": 1.569,
+          "end": 2.014,
+          "char": 16
+        }
+      ]
+    },
+    "assets/audio/en/feedback/turn-page.mp3": {
+      "hash": "1f68b40bd62a",
+      "voice": "en-GB-SoniaNeural",
+      "rate": "-10%",
+      "pitch": "+0Hz",
+      "text": "Let's turn the page!",
+      "duration": 1.87,
+      "words": [
+        {
+          "text": "Let's",
+          "start": 0.119,
+          "end": 0.453,
+          "char": 0
+        },
+        {
+          "text": "turn",
+          "start": 0.467,
+          "end": 0.772,
+          "char": 6
+        },
+        {
+          "text": "the",
+          "start": 0.786,
+          "end": 0.897,
+          "char": 11
+        },
+        {
+          "text": "page",
+          "start": 0.911,
+          "end": 1.481,
+          "char": 15
+        }
+      ]
+    },
+    "assets/audio/zh/three-little-pigs/title.mp3": {
+      "hash": "e2bd7ebeae4d",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-12%",
+      "pitch": "+0Hz",
+      "text": "三只小猪",
+      "duration": 1.87,
+      "words": [
+        {
+          "text": "三",
+          "start": 0.107,
+          "end": 0.448,
+          "char": 0
+        },
+        {
+          "text": "只",
+          "start": 0.448,
+          "end": 0.576,
+          "char": 1
+        },
+        {
+          "text": "小猪",
+          "start": 0.59,
+          "end": 1.215,
+          "char": 2
+        }
+      ]
+    },
+    "assets/audio/zh/three-little-pigs/the-end.mp3": {
+      "hash": "11e3753a4e83",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-12%",
+      "pitch": "+0Hz",
+      "text": "故事讲完啦！",
+      "duration": 1.9,
+      "words": [
+        {
+          "text": "故事",
+          "start": 0.107,
+          "end": 0.448,
+          "char": 0
+        },
+        {
+          "text": "讲完",
+          "start": 0.462,
+          "end": 0.931,
+          "char": 2
+        },
+        {
+          "text": "啦",
+          "start": 0.931,
+          "end": 1.243,
+          "char": 4
+        }
+      ]
+    },
+    "assets/audio/zh/three-little-pigs/page-01-s1.mp3": {
+      "hash": "c4dbbf80ef66",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-12%",
+      "pitch": "+0Hz",
+      "text": "从前，有三只小猪。",
+      "duration": 2.93,
+      "words": [
+        {
+          "text": "从前",
+          "start": 0.107,
+          "end": 0.817,
+          "char": 0
+        },
+        {
+          "text": "有",
+          "start": 1.059,
+          "end": 1.257,
+          "char": 3
+        },
+        {
+          "text": "三",
+          "start": 1.257,
+          "end": 1.527,
+          "char": 4
+        },
+        {
+          "text": "只",
+          "start": 1.527,
+          "end": 1.655,
+          "char": 5
+        },
+        {
+          "text": "小猪",
+          "start": 1.669,
+          "end": 2.266,
+          "char": 6
+        }
+      ]
+    },
+    "assets/audio/zh/three-little-pigs/page-01-s2.mp3": {
+      "hash": "6a5687bddaf9",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-12%",
+      "pitch": "+0Hz",
+      "text": "一只戴着黄帽子，一只戴着绿帽子，还有一只戴着蓝帽子。",
+      "duration": 6.19,
+      "words": [
+        {
+          "text": "一",
+          "start": 0.107,
+          "end": 0.306,
+          "char": 0
+        },
+        {
+          "text": "只",
+          "start": 0.306,
+          "end": 0.462,
+          "char": 1
+        },
+        {
+          "text": "戴",
+          "start": 0.49,
+          "end": 0.675,
+          "char": 2
+        },
+        {
+          "text": "着",
+          "start": 0.675,
+          "end": 0.789,
+          "char": 3
+        },
+        {
+          "text": "黄帽子",
+          "start": 0.803,
+          "end": 1.669,
+          "char": 4
+        },
+        {
+          "text": "一",
+          "start": 1.982,
+          "end": 2.166,
+          "char": 8
+        },
+        {
+          "text": "只",
+          "start": 2.166,
+          "end": 2.308,
+          "char": 9
+        },
+        {
+          "text": "戴",
+          "start": 2.323,
+          "end": 2.522,
+          "char": 10
+        },
+        {
+          "text": "着",
+          "start": 2.522,
+          "end": 2.649,
+          "char": 11
+        },
+        {
+          "text": "绿",
+          "start": 2.664,
+          "end": 2.834,
+          "char": 12
+        },
+        {
+          "text": "帽子",
+          "start": 2.834,
+          "end": 3.473,
+          "char": 13
+        },
+        {
+          "text": "还有",
+          "start": 3.757,
+          "end": 4.027,
+          "char": 16
+        },
+        {
+          "text": "一",
+          "start": 4.041,
+          "end": 4.198,
+          "char": 18
+        },
+        {
+          "text": "只",
+          "start": 4.198,
+          "end": 4.354,
+          "char": 19
+        },
+        {
+          "text": "戴",
+          "start": 4.382,
+          "end": 4.581,
+          "char": 20
+        },
+        {
+          "text": "着",
+          "start": 4.581,
+          "end": 4.695,
+          "char": 21
+        },
+        {
+          "text": "蓝帽子",
+          "start": 4.709,
+          "end": 5.533,
+          "char": 22
+        }
+      ]
+    },
+    "assets/audio/zh/three-little-pigs/page-01-s3.mp3": {
+      "hash": "d9b9aca09bc0",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-6%",
+      "pitch": "+30Hz",
+      "text": "“我们来盖自己的房子吧！”",
+      "duration": 2.57,
+      "words": [
+        {
+          "text": "我们",
+          "start": 0.103,
+          "end": 0.356,
+          "char": 1
+        },
+        {
+          "text": "来",
+          "start": 0.369,
+          "end": 0.569,
+          "char": 3
+        },
+        {
+          "text": "盖",
+          "start": 0.569,
+          "end": 0.768,
+          "char": 4
+        },
+        {
+          "text": "自己",
+          "start": 0.795,
+          "end": 1.061,
+          "char": 5
+        },
+        {
+          "text": "的",
+          "start": 1.061,
+          "end": 1.167,
+          "char": 7
+        },
+        {
+          "text": "房子",
+          "start": 1.18,
+          "end": 1.646,
+          "char": 8
+        },
+        {
+          "text": "吧",
+          "start": 1.646,
+          "end": 1.952,
+          "char": 10
+        }
+      ]
+    },
+    "assets/audio/zh/vocab/pig.mp3": {
+      "hash": "384b9b3e121d",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-12%",
+      "pitch": "+0Hz",
+      "text": "小猪",
+      "duration": 1.87,
+      "words": [
+        {
+          "text": "小猪",
+          "start": 0.107,
+          "end": 0.845,
+          "char": 0
+        }
+      ]
+    },
+    "assets/audio/zh/vocab/three.mp3": {
+      "hash": "e9c6fb14dd9c",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-12%",
+      "pitch": "+0Hz",
+      "text": "三",
+      "duration": 1.87,
+      "words": [
+        {
+          "text": "三",
+          "start": 0.107,
+          "end": 0.618,
+          "char": 0
+        }
+      ]
+    },
+    "assets/audio/zh/three-little-pigs/activity-01-prompt.mp3": {
+      "hash": "852b0eed12db",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-12%",
+      "pitch": "+0Hz",
+      "text": "有几只小猪？我们来数一数！",
+      "duration": 4.03,
+      "words": [
+        {
+          "text": "有",
+          "start": 0.107,
+          "end": 0.334,
+          "char": 0
+        },
+        {
+          "text": "几",
+          "start": 0.348,
+          "end": 0.576,
+          "char": 1
+        },
+        {
+          "text": "只",
+          "start": 0.576,
+          "end": 0.718,
+          "char": 2
+        },
+        {
+          "text": "小猪",
+          "start": 0.732,
+          "end": 1.385,
+          "char": 3
+        },
+        {
+          "text": "我们",
+          "start": 2.045,
+          "end": 2.287,
+          "char": 6
+        },
+        {
+          "text": "来",
+          "start": 2.301,
+          "end": 2.514,
+          "char": 8
+        },
+        {
+          "text": "数一数",
+          "start": 2.514,
+          "end": 3.381,
+          "char": 9
+        }
+      ]
+    },
+    "assets/audio/zh/three-little-pigs/activity-01-praise.mp3": {
+      "hash": "7295fe004ba6",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-12%",
+      "pitch": "+0Hz",
+      "text": "对啦！三只小猪！",
+      "duration": 3.12,
+      "words": [
+        {
+          "text": "对",
+          "start": 0.107,
+          "end": 0.391,
+          "char": 0
+        },
+        {
+          "text": "啦",
+          "start": 0.391,
+          "end": 0.718,
+          "char": 1
+        },
+        {
+          "text": "三",
+          "start": 1.364,
+          "end": 1.705,
+          "char": 3
+        },
+        {
+          "text": "只",
+          "start": 1.705,
+          "end": 1.832,
+          "char": 4
+        },
+        {
+          "text": "小猪",
+          "start": 1.847,
+          "end": 2.457,
+          "char": 5
+        }
+      ]
+    },
+    "assets/audio/zh/three-little-pigs/activity-01-hint.mp3": {
+      "hash": "5c090060ccad",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-12%",
+      "pitch": "+0Hz",
+      "text": "我们一起数：一、二、三！",
+      "duration": 3.26,
+      "words": [
+        {
+          "text": "我们",
+          "start": 0.107,
+          "end": 0.348,
+          "char": 0
+        },
+        {
+          "text": "一起",
+          "start": 0.362,
+          "end": 0.746,
+          "char": 2
+        },
+        {
+          "text": "数",
+          "start": 0.76,
+          "end": 1.087,
+          "char": 4
+        },
+        {
+          "text": "一",
+          "start": 1.087,
+          "end": 1.414,
+          "char": 6
+        },
+        {
+          "text": "二",
+          "start": 1.669,
+          "end": 1.953,
+          "char": 8
+        },
+        {
+          "text": "三",
+          "start": 2.266,
+          "end": 2.621,
+          "char": 10
+        }
+      ]
+    },
+    "assets/audio/zh/three-little-pigs/page-02-s1.mp3": {
+      "hash": "a4a4ee27fe57",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-12%",
+      "pitch": "+0Hz",
+      "text": "戴黄帽子的小猪，用稻草盖了一座房子。",
+      "duration": 4.49,
+      "words": [
+        {
+          "text": "戴",
+          "start": 0.107,
+          "end": 0.32,
+          "char": 0
+        },
+        {
+          "text": "黄帽子",
+          "start": 0.32,
+          "end": 0.902,
+          "char": 1
+        },
+        {
+          "text": "的",
+          "start": 0.902,
+          "end": 1.002,
+          "char": 4
+        },
+        {
+          "text": "小猪",
+          "start": 1.016,
+          "end": 1.612,
+          "char": 5
+        },
+        {
+          "text": "用",
+          "start": 1.897,
+          "end": 2.067,
+          "char": 8
+        },
+        {
+          "text": "稻草",
+          "start": 2.081,
+          "end": 2.578,
+          "char": 9
+        },
+        {
+          "text": "盖",
+          "start": 2.578,
+          "end": 2.806,
+          "char": 11
+        },
+        {
+          "text": "了",
+          "start": 2.806,
+          "end": 2.877,
+          "char": 12
+        },
+        {
+          "text": "一",
+          "start": 2.891,
+          "end": 3.033,
+          "char": 13
+        },
+        {
+          "text": "座",
+          "start": 3.033,
+          "end": 3.218,
+          "char": 14
+        },
+        {
+          "text": "房子",
+          "start": 3.232,
+          "end": 3.828,
+          "char": 15
+        }
+      ]
+    },
+    "assets/audio/zh/three-little-pigs/page-02-s2.mp3": {
+      "hash": "62d12f7950cd",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-12%",
+      "pitch": "+0Hz",
+      "text": "沙沙，沙沙！一下子就盖好了。",
+      "duration": 4.37,
+      "words": [
+        {
+          "text": "沙沙",
+          "start": 0.107,
+          "end": 0.732,
+          "char": 0
+        },
+        {
+          "text": "沙沙",
+          "start": 1.073,
+          "end": 1.683,
+          "char": 3
+        },
+        {
+          "text": "一下子",
+          "start": 2.315,
+          "end": 2.883,
+          "char": 6
+        },
+        {
+          "text": "就",
+          "start": 2.898,
+          "end": 3.026,
+          "char": 9
+        },
+        {
+          "text": "盖",
+          "start": 3.026,
+          "end": 3.196,
+          "char": 10
+        },
+        {
+          "text": "好",
+          "start": 3.196,
+          "end": 3.48,
+          "char": 11
+        },
+        {
+          "text": "了",
+          "start": 3.48,
+          "end": 3.75,
+          "char": 12
+        }
+      ]
+    },
+    "assets/audio/zh/three-little-pigs/page-02-s3.mp3": {
+      "hash": "8f0310ef5968",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-6%",
+      "pitch": "+30Hz",
+      "text": "“我的草房子盖好啦！”",
+      "duration": 2.3,
+      "words": [
+        {
+          "text": "我",
+          "start": 0.103,
+          "end": 0.249,
+          "char": 1
+        },
+        {
+          "text": "的",
+          "start": 0.249,
+          "end": 0.369,
+          "char": 2
+        },
+        {
+          "text": "草房子",
+          "start": 0.382,
+          "end": 0.954,
+          "char": 3
+        },
+        {
+          "text": "盖好",
+          "start": 0.981,
+          "end": 1.393,
+          "char": 6
+        },
+        {
+          "text": "啦",
+          "start": 1.393,
+          "end": 1.686,
+          "char": 8
+        }
+      ]
+    },
+    "assets/audio/zh/vocab/straw.mp3": {
+      "hash": "ada872d93f3e",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-12%",
+      "pitch": "+0Hz",
+      "text": "稻草",
+      "duration": 1.87,
+      "words": [
+        {
+          "text": "稻草",
+          "start": 0.107,
+          "end": 0.803,
+          "char": 0
+        }
+      ]
+    },
+    "assets/audio/zh/three-little-pigs/activity-02-prompt.mp3": {
+      "hash": "8e3695521183",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-12%",
+      "pitch": "+0Hz",
+      "text": "稻草在哪里？点一点！",
+      "duration": 3.43,
+      "words": [
+        {
+          "text": "稻草",
+          "start": 0.107,
+          "end": 0.561,
+          "char": 0
+        },
+        {
+          "text": "在",
+          "start": 0.59,
+          "end": 0.746,
+          "char": 2
+        },
+        {
+          "text": "哪里",
+          "start": 0.76,
+          "end": 1.314,
+          "char": 3
+        },
+        {
+          "text": "点",
+          "start": 1.974,
+          "end": 2.216,
+          "char": 6
+        },
+        {
+          "text": "一点",
+          "start": 2.216,
+          "end": 2.798,
+          "char": 7
+        }
+      ]
+    },
+    "assets/audio/zh/three-little-pigs/activity-02-praise.mp3": {
+      "hash": "5a6ed489b0a2",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-12%",
+      "pitch": "+0Hz",
+      "text": "你找到稻草啦！",
+      "duration": 2.11,
+      "words": [
+        {
+          "text": "你",
+          "start": 0.107,
+          "end": 0.235,
+          "char": 0
+        },
+        {
+          "text": "找到",
+          "start": 0.249,
+          "end": 0.604,
+          "char": 1
+        },
+        {
+          "text": "稻草",
+          "start": 0.618,
+          "end": 1.13,
+          "char": 3
+        },
+        {
+          "text": "啦",
+          "start": 1.13,
+          "end": 1.456,
+          "char": 5
+        }
+      ]
+    },
+    "assets/audio/zh/three-little-pigs/activity-02-hint.mp3": {
+      "hash": "7ae03b095771",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-12%",
+      "pitch": "+0Hz",
+      "text": "稻草是黄色的，在房子旁边。",
+      "duration": 3.65,
+      "words": [
+        {
+          "text": "稻草",
+          "start": 0.107,
+          "end": 0.576,
+          "char": 0
+        },
+        {
+          "text": "是",
+          "start": 0.604,
+          "end": 0.746,
+          "char": 2
+        },
+        {
+          "text": "黄色",
+          "start": 0.746,
+          "end": 1.286,
+          "char": 3
+        },
+        {
+          "text": "的",
+          "start": 1.286,
+          "end": 1.527,
+          "char": 5
+        },
+        {
+          "text": "在",
+          "start": 1.826,
+          "end": 2.01,
+          "char": 7
+        },
+        {
+          "text": "房子",
+          "start": 2.024,
+          "end": 2.38,
+          "char": 8
+        },
+        {
+          "text": "旁边",
+          "start": 2.394,
+          "end": 2.99,
+          "char": 10
+        }
+      ]
+    },
+    "assets/audio/zh/three-little-pigs/page-03-s1.mp3": {
+      "hash": "b34f9589c06b",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-12%",
+      "pitch": "+0Hz",
+      "text": "戴绿帽子的小猪，用木棍盖了一座房子。",
+      "duration": 4.37,
+      "words": [
+        {
+          "text": "戴绿帽子",
+          "start": 0.107,
+          "end": 0.845,
+          "char": 0
+        },
+        {
+          "text": "的",
+          "start": 0.845,
+          "end": 0.945,
+          "char": 4
+        },
+        {
+          "text": "小猪",
+          "start": 0.959,
+          "end": 1.556,
+          "char": 5
+        },
+        {
+          "text": "用",
+          "start": 1.854,
+          "end": 1.996,
+          "char": 8
+        },
+        {
+          "text": "木棍",
+          "start": 2.01,
+          "end": 2.451,
+          "char": 9
+        },
+        {
+          "text": "盖",
+          "start": 2.451,
+          "end": 2.664,
+          "char": 11
+        },
+        {
+          "text": "了",
+          "start": 2.664,
+          "end": 2.735,
+          "char": 12
+        },
+        {
+          "text": "一",
+          "start": 2.749,
+          "end": 2.891,
+          "char": 13
+        },
+        {
+          "text": "座",
+          "start": 2.891,
+          "end": 3.076,
+          "char": 14
+        },
+        {
+          "text": "房子",
+          "start": 3.09,
+          "end": 3.715,
+          "char": 15
+        }
+      ]
+    },
+    "assets/audio/zh/three-little-pigs/page-03-s2.mp3": {
+      "hash": "b649da9f255a",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-12%",
+      "pitch": "+0Hz",
+      "text": "嗒、嗒、嗒！木棍一根一根地立起来了。",
+      "duration": 4.97,
+      "words": [
+        {
+          "text": "嗒",
+          "start": 0.107,
+          "end": 0.391,
+          "char": 0
+        },
+        {
+          "text": "嗒",
+          "start": 0.732,
+          "end": 1.002,
+          "char": 2
+        },
+        {
+          "text": "嗒",
+          "start": 1.314,
+          "end": 1.598,
+          "char": 4
+        },
+        {
+          "text": "木棍",
+          "start": 2.244,
+          "end": 2.642,
+          "char": 6
+        },
+        {
+          "text": "一",
+          "start": 2.67,
+          "end": 2.798,
+          "char": 8
+        },
+        {
+          "text": "根",
+          "start": 2.798,
+          "end": 2.955,
+          "char": 9
+        },
+        {
+          "text": "一",
+          "start": 2.983,
+          "end": 3.125,
+          "char": 10
+        },
+        {
+          "text": "根",
+          "start": 3.125,
+          "end": 3.31,
+          "char": 11
+        },
+        {
+          "text": "地",
+          "start": 3.31,
+          "end": 3.409,
+          "char": 12
+        },
+        {
+          "text": "立",
+          "start": 3.438,
+          "end": 3.651,
+          "char": 13
+        },
+        {
+          "text": "起来",
+          "start": 3.651,
+          "end": 4.077,
+          "char": 14
+        },
+        {
+          "text": "了",
+          "start": 4.077,
+          "end": 4.332,
+          "char": 16
+        }
+      ]
+    },
+    "assets/audio/zh/three-little-pigs/page-03-s3.mp3": {
+      "hash": "a69168e57c1c",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-2%",
+      "pitch": "+34Hz",
+      "text": "“我的木房子盖好啦！”",
+      "duration": 2.18,
+      "words": [
+        {
+          "text": "我",
+          "start": 0.101,
+          "end": 0.254,
+          "char": 1
+        },
+        {
+          "text": "的",
+          "start": 0.254,
+          "end": 0.356,
+          "char": 2
+        },
+        {
+          "text": "木房子",
+          "start": 0.369,
+          "end": 0.892,
+          "char": 3
+        },
+        {
+          "text": "盖好",
+          "start": 0.917,
+          "end": 1.313,
+          "char": 6
+        },
+        {
+          "text": "啦",
+          "start": 1.313,
+          "end": 1.593,
+          "char": 8
+        }
+      ]
+    },
+    "assets/audio/zh/vocab/sticks.mp3": {
+      "hash": "ea5dcc5499e4",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-12%",
+      "pitch": "+0Hz",
+      "text": "木棍",
+      "duration": 1.87,
+      "words": [
+        {
+          "text": "木棍",
+          "start": 0.107,
+          "end": 0.732,
+          "char": 0
+        }
+      ]
+    },
+    "assets/audio/zh/three-little-pigs/activity-03-prompt.mp3": {
+      "hash": "b8870481edc8",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-12%",
+      "pitch": "+0Hz",
+      "text": "木棍在哪里？点一点！",
+      "duration": 3.38,
+      "words": [
+        {
+          "text": "木棍",
+          "start": 0.107,
+          "end": 0.519,
+          "char": 0
+        },
+        {
+          "text": "在",
+          "start": 0.533,
+          "end": 0.689,
+          "char": 2
+        },
+        {
+          "text": "哪里",
+          "start": 0.703,
+          "end": 1.272,
+          "char": 3
+        },
+        {
+          "text": "点",
+          "start": 1.918,
+          "end": 2.159,
+          "char": 6
+        },
+        {
+          "text": "一点",
+          "start": 2.159,
+          "end": 2.741,
+          "char": 7
+        }
+      ]
+    },
+    "assets/audio/zh/three-little-pigs/activity-03-praise.mp3": {
+      "hash": "b8c8cfe8c69f",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-12%",
+      "pitch": "+0Hz",
+      "text": "你找到木棍啦！",
+      "duration": 2.04,
+      "words": [
+        {
+          "text": "你",
+          "start": 0.107,
+          "end": 0.249,
+          "char": 0
+        },
+        {
+          "text": "找到",
+          "start": 0.263,
+          "end": 0.632,
+          "char": 1
+        },
+        {
+          "text": "木棍",
+          "start": 0.647,
+          "end": 1.101,
+          "char": 3
+        },
+        {
+          "text": "啦",
+          "start": 1.101,
+          "end": 1.399,
+          "char": 5
+        }
+      ]
+    },
+    "assets/audio/zh/three-little-pigs/activity-03-hint.mp3": {
+      "hash": "87fbaa537988",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-12%",
+      "pitch": "+0Hz",
+      "text": "木棍是棕色的，在草地上。",
+      "duration": 3.43,
+      "words": [
+        {
+          "text": "木棍",
+          "start": 0.107,
+          "end": 0.519,
+          "char": 0
+        },
+        {
+          "text": "是",
+          "start": 0.547,
+          "end": 0.689,
+          "char": 2
+        },
+        {
+          "text": "棕色",
+          "start": 0.703,
+          "end": 1.272,
+          "char": 3
+        },
+        {
+          "text": "的",
+          "start": 1.272,
+          "end": 1.499,
+          "char": 5
+        },
+        {
+          "text": "在",
+          "start": 1.783,
+          "end": 1.939,
+          "char": 7
+        },
+        {
+          "text": "草地",
+          "start": 1.953,
+          "end": 2.465,
+          "char": 8
+        },
+        {
+          "text": "上",
+          "start": 2.465,
+          "end": 2.791,
+          "char": 10
+        }
+      ]
+    },
+    "assets/audio/zh/three-little-pigs/page-05-s1.mp3": {
+      "hash": "42469282295c",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-12%",
+      "pitch": "+0Hz",
+      "text": "有一天，一只狼走了过来。",
+      "duration": 3.22,
+      "words": [
+        {
+          "text": "有一天",
+          "start": 0.107,
+          "end": 0.874,
+          "char": 0
+        },
+        {
+          "text": "一",
+          "start": 1.158,
+          "end": 1.314,
+          "char": 4
+        },
+        {
+          "text": "只",
+          "start": 1.314,
+          "end": 1.456,
+          "char": 5
+        },
+        {
+          "text": "狼",
+          "start": 1.456,
+          "end": 1.712,
+          "char": 6
+        },
+        {
+          "text": "走",
+          "start": 1.74,
+          "end": 1.953,
+          "char": 7
+        },
+        {
+          "text": "了",
+          "start": 1.953,
+          "end": 2.053,
+          "char": 8
+        },
+        {
+          "text": "过来",
+          "start": 2.067,
+          "end": 2.564,
+          "char": 9
+        }
+      ]
+    },
+    "assets/audio/zh/three-little-pigs/page-05-s2.mp3": {
+      "hash": "9408fbdc0fab",
+      "voice": "zh-CN-YunxiNeural",
+      "rate": "-12%",
+      "pitch": "-4Hz",
+      "text": "“小猪，小猪，让我进来吧！”",
+      "duration": 3.77,
+      "words": [
+        {
+          "text": "小猪",
+          "start": 0.107,
+          "end": 0.604,
+          "char": 1
+        },
+        {
+          "text": "小猪",
+          "start": 0.959,
+          "end": 1.456,
+          "char": 4
+        },
+        {
+          "text": "让",
+          "start": 1.882,
+          "end": 2.039,
+          "char": 7
+        },
+        {
+          "text": "我",
+          "start": 2.039,
+          "end": 2.138,
+          "char": 8
+        },
+        {
+          "text": "进来",
+          "start": 2.152,
+          "end": 2.422,
+          "char": 9
+        },
+        {
+          "text": "吧",
+          "start": 2.422,
+          "end": 2.777,
+          "char": 11
+        }
+      ]
+    },
+    "assets/audio/zh/three-little-pigs/page-05-s3.mp3": {
+      "hash": "5e6903e12736",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-6%",
+      "pitch": "+30Hz",
+      "text": "“不行，不行，不行！”",
+      "duration": 2.54,
+      "words": [
+        {
+          "text": "不行",
+          "start": 0.103,
+          "end": 0.582,
+          "char": 1
+        },
+        {
+          "text": "不行",
+          "start": 0.781,
+          "end": 1.234,
+          "char": 4
+        },
+        {
+          "text": "不行",
+          "start": 1.433,
+          "end": 1.925,
+          "char": 7
+        }
+      ]
+    },
+    "assets/audio/zh/vocab/wolf.mp3": {
+      "hash": "89e5b06609e1",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-12%",
+      "pitch": "+0Hz",
+      "text": "狼",
+      "duration": 1.87,
+      "words": [
+        {
+          "text": "狼",
+          "start": 0.107,
+          "end": 0.519,
+          "char": 0
+        }
+      ]
+    },
+    "assets/audio/zh/three-little-pigs/activity-05-prompt.mp3": {
+      "hash": "3dea7fbb4876",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-12%",
+      "pitch": "+0Hz",
+      "text": "狼在哪里？点一点狼！",
+      "duration": 3.36,
+      "words": [
+        {
+          "text": "狼",
+          "start": 0.107,
+          "end": 0.391,
+          "char": 0
+        },
+        {
+          "text": "在",
+          "start": 0.391,
+          "end": 0.547,
+          "char": 1
+        },
+        {
+          "text": "哪里",
+          "start": 0.561,
+          "end": 1.144,
+          "char": 2
+        },
+        {
+          "text": "点",
+          "start": 1.79,
+          "end": 2.003,
+          "char": 5
+        },
+        {
+          "text": "一点狼",
+          "start": 2.017,
+          "end": 2.727,
+          "char": 6
+        }
+      ]
+    },
+    "assets/audio/zh/three-little-pigs/activity-05-praise.mp3": {
+      "hash": "9981231bda44",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-12%",
+      "pitch": "+0Hz",
+      "text": "找到啦！狼，你好！",
+      "duration": 3.31,
+      "words": [
+        {
+          "text": "找到",
+          "start": 0.107,
+          "end": 0.59,
+          "char": 0
+        },
+        {
+          "text": "啦",
+          "start": 0.59,
+          "end": 0.902,
+          "char": 2
+        },
+        {
+          "text": "狼",
+          "start": 1.548,
+          "end": 1.889,
+          "char": 4
+        },
+        {
+          "text": "你好",
+          "start": 2.216,
+          "end": 2.685,
+          "char": 6
+        }
+      ]
+    },
+    "assets/audio/zh/three-little-pigs/activity-05-hint.mp3": {
+      "hash": "098528ac54a1",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-12%",
+      "pitch": "+0Hz",
+      "text": "狼是灰色的，戴着紫色的围巾。",
+      "duration": 3.82,
+      "words": [
+        {
+          "text": "狼",
+          "start": 0.107,
+          "end": 0.391,
+          "char": 0
+        },
+        {
+          "text": "是",
+          "start": 0.419,
+          "end": 0.576,
+          "char": 1
+        },
+        {
+          "text": "灰色",
+          "start": 0.59,
+          "end": 1.144,
+          "char": 2
+        },
+        {
+          "text": "的",
+          "start": 1.144,
+          "end": 1.371,
+          "char": 4
+        },
+        {
+          "text": "戴",
+          "start": 1.698,
+          "end": 1.897,
+          "char": 6
+        },
+        {
+          "text": "着",
+          "start": 1.897,
+          "end": 2.039,
+          "char": 7
+        },
+        {
+          "text": "紫色",
+          "start": 2.067,
+          "end": 2.493,
+          "char": 8
+        },
+        {
+          "text": "的",
+          "start": 2.493,
+          "end": 2.593,
+          "char": 10
+        },
+        {
+          "text": "围巾",
+          "start": 2.607,
+          "end": 3.161,
+          "char": 11
+        }
+      ]
+    },
+    "assets/audio/zh/three-little-pigs/page-06-s1.mp3": {
+      "hash": "aee6899a2a30",
+      "voice": "zh-CN-YunxiNeural",
+      "rate": "-12%",
+      "pitch": "-4Hz",
+      "text": "“那我就呼呼地吹！”",
+      "duration": 2.35,
+      "words": [
+        {
+          "text": "那",
+          "start": 0.107,
+          "end": 0.306,
+          "char": 1
+        },
+        {
+          "text": "我",
+          "start": 0.306,
+          "end": 0.419,
+          "char": 2
+        },
+        {
+          "text": "就",
+          "start": 0.434,
+          "end": 0.561,
+          "char": 3
+        },
+        {
+          "text": "呼呼",
+          "start": 0.59,
+          "end": 0.888,
+          "char": 4
+        },
+        {
+          "text": "地",
+          "start": 0.888,
+          "end": 0.987,
+          "char": 6
+        },
+        {
+          "text": "吹",
+          "start": 0.988,
+          "end": 1.357,
+          "char": 7
+        }
+      ]
+    },
+    "assets/audio/zh/three-little-pigs/page-06-s2.mp3": {
+      "hash": "dd2d574b89a5",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-12%",
+      "pitch": "+0Hz",
+      "text": "狼吹呀吹，可是砖房子一动也不动。",
+      "duration": 4.06,
+      "words": [
+        {
+          "text": "狼",
+          "start": 0.107,
+          "end": 0.377,
+          "char": 0
+        },
+        {
+          "text": "吹",
+          "start": 0.405,
+          "end": 0.59,
+          "char": 1
+        },
+        {
+          "text": "呀",
+          "start": 0.59,
+          "end": 0.789,
+          "char": 2
+        },
+        {
+          "text": "吹",
+          "start": 0.789,
+          "end": 1.201,
+          "char": 3
+        },
+        {
+          "text": "可是",
+          "start": 1.485,
+          "end": 1.769,
+          "char": 5
+        },
+        {
+          "text": "砖房子",
+          "start": 1.783,
+          "end": 2.394,
+          "char": 7
+        },
+        {
+          "text": "一",
+          "start": 2.422,
+          "end": 2.607,
+          "char": 10
+        },
+        {
+          "text": "动",
+          "start": 2.607,
+          "end": 2.806,
+          "char": 11
+        },
+        {
+          "text": "也",
+          "start": 2.82,
+          "end": 2.962,
+          "char": 12
+        },
+        {
+          "text": "不",
+          "start": 2.962,
+          "end": 3.104,
+          "char": 13
+        },
+        {
+          "text": "动",
+          "start": 3.104,
+          "end": 3.402,
+          "char": 14
+        }
+      ]
+    },
+    "assets/audio/zh/vocab/blow.mp3": {
+      "hash": "56e1b2b39c7b",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-12%",
+      "pitch": "+0Hz",
+      "text": "吹",
+      "duration": 1.87,
+      "words": [
+        {
+          "text": "吹",
+          "start": 0.107,
+          "end": 0.59,
+          "char": 0
+        }
+      ]
+    },
+    "assets/audio/zh/vocab/wind.mp3": {
+      "hash": "54d045881d10",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-12%",
+      "pitch": "+0Hz",
+      "text": "风",
+      "duration": 1.87,
+      "words": [
+        {
+          "text": "风",
+          "start": 0.107,
+          "end": 0.59,
+          "char": 0
+        }
+      ]
+    },
+    "assets/audio/zh/three-little-pigs/activity-06-prompt.mp3": {
+      "hash": "520d7fac0a78",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-12%",
+      "pitch": "+0Hz",
+      "text": "点一点狼，帮他呼呼地吹！",
+      "duration": 3.12,
+      "words": [
+        {
+          "text": "点",
+          "start": 0.107,
+          "end": 0.32,
+          "char": 0
+        },
+        {
+          "text": "一点狼",
+          "start": 0.32,
+          "end": 1.002,
+          "char": 1
+        },
+        {
+          "text": "帮",
+          "start": 1.286,
+          "end": 1.47,
+          "char": 5
+        },
+        {
+          "text": "他",
+          "start": 1.47,
+          "end": 1.598,
+          "char": 6
+        },
+        {
+          "text": "呼呼",
+          "start": 1.627,
+          "end": 1.996,
+          "char": 7
+        },
+        {
+          "text": "地",
+          "start": 1.996,
+          "end": 2.124,
+          "char": 9
+        },
+        {
+          "text": "吹",
+          "start": 2.124,
+          "end": 2.479,
+          "char": 10
+        }
+      ]
+    },
+    "assets/audio/zh/three-little-pigs/activity-06-praise.mp3": {
+      "hash": "d0b5c17c5efe",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-12%",
+      "pitch": "+0Hz",
+      "text": "呼呼！砖房子还是好好的！",
+      "duration": 3.79,
+      "words": [
+        {
+          "text": "呼呼",
+          "start": 0.107,
+          "end": 0.789,
+          "char": 0
+        },
+        {
+          "text": "砖房子",
+          "start": 1.435,
+          "end": 2.102,
+          "char": 3
+        },
+        {
+          "text": "还是",
+          "start": 2.131,
+          "end": 2.401,
+          "char": 6
+        },
+        {
+          "text": "好好",
+          "start": 2.415,
+          "end": 2.926,
+          "char": 8
+        },
+        {
+          "text": "的",
+          "start": 2.926,
+          "end": 3.153,
+          "char": 10
+        }
+      ]
+    },
+    "assets/audio/zh/three-little-pigs/activity-06-hint.mp3": {
+      "hash": "144b4341daef",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-12%",
+      "pitch": "+0Hz",
+      "text": "点一点狼。",
+      "duration": 1.87,
+      "words": [
+        {
+          "text": "点",
+          "start": 0.107,
+          "end": 0.348,
+          "char": 0
+        },
+        {
+          "text": "一点狼",
+          "start": 0.362,
+          "end": 1.087,
+          "char": 1
+        }
+      ]
+    },
+    "assets/audio/zh/three-little-pigs/page-07-s1.mp3": {
+      "hash": "876aeb6cfd42",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-12%",
+      "pitch": "+0Hz",
+      "text": "三只小猪在砖房子里，很安全。",
+      "duration": 3.89,
+      "words": [
+        {
+          "text": "三",
+          "start": 0.107,
+          "end": 0.419,
+          "char": 0
+        },
+        {
+          "text": "只",
+          "start": 0.419,
+          "end": 0.533,
+          "char": 1
+        },
+        {
+          "text": "小猪",
+          "start": 0.547,
+          "end": 1.016,
+          "char": 2
+        },
+        {
+          "text": "在",
+          "start": 1.044,
+          "end": 1.201,
+          "char": 4
+        },
+        {
+          "text": "砖房子",
+          "start": 1.215,
+          "end": 1.882,
+          "char": 5
+        },
+        {
+          "text": "里",
+          "start": 1.882,
+          "end": 2.138,
+          "char": 8
+        },
+        {
+          "text": "很",
+          "start": 2.394,
+          "end": 2.607,
+          "char": 10
+        },
+        {
+          "text": "安全",
+          "start": 2.607,
+          "end": 3.232,
+          "char": 11
+        }
+      ]
+    },
+    "assets/audio/zh/three-little-pigs/page-07-s2.mp3": {
+      "hash": "b8063b3e3d46",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-6%",
+      "pitch": "+30Hz",
+      "text": "“太好了！我们很安全！”",
+      "duration": 3.1,
+      "words": [
+        {
+          "text": "太",
+          "start": 0.103,
+          "end": 0.343,
+          "char": 1
+        },
+        {
+          "text": "好",
+          "start": 0.343,
+          "end": 0.582,
+          "char": 2
+        },
+        {
+          "text": "了",
+          "start": 0.582,
+          "end": 0.848,
+          "char": 3
+        },
+        {
+          "text": "我们",
+          "start": 1.436,
+          "end": 1.676,
+          "char": 5
+        },
+        {
+          "text": "很",
+          "start": 1.689,
+          "end": 1.888,
+          "char": 7
+        },
+        {
+          "text": "安全",
+          "start": 1.888,
+          "end": 2.487,
+          "char": 8
+        }
+      ]
+    },
+    "assets/audio/zh/three-little-pigs/page-07-s3.mp3": {
+      "hash": "3ef0a3e5a132",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-12%",
+      "pitch": "+0Hz",
+      "text": "狼吹得一点力气也没有了。",
+      "duration": 3.31,
+      "words": [
+        {
+          "text": "狼",
+          "start": 0.107,
+          "end": 0.362,
+          "char": 0
+        },
+        {
+          "text": "吹",
+          "start": 0.377,
+          "end": 0.561,
+          "char": 1
+        },
+        {
+          "text": "得",
+          "start": 0.561,
+          "end": 0.647,
+          "char": 2
+        },
+        {
+          "text": "一点",
+          "start": 0.675,
+          "end": 1.03,
+          "char": 3
+        },
+        {
+          "text": "力气",
+          "start": 1.044,
+          "end": 1.698,
+          "char": 5
+        },
+        {
+          "text": "也",
+          "start": 1.811,
+          "end": 1.968,
+          "char": 7
+        },
+        {
+          "text": "没有",
+          "start": 1.982,
+          "end": 2.408,
+          "char": 8
+        },
+        {
+          "text": "了",
+          "start": 2.408,
+          "end": 2.664,
+          "char": 10
+        }
+      ]
+    },
+    "assets/audio/zh/vocab/brick-house.mp3": {
+      "hash": "11f314e4c045",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-12%",
+      "pitch": "+0Hz",
+      "text": "砖房子",
+      "duration": 1.87,
+      "words": [
+        {
+          "text": "砖房子",
+          "start": 0.107,
+          "end": 0.987,
+          "char": 0
+        }
+      ]
+    },
+    "assets/audio/zh/vocab/safe.mp3": {
+      "hash": "d80f851d86a8",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-12%",
+      "pitch": "+0Hz",
+      "text": "安全",
+      "duration": 1.87,
+      "words": [
+        {
+          "text": "安全",
+          "start": 0.107,
+          "end": 0.831,
+          "char": 0
+        }
+      ]
+    },
+    "assets/audio/zh/three-little-pigs/activity-07-prompt.mp3": {
+      "hash": "98cb7ef7877d",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-12%",
+      "pitch": "+0Hz",
+      "text": "哪座房子保护了小猪？",
+      "duration": 2.71,
+      "words": [
+        {
+          "text": "哪",
+          "start": 0.107,
+          "end": 0.362,
+          "char": 0
+        },
+        {
+          "text": "座",
+          "start": 0.362,
+          "end": 0.561,
+          "char": 1
+        },
+        {
+          "text": "房子",
+          "start": 0.576,
+          "end": 0.959,
+          "char": 2
+        },
+        {
+          "text": "保护",
+          "start": 0.988,
+          "end": 1.357,
+          "char": 4
+        },
+        {
+          "text": "了",
+          "start": 1.357,
+          "end": 1.442,
+          "char": 6
+        },
+        {
+          "text": "小猪",
+          "start": 1.456,
+          "end": 2.067,
+          "char": 7
+        }
+      ]
+    },
+    "assets/audio/zh/three-little-pigs/activity-07-praise.mp3": {
+      "hash": "be5013d11ef8",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-12%",
+      "pitch": "+0Hz",
+      "text": "对啦！是结实的砖房子！",
+      "duration": 3.62,
+      "words": [
+        {
+          "text": "对",
+          "start": 0.107,
+          "end": 0.391,
+          "char": 0
+        },
+        {
+          "text": "啦",
+          "start": 0.391,
+          "end": 0.718,
+          "char": 1
+        },
+        {
+          "text": "是",
+          "start": 1.364,
+          "end": 1.634,
+          "char": 3
+        },
+        {
+          "text": "结实",
+          "start": 1.648,
+          "end": 2.045,
+          "char": 4
+        },
+        {
+          "text": "的",
+          "start": 2.045,
+          "end": 2.159,
+          "char": 6
+        },
+        {
+          "text": "砖房子",
+          "start": 2.173,
+          "end": 2.969,
+          "char": 7
+        }
+      ]
+    },
+    "assets/audio/zh/three-little-pigs/activity-07-hint.mp3": {
+      "hash": "a212283291ba",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-12%",
+      "pitch": "+0Hz",
+      "text": "它是用砖块盖的。",
+      "duration": 2.28,
+      "words": [
+        {
+          "text": "它",
+          "start": 0.107,
+          "end": 0.306,
+          "char": 0
+        },
+        {
+          "text": "是",
+          "start": 0.306,
+          "end": 0.433,
+          "char": 1
+        },
+        {
+          "text": "用",
+          "start": 0.448,
+          "end": 0.647,
+          "char": 2
+        },
+        {
+          "text": "砖块",
+          "start": 0.675,
+          "end": 1.144,
+          "char": 3
+        },
+        {
+          "text": "盖",
+          "start": 1.144,
+          "end": 1.428,
+          "char": 5
+        },
+        {
+          "text": "的",
+          "start": 1.428,
+          "end": 1.655,
+          "char": 6
+        }
+      ]
+    },
+    "assets/audio/zh/three-little-pigs/page-08-s1.mp3": {
+      "hash": "a68a6c5dc9ca",
+      "voice": "zh-CN-YunxiNeural",
+      "rate": "-12%",
+      "pitch": "-4Hz",
+      "text": "“小猪们，对不起，再见啦！”",
+      "duration": 3.89,
+      "words": [
+        {
+          "text": "小猪",
+          "start": 0.107,
+          "end": 0.476,
+          "char": 1
+        },
+        {
+          "text": "们",
+          "start": 0.476,
+          "end": 0.746,
+          "char": 3
+        },
+        {
+          "text": "对不起",
+          "start": 1.158,
+          "end": 1.726,
+          "char": 5
+        },
+        {
+          "text": "再见",
+          "start": 2.124,
+          "end": 2.522,
+          "char": 9
+        },
+        {
+          "text": "啦",
+          "start": 2.522,
+          "end": 2.891,
+          "char": 11
+        }
+      ]
+    },
+    "assets/audio/zh/three-little-pigs/page-08-s2.mp3": {
+      "hash": "b20ee0a771ab",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-12%",
+      "pitch": "+0Hz",
+      "text": "三只小猪挥挥手说再见。",
+      "duration": 3.24,
+      "words": [
+        {
+          "text": "三只",
+          "start": 0.107,
+          "end": 0.533,
+          "char": 0
+        },
+        {
+          "text": "小猪",
+          "start": 0.547,
+          "end": 1.144,
+          "char": 2
+        },
+        {
+          "text": "挥挥",
+          "start": 1.172,
+          "end": 1.57,
+          "char": 4
+        },
+        {
+          "text": "手",
+          "start": 1.57,
+          "end": 1.811,
+          "char": 6
+        },
+        {
+          "text": "说",
+          "start": 1.811,
+          "end": 1.982,
+          "char": 7
+        },
+        {
+          "text": "再见",
+          "start": 1.996,
+          "end": 2.578,
+          "char": 8
+        }
+      ]
+    },
+    "assets/audio/zh/three-little-pigs/page-08-s3.mp3": {
+      "hash": "0902d2a23f14",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-12%",
+      "pitch": "+0Hz",
+      "text": "从此，他们在结实的砖房子里，开开心心地生活在一起。",
+      "duration": 6.1,
+      "words": [
+        {
+          "text": "从此",
+          "start": 0.107,
+          "end": 0.76,
+          "char": 0
+        },
+        {
+          "text": "他们",
+          "start": 1.087,
+          "end": 1.357,
+          "char": 3
+        },
+        {
+          "text": "在",
+          "start": 1.371,
+          "end": 1.57,
+          "char": 5
+        },
+        {
+          "text": "结实",
+          "start": 1.57,
+          "end": 1.968,
+          "char": 6
+        },
+        {
+          "text": "的",
+          "start": 1.968,
+          "end": 2.095,
+          "char": 8
+        },
+        {
+          "text": "砖房子",
+          "start": 2.124,
+          "end": 2.806,
+          "char": 9
+        },
+        {
+          "text": "里",
+          "start": 2.806,
+          "end": 3.076,
+          "char": 12
+        },
+        {
+          "text": "开开心心",
+          "start": 3.289,
+          "end": 4.141,
+          "char": 14
+        },
+        {
+          "text": "地",
+          "start": 4.141,
+          "end": 4.255,
+          "char": 18
+        },
+        {
+          "text": "生活",
+          "start": 4.283,
+          "end": 4.681,
+          "char": 19
+        },
+        {
+          "text": "在",
+          "start": 4.681,
+          "end": 4.865,
+          "char": 21
+        },
+        {
+          "text": "一起",
+          "start": 4.88,
+          "end": 5.433,
+          "char": 22
+        }
+      ]
+    },
+    "assets/audio/zh/vocab/wave.mp3": {
+      "hash": "fffcd3bda3ca",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-12%",
+      "pitch": "+0Hz",
+      "text": "挥手",
+      "duration": 1.87,
+      "words": [
+        {
+          "text": "挥手",
+          "start": 0.107,
+          "end": 0.831,
+          "char": 0
+        }
+      ]
+    },
+    "assets/audio/zh/vocab/rainbow.mp3": {
+      "hash": "cb2650286009",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-12%",
+      "pitch": "+0Hz",
+      "text": "彩虹",
+      "duration": 1.87,
+      "words": [
+        {
+          "text": "彩虹",
+          "start": 0.107,
+          "end": 0.803,
+          "char": 0
+        }
+      ]
+    },
+    "assets/audio/zh/vocab/happy.mp3": {
+      "hash": "a25bc853f2d8",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-12%",
+      "pitch": "+0Hz",
+      "text": "开心",
+      "duration": 1.87,
+      "words": [
+        {
+          "text": "开心",
+          "start": 0.107,
+          "end": 0.789,
+          "char": 0
+        }
+      ]
+    },
+    "assets/audio/zh/three-little-pigs/activity-08-prompt.mp3": {
+      "hash": "119857d1bfd7",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-12%",
+      "pitch": "+0Hz",
+      "text": "点一点每只小猪，挥手说再见！",
+      "duration": 3.77,
+      "words": [
+        {
+          "text": "点",
+          "start": 0.107,
+          "end": 0.348,
+          "char": 0
+        },
+        {
+          "text": "一点",
+          "start": 0.348,
+          "end": 0.675,
+          "char": 1
+        },
+        {
+          "text": "每",
+          "start": 0.703,
+          "end": 0.902,
+          "char": 3
+        },
+        {
+          "text": "只",
+          "start": 0.902,
+          "end": 1.03,
+          "char": 4
+        },
+        {
+          "text": "小猪",
+          "start": 1.044,
+          "end": 1.627,
+          "char": 5
+        },
+        {
+          "text": "挥手",
+          "start": 1.897,
+          "end": 2.351,
+          "char": 8
+        },
+        {
+          "text": "说",
+          "start": 2.351,
+          "end": 2.522,
+          "char": 10
+        },
+        {
+          "text": "再见",
+          "start": 2.536,
+          "end": 3.104,
+          "char": 11
+        }
+      ]
+    },
+    "assets/audio/zh/three-little-pigs/activity-08-praise.mp3": {
+      "hash": "414b4d7504ed",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-12%",
+      "pitch": "+0Hz",
+      "text": "小猪们，再见！下次见！",
+      "duration": 3.89,
+      "words": [
+        {
+          "text": "小猪",
+          "start": 0.107,
+          "end": 0.604,
+          "char": 0
+        },
+        {
+          "text": "们",
+          "start": 0.604,
+          "end": 0.874,
+          "char": 2
+        },
+        {
+          "text": "再见",
+          "start": 1.172,
+          "end": 1.684,
+          "char": 4
+        },
+        {
+          "text": "下",
+          "start": 2.33,
+          "end": 2.656,
+          "char": 7
+        },
+        {
+          "text": "次见",
+          "start": 2.656,
+          "end": 3.253,
+          "char": 8
+        }
+      ]
+    },
+    "assets/audio/zh/three-little-pigs/activity-08-hint.mp3": {
+      "hash": "be93f9af5396",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-12%",
+      "pitch": "+0Hz",
+      "text": "点一点小猪。",
+      "duration": 1.92,
+      "words": [
+        {
+          "text": "点",
+          "start": 0.107,
+          "end": 0.334,
+          "char": 0
+        },
+        {
+          "text": "一点",
+          "start": 0.334,
+          "end": 0.647,
+          "char": 1
+        },
+        {
+          "text": "小猪",
+          "start": 0.661,
+          "end": 1.257,
+          "char": 3
+        }
+      ]
+    },
+    "assets/audio/zh/vocab/flower.mp3": {
+      "hash": "ad8b4b15b605",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-12%",
+      "pitch": "+0Hz",
+      "text": "花",
+      "duration": 1.87,
+      "words": [
+        {
+          "text": "花",
+          "start": 0.107,
+          "end": 0.561,
+          "char": 0
+        }
+      ]
+    },
+    "assets/audio/zh/vocab/sun.mp3": {
+      "hash": "76d4aff1f67d",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-12%",
+      "pitch": "+0Hz",
+      "text": "太阳",
+      "duration": 1.87,
+      "words": [
+        {
+          "text": "太阳",
+          "start": 0.107,
+          "end": 0.774,
+          "char": 0
+        }
+      ]
+    },
+    "assets/audio/zh/vocab/butterfly.mp3": {
+      "hash": "f1a455a98f22",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-12%",
+      "pitch": "+0Hz",
+      "text": "蝴蝶",
+      "duration": 1.87,
+      "words": [
+        {
+          "text": "蝴蝶",
+          "start": 0.107,
+          "end": 0.845,
+          "char": 0
+        }
+      ]
+    },
+    "assets/audio/zh/vocab/cloud.mp3": {
+      "hash": "bf0c75e59780",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-12%",
+      "pitch": "+0Hz",
+      "text": "云",
+      "duration": 1.87,
+      "words": [
+        {
+          "text": "云",
+          "start": 0.107,
+          "end": 0.519,
+          "char": 0
+        }
+      ]
+    },
+    "assets/audio/zh/vocab/tree.mp3": {
+      "hash": "553c4f75468c",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-12%",
+      "pitch": "+0Hz",
+      "text": "树",
+      "duration": 1.87,
+      "words": [
+        {
+          "text": "树",
+          "start": 0.107,
+          "end": 0.647,
+          "char": 0
+        }
+      ]
+    },
+    "assets/audio/zh/vocab/straw-house.mp3": {
+      "hash": "c074764f4da2",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-12%",
+      "pitch": "+0Hz",
+      "text": "草房子",
+      "duration": 1.87,
+      "words": [
+        {
+          "text": "草房子",
+          "start": 0.107,
+          "end": 1.002,
+          "char": 0
+        }
+      ]
+    },
+    "assets/audio/zh/vocab/stick-house.mp3": {
+      "hash": "c6a37ee90a6e",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-12%",
+      "pitch": "+0Hz",
+      "text": "木房子",
+      "duration": 1.87,
+      "words": [
+        {
+          "text": "木房子",
+          "start": 0.107,
+          "end": 0.945,
+          "char": 0
+        }
+      ]
+    },
+    "assets/audio/zh/three-little-pigs/learn-q1.mp3": {
+      "hash": "3a86e6dc6080",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-12%",
+      "pitch": "+0Hz",
+      "text": "听一听，点一点：狼！",
+      "duration": 2.98,
+      "words": [
+        {
+          "text": "听",
+          "start": 0.107,
+          "end": 0.32,
+          "char": 0
+        },
+        {
+          "text": "一",
+          "start": 0.32,
+          "end": 0.462,
+          "char": 1
+        },
+        {
+          "text": "听",
+          "start": 0.462,
+          "end": 0.774,
+          "char": 2
+        },
+        {
+          "text": "点",
+          "start": 1.044,
+          "end": 1.272,
+          "char": 4
+        },
+        {
+          "text": "一",
+          "start": 1.272,
+          "end": 1.399,
+          "char": 5
+        },
+        {
+          "text": "点",
+          "start": 1.399,
+          "end": 1.683,
+          "char": 6
+        },
+        {
+          "text": "狼",
+          "start": 2.024,
+          "end": 2.337,
+          "char": 8
+        }
+      ]
+    },
+    "assets/audio/zh/three-little-pigs/learn-q2.mp3": {
+      "hash": "199dc784370b",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-12%",
+      "pitch": "+0Hz",
+      "text": "你看到几只小猪？",
+      "duration": 2.33,
+      "words": [
+        {
+          "text": "你",
+          "start": 0.107,
+          "end": 0.235,
+          "char": 0
+        },
+        {
+          "text": "看到",
+          "start": 0.249,
+          "end": 0.604,
+          "char": 1
+        },
+        {
+          "text": "几",
+          "start": 0.632,
+          "end": 0.831,
+          "char": 3
+        },
+        {
+          "text": "只",
+          "start": 0.831,
+          "end": 0.973,
+          "char": 4
+        },
+        {
+          "text": "小猪",
+          "start": 0.988,
+          "end": 1.655,
+          "char": 5
+        }
+      ]
+    },
+    "assets/audio/zh/three-little-pigs/learn-q3.mp3": {
+      "hash": "a72337c69581",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-12%",
+      "pitch": "+0Hz",
+      "text": "你能找到砖块吗？",
+      "duration": 2.33,
+      "words": [
+        {
+          "text": "你",
+          "start": 0.107,
+          "end": 0.249,
+          "char": 0
+        },
+        {
+          "text": "能",
+          "start": 0.249,
+          "end": 0.419,
+          "char": 1
+        },
+        {
+          "text": "找到",
+          "start": 0.434,
+          "end": 0.803,
+          "char": 2
+        },
+        {
+          "text": "砖块",
+          "start": 0.817,
+          "end": 1.371,
+          "char": 4
+        },
+        {
+          "text": "吗",
+          "start": 1.371,
+          "end": 1.669,
+          "char": 6
+        }
+      ]
+    },
+    "assets/audio/zh/three-little-pigs/learn-q4.mp3": {
+      "hash": "0326e568fb79",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-12%",
+      "pitch": "+0Hz",
+      "text": "哪只小猪戴着蓝帽子？",
+      "duration": 2.9,
+      "words": [
+        {
+          "text": "哪",
+          "start": 0.107,
+          "end": 0.362,
+          "char": 0
+        },
+        {
+          "text": "只",
+          "start": 0.362,
+          "end": 0.519,
+          "char": 1
+        },
+        {
+          "text": "小猪",
+          "start": 0.533,
+          "end": 1.073,
+          "char": 2
+        },
+        {
+          "text": "戴",
+          "start": 1.101,
+          "end": 1.286,
+          "char": 4
+        },
+        {
+          "text": "着",
+          "start": 1.286,
+          "end": 1.385,
+          "char": 5
+        },
+        {
+          "text": "蓝帽子",
+          "start": 1.399,
+          "end": 2.237,
+          "char": 6
+        }
+      ]
+    },
+    "assets/audio/zh/three-little-pigs/learn-q5.mp3": {
+      "hash": "d292451fa7e2",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-12%",
+      "pitch": "+0Hz",
+      "text": "戴黄帽子的小猪盖了哪座房子？",
+      "duration": 3.72,
+      "words": [
+        {
+          "text": "戴",
+          "start": 0.107,
+          "end": 0.32,
+          "char": 0
+        },
+        {
+          "text": "黄帽子",
+          "start": 0.32,
+          "end": 0.902,
+          "char": 1
+        },
+        {
+          "text": "的",
+          "start": 0.902,
+          "end": 1.002,
+          "char": 4
+        },
+        {
+          "text": "小猪",
+          "start": 1.016,
+          "end": 1.641,
+          "char": 5
+        },
+        {
+          "text": "盖",
+          "start": 1.755,
+          "end": 1.953,
+          "char": 7
+        },
+        {
+          "text": "了",
+          "start": 1.953,
+          "end": 2.039,
+          "char": 8
+        },
+        {
+          "text": "哪",
+          "start": 2.053,
+          "end": 2.266,
+          "char": 9
+        },
+        {
+          "text": "座",
+          "start": 2.266,
+          "end": 2.479,
+          "char": 10
+        },
+        {
+          "text": "房子",
+          "start": 2.493,
+          "end": 3.061,
+          "char": 11
+        }
+      ]
+    },
+    "assets/audio/zh/three-little-pigs/learn-q6.mp3": {
+      "hash": "40bf200bf7e6",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-12%",
+      "pitch": "+0Hz",
+      "text": "哪座房子最结实？",
+      "duration": 2.42,
+      "words": [
+        {
+          "text": "哪",
+          "start": 0.107,
+          "end": 0.348,
+          "char": 0
+        },
+        {
+          "text": "座",
+          "start": 0.348,
+          "end": 0.547,
+          "char": 1
+        },
+        {
+          "text": "房子",
+          "start": 0.561,
+          "end": 0.916,
+          "char": 2
+        },
+        {
+          "text": "最",
+          "start": 0.945,
+          "end": 1.186,
+          "char": 4
+        },
+        {
+          "text": "结实",
+          "start": 1.186,
+          "end": 1.769,
+          "char": 5
+        }
+      ]
+    },
+    "assets/audio/zh/three-little-pigs/learn-q7.mp3": {
+      "hash": "6eec387bffb3",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-12%",
+      "pitch": "+0Hz",
+      "text": "是谁呼呼地吹？",
+      "duration": 2.28,
+      "words": [
+        {
+          "text": "是",
+          "start": 0.107,
+          "end": 0.391,
+          "char": 0
+        },
+        {
+          "text": "谁",
+          "start": 0.391,
+          "end": 0.675,
+          "char": 1
+        },
+        {
+          "text": "呼呼",
+          "start": 0.703,
+          "end": 1.087,
+          "char": 2
+        },
+        {
+          "text": "地",
+          "start": 1.087,
+          "end": 1.229,
+          "char": 4
+        },
+        {
+          "text": "吹",
+          "start": 1.229,
+          "end": 1.641,
+          "char": 5
+        }
+      ]
+    },
+    "assets/audio/zh/feedback/praise-1.mp3": {
+      "hash": "716223a7f5ed",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-12%",
+      "pitch": "+0Hz",
+      "text": "真棒！",
+      "duration": 1.87,
+      "words": [
+        {
+          "text": "真",
+          "start": 0.107,
+          "end": 0.405,
+          "char": 0
+        },
+        {
+          "text": "棒",
+          "start": 0.405,
+          "end": 0.746,
+          "char": 1
+        }
+      ]
+    },
+    "assets/audio/zh/feedback/praise-2.mp3": {
+      "hash": "307af4aac273",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-12%",
+      "pitch": "+0Hz",
+      "text": "答对啦！",
+      "duration": 1.87,
+      "words": [
+        {
+          "text": "答对",
+          "start": 0.107,
+          "end": 0.632,
+          "char": 0
+        },
+        {
+          "text": "啦",
+          "start": 0.632,
+          "end": 0.931,
+          "char": 2
+        }
+      ]
+    },
+    "assets/audio/zh/feedback/praise-3.mp3": {
+      "hash": "c7a45394b9f8",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-12%",
+      "pitch": "+0Hz",
+      "text": "你真厉害！",
+      "duration": 1.87,
+      "words": [
+        {
+          "text": "你",
+          "start": 0.107,
+          "end": 0.291,
+          "char": 0
+        },
+        {
+          "text": "真",
+          "start": 0.291,
+          "end": 0.547,
+          "char": 1
+        },
+        {
+          "text": "厉害",
+          "start": 0.561,
+          "end": 1.13,
+          "char": 2
+        }
+      ]
+    },
+    "assets/audio/zh/feedback/try-again.mp3": {
+      "hash": "4b78bc13c996",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-12%",
+      "pitch": "+0Hz",
+      "text": "我们再试一次吧！",
+      "duration": 2.11,
+      "words": [
+        {
+          "text": "我们",
+          "start": 0.107,
+          "end": 0.377,
+          "char": 0
+        },
+        {
+          "text": "再",
+          "start": 0.391,
+          "end": 0.576,
+          "char": 2
+        },
+        {
+          "text": "试",
+          "start": 0.59,
+          "end": 0.831,
+          "char": 3
+        },
+        {
+          "text": "一次",
+          "start": 0.831,
+          "end": 1.172,
+          "char": 4
+        },
+        {
+          "text": "吧",
+          "start": 1.172,
+          "end": 1.47,
+          "char": 6
+        }
+      ]
+    },
+    "assets/audio/zh/feedback/try-again-2.mp3": {
+      "hash": "f0ae291ccc02",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-12%",
+      "pitch": "+0Hz",
+      "text": "差一点点！再看一看。",
+      "duration": 3.38,
+      "words": [
+        {
+          "text": "差",
+          "start": 0.107,
+          "end": 0.391,
+          "char": 0
+        },
+        {
+          "text": "一点点",
+          "start": 0.405,
+          "end": 1.13,
+          "char": 1
+        },
+        {
+          "text": "再",
+          "start": 1.79,
+          "end": 2.031,
+          "char": 5
+        },
+        {
+          "text": "看",
+          "start": 2.031,
+          "end": 2.273,
+          "char": 6
+        },
+        {
+          "text": "一",
+          "start": 2.287,
+          "end": 2.401,
+          "char": 7
+        },
+        {
+          "text": "看",
+          "start": 2.401,
+          "end": 2.741,
+          "char": 8
+        }
+      ]
+    },
+    "assets/audio/zh/feedback/lets-play.mp3": {
+      "hash": "6aea0f3dc13e",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-12%",
+      "pitch": "+0Hz",
+      "text": "我们来玩吧！",
+      "duration": 1.87,
+      "words": [
+        {
+          "text": "我们",
+          "start": 0.107,
+          "end": 0.362,
+          "char": 0
+        },
+        {
+          "text": "来",
+          "start": 0.377,
+          "end": 0.561,
+          "char": 2
+        },
+        {
+          "text": "玩",
+          "start": 0.561,
+          "end": 0.803,
+          "char": 3
+        },
+        {
+          "text": "吧",
+          "start": 0.803,
+          "end": 1.13,
+          "char": 4
+        }
+      ]
+    },
+    "assets/audio/zh/feedback/all-done.mp3": {
+      "hash": "1a2d8de9b649",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-12%",
+      "pitch": "+0Hz",
+      "text": "你做到了！全部完成啦！",
+      "duration": 3.5,
+      "words": [
+        {
+          "text": "你",
+          "start": 0.107,
+          "end": 0.277,
+          "char": 0
+        },
+        {
+          "text": "做到",
+          "start": 0.291,
+          "end": 0.76,
+          "char": 1
+        },
+        {
+          "text": "了",
+          "start": 0.76,
+          "end": 1.044,
+          "char": 3
+        },
+        {
+          "text": "全部",
+          "start": 1.69,
+          "end": 2.159,
+          "char": 5
+        },
+        {
+          "text": "完成",
+          "start": 2.173,
+          "end": 2.628,
+          "char": 7
+        },
+        {
+          "text": "啦",
+          "start": 2.628,
+          "end": 2.869,
+          "char": 9
+        }
+      ]
+    },
+    "assets/audio/zh/feedback/turn-page.mp3": {
+      "hash": "27442587409e",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-12%",
+      "pitch": "+0Hz",
+      "text": "我们翻到下一页吧！",
+      "duration": 2.28,
+      "words": [
+        {
+          "text": "我们",
+          "start": 0.107,
+          "end": 0.362,
+          "char": 0
+        },
+        {
+          "text": "翻",
+          "start": 0.377,
+          "end": 0.547,
+          "char": 2
+        },
+        {
+          "text": "到",
+          "start": 0.547,
+          "end": 0.689,
+          "char": 3
+        },
+        {
+          "text": "下",
+          "start": 0.718,
+          "end": 1.03,
+          "char": 4
+        },
+        {
+          "text": "一",
+          "start": 1.03,
+          "end": 1.158,
+          "char": 5
+        },
+        {
+          "text": "页",
+          "start": 1.158,
+          "end": 1.357,
+          "char": 6
+        },
+        {
+          "text": "吧",
+          "start": 1.357,
+          "end": 1.641,
+          "char": 7
         }
       ]
     }
