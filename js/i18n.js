@@ -1,0 +1,115 @@
+// Play Stories – interface language system.
+// Modes: "en" (English), "zh" (Simplified Chinese / Mandarin), "both" (English + 中文).
+// Every visible label lives here so nothing is hard-coded in the views.
+
+export const LANG_MODES = ["en", "zh", "both"];
+export const HTML_LANG = { en: "en-GB", zh: "zh-CN" };
+
+const STRINGS = {
+  appName:        { en: "Play Stories", zh: "故事乐园" },
+  tagline:        { en: "Listen, look and play", zh: "听一听，看一看，玩一玩" },
+  stories:        { en: "Stories", zh: "故事" },
+  games:          { en: "Games", zh: "游戏" },
+  bedtime:        { en: "Bedtime", zh: "睡前" },
+  parents:        { en: "Parents", zh: "家长" },
+  readToMe:       { en: "Read to Me", zh: "给我讲" },
+  readAndPlay:    { en: "Read & Play", zh: "边读边玩" },
+  miniGames:      { en: "Mini Games", zh: "小游戏" },
+  bedtimeStory:   { en: "Bedtime Story", zh: "睡前故事" },
+  comingSoon:     { en: "Coming soon", zh: "即将推出" },
+  minutes:        { en: "{n} min", zh: "{n}分钟" },
+  pages:          { en: "{n} pages", zh: "{n}页" },
+  continueFrom:   { en: "Page {n}", zh: "第{n}页" },
+  startAgain:     { en: "Start again", zh: "从头开始" },
+  home:           { en: "Home", zh: "主页" },
+  back:           { en: "Back", zh: "返回" },
+  previous:       { en: "Previous page", zh: "上一页" },
+  next:           { en: "Next page", zh: "下一页" },
+  replay:         { en: "Listen again", zh: "再听一遍" },
+  play:           { en: "Play", zh: "播放" },
+  pause:          { en: "Pause", zh: "暂停" },
+  tapToListen:    { en: "Tap to listen", zh: "点我听故事" },
+  theEnd:         { en: "The End", zh: "完" },
+  readAgain:      { en: "Read again", zh: "再读一遍" },
+  moreStories:    { en: "More stories", zh: "更多故事" },
+  language:       { en: "Language", zh: "语言" },
+  pageOf:         { en: "Page {n} of {t}", zh: "第{n}页，共{t}页" },
+  previewVoice:   { en: "Preview voice", zh: "临时语音" },
+  noAudioYet:     { en: "Audio coming soon", zh: "音频即将加入" },
+  words:          { en: "Words", zh: "词语" },
+  soonTitleGames: { en: "Games are on the way!", zh: "游戏马上就来啦！" },
+  soonTitleBed:   { en: "Bedtime stories are on the way!", zh: "睡前故事马上就来啦！" },
+  soonBody:       { en: "Let's read a story for now.", zh: "我们先来读一个故事吧。" },
+  // Parents area
+  gateTitle:      { en: "For grown-ups", zh: "家长专区" },
+  gateHint:       { en: "Press and hold the button for 3 seconds", zh: "请按住按钮 3 秒钟" },
+  gateHold:       { en: "Hold", zh: "按住" },
+  settings:       { en: "Settings", zh: "设置" },
+  speed:          { en: "Narration speed", zh: "朗读速度" },
+  speedSlow:      { en: "Slow", zh: "慢" },
+  speedNormal:    { en: "Normal", zh: "正常" },
+  autoTurn:       { en: "Turn pages automatically after narration", zh: "朗读完自动翻页" },
+  previewSetting: { en: "Use temporary device voice when narration audio is missing", zh: "缺少朗读音频时，使用设备临时语音" },
+  previewNote:    { en: "Device voices vary and are not reviewed. Final release will use recorded MP3 narration.", zh: "设备语音因机型而异，未经审核。正式版将使用录制好的 MP3 朗读。" },
+  animLevel:      { en: "Animation", zh: "动画效果" },
+  animOff:        { en: "Off", zh: "关闭" },
+  animGentle:     { en: "Gentle", zh: "柔和" },
+  animInteractive:{ en: "Interactive", zh: "互动" },
+  animNote:       { en: "Off: still pictures. Gentle: blinking, breathing and softly moving scenery. Interactive: also story actions in time with the narration, and characters that react when tapped.",
+                    zh: "关闭：静止的图片。柔和：眨眼、呼吸和轻轻摆动的景物。互动：另外加上跟着朗读同步的故事动作，点一点角色还会有反应。" },
+  reducedMotion:  { en: "This device is set to reduce motion, so pictures stay still.", zh: "这台设备开启了“减少动态效果”，所以图片保持静止。" },
+  on:             { en: "On", zh: "开" },
+  off:            { en: "Off", zh: "关" },
+  resetProgress:  { en: "Reset reading progress", zh: "清除阅读进度" },
+  resetConfirm:   { en: "Tap again to confirm", zh: "再点一次确认" },
+  resetDone:      { en: "Progress cleared", zh: "进度已清除" },
+  privacyTitle:   { en: "Privacy", zh: "隐私" },
+  privacyBody:    { en: "No ads, no accounts, no tracking. Settings and reading progress are saved only on this device.", zh: "没有广告、没有账号、没有追踪。设置和阅读进度只保存在这台设备上。" },
+  laterTitle:     { en: "Coming in later phases", zh: "后续版本加入" },
+  laterBody:      { en: "Music, sound effects, session reminder, sleep timer and offline mode.", zh: "背景音乐、音效、使用时长提醒、睡眠定时和离线模式。" },
+  version:        { en: "Version", zh: "版本" },
+  notFound:       { en: "Oops! Let's go home.", zh: "哎呀！我们回主页吧。" },
+  loadError:      { en: "This story could not load. Please try again.", zh: "故事加载失败，请再试一次。" }
+};
+
+let mode = "en";
+
+export function setMode(m) {
+  mode = LANG_MODES.includes(m) ? m : "en";
+  const root = document.documentElement;
+  root.lang = mode === "zh" ? HTML_LANG.zh : HTML_LANG.en;
+  root.dataset.lang = mode;
+}
+export const getMode = () => mode;
+
+/** Languages to show/speak, in order. Bilingual = English first, then Mandarin. */
+export const activeLangs = (m = mode) => (m === "both" ? ["en", "zh"] : [m]);
+
+export function esc(s) {
+  return String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+}
+
+function fill(str, vars) {
+  return str.replace(/\{(\w+)\}/g, (_, k) => (vars[k] ?? ""));
+}
+
+/** Plain text for one language (used for aria-labels). Bilingual joins with " · ". */
+export function t(key, vars = {}, m = mode) {
+  const s = STRINGS[key];
+  if (!s) return key;
+  return activeLangs(m).map(l => fill(s[l], vars)).join(" · ");
+}
+
+/** Localised object {en, zh} → HTML with proper lang attributes. */
+export function L(obj, { tag = "span", cls = "" } = {}) {
+  return activeLangs()
+    .map(l => `<${tag} class="${cls} txt-${l}" lang="${HTML_LANG[l]}">${esc(obj?.[l] ?? obj?.en ?? "")}</${tag}>`)
+    .join("");
+}
+
+/** UI string key → HTML (stacked when bilingual). */
+export function T(key, vars = {}, opts) {
+  const s = STRINGS[key];
+  if (!s) return esc(key);
+  return L({ en: fill(s.en, vars), zh: fill(s.zh, vars) }, opts);
+}

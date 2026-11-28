@@ -1,0 +1,172 @@
+/* =========================================================
+   Play Stories – living picture book animations
+   Levels (class on the reader stage):
+     .anim-off          static pictures only
+     .anim-gentle       blinking, breathing, soft scenery
+     .anim-interactive  gentle + story actions synced to narration + tap reactions
+     .anim-calm         bedtime: breathing, slow clouds, stars, moon, water only
+   Only transform and opacity are animated (cheap on phones).
+   SVG parts rotate/scale around their own pivot: generator wraps them so the
+   pivot is the local origin (0,0) – see tools/generate_illustrations.py.
+   ========================================================= */
+
+.scene { position: absolute; inset: 0; }
+.scene svg { display: block; width: 100%; height: 100%; }
+.scene .piece[data-in="pop"], .scene .piece[data-in="rise"] { transform-box: fill-box; }
+.scene .piece[data-in="pop"] { transform-origin: 50% 50%; }
+.scene .piece[data-in="rise"] { transform-origin: 50% 100%; }
+.anim-interactive [data-tap] { cursor: pointer; }
+
+/* Battery: pause everything when idle or when the app is in the background */
+.anim-sleep *, html.app-hidden .scene * { animation-play-state: paused !important; }
+/* Narration paused: freeze only narration-triggered actions (taps still react) */
+.anim-paused .is-cue, .anim-paused .is-cue * { animation-play-state: paused !important; }
+.anim-off .hotspot { animation: none; opacity: .85; }
+
+/* ---------------- GENTLE: characters ---------------- */
+.anim-gentle .char .c-eyes { animation: blink var(--blink, 5s) var(--blink-delay, 0s) infinite; }
+.anim-gentle .char.is-focus .c-breathe { animation: breathe 3.8s ease-in-out infinite; }
+.anim-gentle .char.is-focus .c-sway { animation: sway 6.5s ease-in-out infinite; }
+.anim-gentle .char.is-focus .c-head { animation: tilt 8s ease-in-out infinite; }
+.anim-gentle .char.is-focus .c-ear-l { animation: earL 9s ease-in-out infinite; }
+.anim-gentle .char.is-focus .c-ear-r { animation: earR 9s 1.2s ease-in-out infinite; }
+.anim-gentle .char.is-focus .c-tail { animation: tailWag 4s ease-in-out infinite; }
+.anim-gentle .env-sun .c-eyes { animation: blink 7s 2s infinite; }
+
+@keyframes blink { 0%, 93%, 100% { transform: scaleY(1); } 95.5% { transform: scaleY(.1); } }
+@keyframes breathe { 0%, 100% { transform: scale(1, 1); } 50% { transform: scale(1.012, 1.025); } }
+@keyframes sway { 0%, 100% { transform: rotate(-1.1deg); } 50% { transform: rotate(1.1deg); } }
+@keyframes tilt { 0%, 30%, 100% { transform: rotate(0); } 45%, 60% { transform: rotate(-4deg); } 75% { transform: rotate(2deg); } }
+@keyframes earL { 0%, 86%, 100% { transform: rotate(0); } 89% { transform: rotate(-12deg); } 92% { transform: rotate(0); } }
+@keyframes earR { 0%, 86%, 100% { transform: rotate(0); } 89% { transform: rotate(12deg); } 92% { transform: rotate(0); } }
+@keyframes tailWag { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(8deg); } 75% { transform: rotate(-6deg); } }
+
+/* ---------------- GENTLE: scenery (quieter than characters) ---------------- */
+.anim-gentle .env-cloud { animation: drift var(--dur, 50s) ease-in-out infinite alternate; }
+.anim-gentle .env-flower { animation: flowerSway 5.5s ease-in-out infinite; animation-delay: calc(var(--i, 0) * -1.3s); }
+.anim-gentle .env-grass { animation: flowerSway 4.5s ease-in-out infinite; animation-delay: calc(var(--i, 0) * -.9s); }
+.anim-gentle .env-tree { animation: treeSway 8s ease-in-out infinite; }
+.anim-gentle .env-leaf { animation: leafFall 11s ease-in infinite; animation-delay: calc(var(--i, 0) * -5.5s); }
+.anim-gentle .env-sunglow { animation: glowPulse 7s ease-in-out infinite; }
+.anim-gentle .env-rainbow { animation: shimmer 9s ease-in-out infinite; }
+.anim-gentle .env-butterfly { animation: wander 14s ease-in-out infinite; animation-delay: calc(var(--i, 0) * -3s); }
+.anim-gentle .c-wing { animation: flap .6s ease-in-out infinite alternate; }
+
+@keyframes drift { from { transform: translateX(-18px); } to { transform: translateX(26px); } }
+@keyframes flowerSway { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg); } }
+@keyframes treeSway { 0%, 100% { transform: rotate(-1.2deg); } 50% { transform: rotate(1.2deg); } }
+@keyframes leafFall {
+  0%, 55% { transform: translate(0, 0) rotate(0); opacity: 0; }
+  60% { opacity: 1; }
+  100% { transform: translate(26px, 74px) rotate(160deg); opacity: 0; }
+}
+@keyframes glowPulse { 0%, 100% { transform: scale(1); opacity: .85; } 50% { transform: scale(1.08); opacity: 1; } }
+@keyframes shimmer { 0%, 100% { opacity: .82; } 50% { opacity: 1; } }
+@keyframes wander {
+  0%, 100% { transform: translate(0, 0) rotate(-6deg); }
+  25% { transform: translate(28px, -18px) rotate(8deg); }
+  50% { transform: translate(52px, 4px) rotate(-4deg); }
+  75% { transform: translate(20px, 16px) rotate(6deg); }
+}
+@keyframes flap { from { transform: scaleX(1); } to { transform: scaleX(.35); } }
+
+/* ---------------- INTERACTIVE: story actions & taps ---------------- */
+/* wave */
+.act-wave .c-arm[data-pose="down"] { animation: waveUp 2.2s ease-in-out both; }
+.act-wave .c-arm[data-pose="up"]   { animation: waveSmall 2.2s ease-in-out both; }
+.act-wave .c-arm[data-pose="hold"] { animation: liftItem 1.6s ease-in-out both; }
+.act-wave .c-mouth { animation: smile 2.2s ease-in-out both; }
+@keyframes waveUp {
+  0%, 100% { transform: rotate(0); }
+  18% { transform: rotate(-150deg); } 34% { transform: rotate(-126deg); } 50% { transform: rotate(-152deg); }
+  66% { transform: rotate(-126deg); } 82% { transform: rotate(-145deg); }
+}
+@keyframes waveSmall {
+  0%, 100% { transform: rotate(0); }
+  15% { transform: rotate(-20deg); } 30% { transform: rotate(12deg); } 45% { transform: rotate(-20deg); }
+  60% { transform: rotate(12deg); } 75% { transform: rotate(-12deg); }
+}
+@keyframes liftItem { 0%, 100% { transform: rotate(0); } 30%, 70% { transform: rotate(-16deg); } 50% { transform: rotate(-10deg); } }
+@keyframes smile { 0%, 100% { transform: scale(1); } 20%, 80% { transform: scale(1.25, 1.35); } }
+
+/* hop (happy), bob (peeking), nod, talk */
+.act-hop .c-move { animation: hop 1.5s ease-in-out both; }
+.act-bob .c-move { animation: bob 1.6s ease-in-out both; }
+.act-nod .c-head { animation: nod 1.4s ease-in-out both; }
+.act-talk .c-mouth { animation: talk .32s ease-in-out 5 alternate; }
+@keyframes hop {
+  0%, 100% { transform: translateY(0) scale(1, 1); }
+  10% { transform: translateY(0) scale(1.05, .95); }
+  28% { transform: translateY(-20px) scale(.98, 1.03); }
+  46% { transform: translateY(0) scale(1.04, .96); }
+  64% { transform: translateY(-12px); }
+  82% { transform: translateY(0); }
+}
+@keyframes bob { 0%, 100% { transform: translateY(0); } 25% { transform: translateY(-9px); } 50% { transform: translateY(0); } 75% { transform: translateY(-6px); } }
+@keyframes nod { 0%, 100% { transform: rotate(0); } 30% { transform: rotate(6deg); } 60% { transform: rotate(-3deg); } }
+@keyframes talk { from { transform: scaleY(1); } to { transform: scaleY(1.6); } }
+
+/* build: pieces appear one by one in order --i */
+.is-prep .piece { opacity: 0; }
+.act-build .piece { animation: pieceDrop .5s cubic-bezier(.3, 1.3, .5, 1) both; animation-delay: calc(var(--i, 0) * var(--step, 180ms)); }
+.act-build .piece[data-in="pop"]  { animation-name: piecePop; }
+.act-build .piece[data-in="rise"] { animation-name: pieceRise; }
+.is-built .piece { animation: none; opacity: 1; }
+@keyframes pieceDrop { from { opacity: 0; transform: translateY(-46px); } 60% { opacity: 1; } to { opacity: 1; transform: translateY(0); } }
+@keyframes piecePop  { from { opacity: 0; transform: scale(.3); } 70% { opacity: 1; transform: scale(1.12); } to { opacity: 1; transform: scale(1); } }
+@keyframes pieceRise { from { opacity: 0; transform: scaleY(0); } to { opacity: 1; transform: scaleY(1); } }
+
+/* walk (wolf comes along) */
+.wolf.is-prep .c-move { transform: translateX(-150px); }
+.act-walk .c-move { animation: walkIn 3s ease-out both; }
+.act-walk .c-sway { animation: walkBob .5s ease-in-out 6 alternate; }
+.act-walk .c-leg-b { animation: legSwing .5s ease-in-out 6 alternate; }
+.act-walk .c-leg-f { animation: legSwing .5s ease-in-out 6 alternate-reverse; }
+.act-walk .c-tail { animation: tailWag .9s ease-in-out 3; }
+@keyframes walkIn { from { transform: translateX(-150px); } to { transform: translateX(0); } }
+@keyframes walkBob { from { transform: translateY(0); } to { transform: translateY(-5px); } }
+@keyframes legSwing { from { transform: rotate(-14deg); } to { transform: rotate(14deg); } }
+
+/* blow (wolf) + gust (wind and floating straw/stick bits). The brick house never moves. */
+.act-blow .c-cheeks { animation: puff .95s ease-in-out 3; }
+.act-blow .c-mouth { animation: puff .95s ease-in-out 3; }
+.act-blow .c-head { animation: blowLean 2.9s ease-in-out both; }
+.act-gust .fx-gust { stroke-dasharray: 62 38; animation: gust 1s linear 3; }
+.act-gust .fx-debris { animation: debrisFly 3s ease-in-out both; animation-delay: calc(var(--i, 0) * .12s); }
+.act-gust .c-spin { animation: spin 3s ease-in-out both; }
+@keyframes puff { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.3); } }
+@keyframes blowLean { 0%, 100% { transform: rotate(0); } 15%, 85% { transform: rotate(5deg); } }
+@keyframes gust { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
+@keyframes debrisFly { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(90px, -22px); } }
+@keyframes spin { from { transform: rotate(0); } to { transform: rotate(360deg); } }
+
+/* shine (brick house is strong) */
+.act-shine .fx-sparkle { animation: sparkle 1.8s ease-in-out both; animation-delay: calc(var(--i, 0) * .22s); }
+.act-shine .fx-sparkle .c-pop { animation: piecePop 1s ease-out both; animation-delay: calc(var(--i, 0) * .22s); }
+@keyframes sparkle { 0%, 100% { opacity: 0; } 30%, 70% { opacity: 1; } }
+
+/* tap reactions */
+.act-wiggle .c-head { animation: wiggle 1.2s ease-in-out both; }
+.act-wiggle .c-tail { animation: tailWag .4s ease-in-out 3; }
+.act-bloom .c-pop, .act-puff .c-pop { animation: bloom 1s ease-out both; }
+.act-glow .env-sunglow { animation: glowBig 1.5s ease-in-out both; }
+.act-glow.env-sun .c-pop { animation: bloom 1.2s ease-out both; }
+.act-glow.env-rainbow { animation: rainbowGlow 1.5s ease-in-out both; }
+.act-flutter .env-butterfly { animation: flutterAway 1.6s ease-in-out both; }
+.act-flutter .c-wing { animation-duration: .18s; }
+.act-shake .env-tree { animation: wiggle 1.2s ease-in-out both; }
+.act-bounce .c-move { animation: squash .8s ease-in-out both; }
+@keyframes wiggle { 0%, 100% { transform: rotate(0); } 20% { transform: rotate(-6deg); } 45% { transform: rotate(5deg); } 70% { transform: rotate(-3deg); } }
+@keyframes bloom { 0%, 100% { transform: scale(1); } 35% { transform: scale(1.45); } 65% { transform: scale(1.15); } }
+@keyframes glowBig { 0%, 100% { transform: scale(1); } 40% { transform: scale(1.35); } }
+@keyframes rainbowGlow { 0%, 100% { opacity: .85; } 40% { opacity: 1; } }
+@keyframes flutterAway { 0%, 100% { transform: translate(0, 0); } 40% { transform: translate(36px, -48px) rotate(12deg); } 70% { transform: translate(-14px, -20px) rotate(-8deg); } }
+@keyframes squash { 0%, 100% { transform: scale(1, 1); } 30% { transform: scale(1.04, .95); } 60% { transform: scale(.98, 1.03); } }
+
+/* ---------------- CALM (Bedtime mode) ---------------- */
+/* Only slow, soothing movement. No blinking, jumping, flashing or celebration. */
+.anim-calm .char.is-focus .c-breathe { animation: breathe 6s ease-in-out infinite; }
+.anim-calm .env-cloud { animation: drift calc(var(--dur, 50s) * 1.6) ease-in-out infinite alternate; }
+.anim-calm .env-star { animation: shimmer 6s ease-in-out infinite; animation-delay: calc(var(--i, 0) * -1.7s); }
+.anim-calm .env-moon { animation: glowPulse 10s ease-in-out infinite; }
+.anim-calm .env-water { animation: drift 12s ease-in-out infinite alternate; }

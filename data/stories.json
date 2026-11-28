@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "stories": [
+    { "id": "three-little-pigs", "status": "available", "title": { "en": "The Three Little Pigs", "zh": "三只小猪" },
+      "durationMin": 3, "pages": 8, "cover": "assets/images/three-little-pigs/cover.svg", "color": "#FFD6E0", "file": "data/stories/three-little-pigs.json" },
+    { "id": "goldilocks", "status": "planned", "title": { "en": "Goldilocks and the Three Bears", "zh": "三只小熊" },
+      "icon": "🐻", "color": "#FFE5C2", "rights": "public domain (traditional)" },
+    { "id": "tortoise-and-hare", "status": "planned", "title": { "en": "The Tortoise and the Hare", "zh": "龟兔赛跑" },
+      "icon": "🐢", "color": "#D6F2DC", "rights": "public domain (Aesop)" },
+    { "id": "giant-turnip", "status": "planned", "title": { "en": "The Giant Turnip", "zh": "拔萝卜" },
+      "icon": "🥕", "color": "#FFF1B8", "rights": "public domain (Russian folk tale)" },
+    { "id": "ugly-duckling", "status": "planned", "title": { "en": "The Ugly Duckling", "zh": "丑小鸭" },
+      "icon": "🦢", "color": "#D9ECFF", "rights": "public domain (Andersen, 1843)" },
+    { "id": "lion-and-mouse", "status": "planned", "title": { "en": "The Lion and the Mouse", "zh": "狮子与老鼠" },
+      "icon": "🦁", "color": "#FFE0CC", "rights": "public domain (Aesop)" },
+    { "id": "little-tadpoles", "status": "planned", "title": { "en": "Little Tadpoles Find Their Mother", "zh": "小蝌蚪找妈妈" },
+      "icon": "🐸", "color": "#D2F0EA", "rights": "REVIEW NEEDED - modern Chinese story; write an original retelling or replace" },
+    { "id": "little-red-riding-hood", "status": "planned", "title": { "en": "Little Red Riding Hood", "zh": "小红帽" },
+      "icon": "🧺", "color": "#FFD9D9", "rights": "public domain (Perrault / Grimm); remove frightening content" },
+    { "id": "little-cat-fishing", "status": "planned", "title": { "en": "The Little Cat Goes Fishing", "zh": "小猫钓鱼" },
+      "icon": "🐱", "color": "#E6DEFF", "rights": "REVIEW NEEDED - modern Chinese story; write an original retelling or replace" },
+    { "id": "little-horse-river", "status": "planned", "title": { "en": "The Little Horse Crosses the River", "zh": "小马过河" },
+      "icon": "🐴", "color": "#DFF3FF", "rights": "REVIEW NEEDED - modern Chinese story; write an original retelling or replace" }
+  ]
+}
