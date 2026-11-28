@@ -1,10 +1,23 @@
 {
   "note": "Editing and pushing this file runs .github/workflows/generate-audio.yml, which generates the requested MP3s with Edge TTS and commits them back. 'pages': list of page ids or [\"all\"]. 'types': narration, vocab, glossary, activity, learn, feedback, title. Bump 'run' to re-trigger with the same settings.",
-  "run": 1,
+  "run": 2,
   "story": "three-little-pigs",
-  "pages": ["p04"],
-  "types": ["narration", "vocab", "activity"],
-  "langs": ["en", "zh"],
-  "auditions": true,
+  "pages": [
+    "all"
+  ],
+  "types": [
+    "narration",
+    "vocab",
+    "glossary",
+    "activity",
+    "learn",
+    "feedback",
+    "title"
+  ],
+  "langs": [
+    "en",
+    "zh"
+  ],
+  "auditions": false,
   "force": false
 }

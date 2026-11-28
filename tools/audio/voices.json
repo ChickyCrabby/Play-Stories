@@ -2,38 +2,191 @@
   "note": "Edge TTS voices per language and speaker. rate/pitch use Edge TTS syntax ('-10%', '+20Hz'). If a voice is unavailable the generator falls back to that language's narrator voice. Change voices here, then re-run the generator with --force for the affected clips.",
   "format": "audio-24khz-48kbitrate-mono-mp3",
   "en": {
-    "narrator":   { "voice": "en-GB-SoniaNeural", "rate": "-10%", "pitch": "+0Hz" },
-    "pig-yellow": { "voice": "en-GB-SoniaNeural", "rate": "-4%",  "pitch": "+30Hz" },
-    "pig-green":  { "voice": "en-GB-SoniaNeural", "rate": "+0%",  "pitch": "+24Hz" },
-    "pig-blue":   { "voice": "en-GB-SoniaNeural", "rate": "-10%", "pitch": "+12Hz" },
-    "pigs":       { "voice": "en-GB-SoniaNeural", "rate": "-4%",  "pitch": "+26Hz" },
-    "wolf":       { "voice": "en-GB-SoniaNeural", "rate": "-14%", "pitch": "-18Hz" }
+    "narrator": {
+      "voice": "en-GB-SoniaNeural",
+      "rate": "-10%",
+      "pitch": "+0Hz"
+    },
+    "pig-yellow": {
+      "voice": "en-GB-LibbyNeural",
+      "rate": "-4%",
+      "pitch": "+20Hz"
+    },
+    "pig-green": {
+      "voice": "en-GB-LibbyNeural",
+      "rate": "+0%",
+      "pitch": "+24Hz"
+    },
+    "pig-blue": {
+      "voice": "en-GB-LibbyNeural",
+      "rate": "-8%",
+      "pitch": "+14Hz"
+    },
+    "pigs": {
+      "voice": "en-GB-LibbyNeural",
+      "rate": "-4%",
+      "pitch": "+20Hz"
+    },
+    "wolf": {
+      "voice": "en-GB-RyanNeural",
+      "rate": "-12%",
+      "pitch": "-4Hz"
+    }
   },
   "zh": {
-    "narrator":   { "voice": "zh-CN-XiaoxiaoNeural", "rate": "-12%", "pitch": "+0Hz" },
-    "pig-yellow": { "voice": "zh-CN-XiaoxiaoNeural", "rate": "-6%",  "pitch": "+30Hz" },
-    "pig-green":  { "voice": "zh-CN-XiaoxiaoNeural", "rate": "-2%",  "pitch": "+24Hz" },
-    "pig-blue":   { "voice": "zh-CN-XiaoxiaoNeural", "rate": "-12%", "pitch": "+12Hz" },
-    "pigs":       { "voice": "zh-CN-XiaoxiaoNeural", "rate": "-6%",  "pitch": "+26Hz" },
-    "wolf":       { "voice": "zh-CN-XiaoxiaoNeural", "rate": "-16%", "pitch": "-18Hz" }
+    "narrator": {
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-12%",
+      "pitch": "+0Hz"
+    },
+    "pig-yellow": {
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-6%",
+      "pitch": "+30Hz"
+    },
+    "pig-green": {
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-2%",
+      "pitch": "+34Hz"
+    },
+    "pig-blue": {
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-10%",
+      "pitch": "+22Hz"
+    },
+    "pigs": {
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-6%",
+      "pitch": "+30Hz"
+    },
+    "wolf": {
+      "voice": "zh-CN-YunxiNeural",
+      "rate": "-12%",
+      "pitch": "-4Hz"
+    }
   },
   "auditions": {
     "note": "Short comparison files written to assets/audio/auditions/ so the project owner can choose character voices. Not used by the app.",
     "lines": {
-      "pig-en": { "lang": "en", "text": "My brick house is nice and strong!" },
-      "wolf-en": { "lang": "en", "text": "Little pigs, little pigs, let me come in!" },
-      "narrator-en": { "lang": "en", "text": "The pig in the blue cap built a house of bricks." },
-      "pig-zh": { "lang": "zh", "text": "我的砖房子又漂亮又结实！" },
-      "wolf-zh": { "lang": "zh", "text": "小猪，小猪，让我进来吧！" },
-      "narrator-zh": { "lang": "zh", "text": "戴蓝帽子的小猪，用砖块盖了一座房子。" }
+      "pig-en": {
+        "lang": "en",
+        "text": "My brick house is nice and strong!"
+      },
+      "wolf-en": {
+        "lang": "en",
+        "text": "Little pigs, little pigs, let me come in!"
+      },
+      "narrator-en": {
+        "lang": "en",
+        "text": "The pig in the blue cap built a house of bricks."
+      },
+      "pig-zh": {
+        "lang": "zh",
+        "text": "我的砖房子又漂亮又结实！"
+      },
+      "wolf-zh": {
+        "lang": "zh",
+        "text": "小猪，小猪，让我进来吧！"
+      },
+      "narrator-zh": {
+        "lang": "zh",
+        "text": "戴蓝帽子的小猪，用砖块盖了一座房子。"
+      }
     },
     "candidates": {
-      "pig-en":      [["en-GB-SoniaNeural", "-4%", "+30Hz"], ["en-GB-LibbyNeural", "-4%", "+20Hz"], ["en-US-AnaNeural", "-6%", "+0Hz"], ["en-GB-MaisieNeural", "-6%", "+0Hz"]],
-      "wolf-en":     [["en-GB-SoniaNeural", "-14%", "-18Hz"], ["en-GB-RyanNeural", "-12%", "-4Hz"], ["en-GB-ThomasNeural", "-12%", "-4Hz"]],
-      "narrator-en": [["en-GB-SoniaNeural", "-10%", "+0Hz"], ["en-GB-LibbyNeural", "-10%", "+0Hz"]],
-      "pig-zh":      [["zh-CN-XiaoxiaoNeural", "-6%", "+30Hz"], ["zh-CN-XiaoyiNeural", "-6%", "+0Hz"]],
-      "wolf-zh":     [["zh-CN-XiaoxiaoNeural", "-16%", "-18Hz"], ["zh-CN-YunxiNeural", "-12%", "-4Hz"], ["zh-CN-YunxiaNeural", "-10%", "+0Hz"]],
-      "narrator-zh": [["zh-CN-XiaoxiaoNeural", "-12%", "+0Hz"], ["zh-CN-XiaoyiNeural", "-12%", "+0Hz"]]
+      "pig-en": [
+        [
+          "en-GB-SoniaNeural",
+          "-4%",
+          "+30Hz"
+        ],
+        [
+          "en-GB-LibbyNeural",
+          "-4%",
+          "+20Hz"
+        ],
+        [
+          "en-US-AnaNeural",
+          "-6%",
+          "+0Hz"
+        ],
+        [
+          "en-GB-MaisieNeural",
+          "-6%",
+          "+0Hz"
+        ]
+      ],
+      "wolf-en": [
+        [
+          "en-GB-SoniaNeural",
+          "-14%",
+          "-18Hz"
+        ],
+        [
+          "en-GB-RyanNeural",
+          "-12%",
+          "-4Hz"
+        ],
+        [
+          "en-GB-ThomasNeural",
+          "-12%",
+          "-4Hz"
+        ]
+      ],
+      "narrator-en": [
+        [
+          "en-GB-SoniaNeural",
+          "-10%",
+          "+0Hz"
+        ],
+        [
+          "en-GB-LibbyNeural",
+          "-10%",
+          "+0Hz"
+        ]
+      ],
+      "pig-zh": [
+        [
+          "zh-CN-XiaoxiaoNeural",
+          "-6%",
+          "+30Hz"
+        ],
+        [
+          "zh-CN-XiaoyiNeural",
+          "-6%",
+          "+0Hz"
+        ]
+      ],
+      "wolf-zh": [
+        [
+          "zh-CN-XiaoxiaoNeural",
+          "-16%",
+          "-18Hz"
+        ],
+        [
+          "zh-CN-YunxiNeural",
+          "-12%",
+          "-4Hz"
+        ],
+        [
+          "zh-CN-YunxiaNeural",
+          "-10%",
+          "+0Hz"
+        ]
+      ],
+      "narrator-zh": [
+        [
+          "zh-CN-XiaoxiaoNeural",
+          "-12%",
+          "+0Hz"
+        ],
+        [
+          "zh-CN-XiaoyiNeural",
+          "-12%",
+          "+0Hz"
+        ]
+      ]
     }
-  }
+  },
+  "chosen": "2026-11-28 by project owner: pigs EN Libby -4% +20Hz, pigs ZH Xiaoxiao -6% +30Hz, wolf EN Ryan -12% -4Hz, wolf ZH Yunxi -12% -4Hz (each pig varies slightly around these). Narrator: Sonia / Xiaoxiao."
 }
