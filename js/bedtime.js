@@ -9,16 +9,16 @@
 //   (where the browser allows it).
 // • Sleep timer: when the time is up the current sentence finishes, then "Good night" is said and
 //   the screen goes dark. Without a timer the story ends the same gentle way.
-import { T, t, L, esc, activeLangs, HTML_LANG, getMode } from "./i18n.js?v=0.9.0";
-import { getPrefs, setPref, setProgress } from "./storage.js?v=0.9.0";
-import { audio } from "./audio.js?v=0.9.0";
-import { sfx } from "./sfx.js?v=0.9.0";
-import { icons } from "./icons.js?v=0.9.0";
-import { getStory, getLibrary, header, langSwitcher, navigate } from "./app.js?v=0.9.0";
-import { notFoundView } from "./views.js?v=0.9.0";
-import { SceneAnimator, makeSVG } from "./animation.js?v=0.9.0";
-import { clipsFor, sceneText, pageImagesReady, preloadPage } from "./story-helpers.js?v=0.9.0";
-import { ver } from "./version.js?v=0.9.0";
+import { T, t, L, esc, activeLangs, HTML_LANG, getMode } from "./i18n.js?v=0.9.1";
+import { getPrefs, setPref, setProgress } from "./storage.js?v=0.9.1";
+import { audio } from "./audio.js?v=0.9.1";
+import { sfx } from "./sfx.js?v=0.9.1";
+import { icons } from "./icons.js?v=0.9.1";
+import { getStory, getLibrary, header, langSwitcher, navigate } from "./app.js?v=0.9.1";
+import { notFoundView } from "./views.js?v=0.9.1";
+import { SceneAnimator, makeSVG } from "./animation.js?v=0.9.1";
+import { clipsFor, sceneText, pageImagesReady, preloadPage } from "./story-helpers.js?v=0.9.1";
+import { ver } from "./version.js?v=0.9.1";
 
 const HIDE_AFTER_MS = 5000;
 const TURN_DELAY_MS = 4000;          // a slower rhythm than Story Cinema

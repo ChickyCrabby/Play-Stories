@@ -1,17 +1,17 @@
 // Play Stories – reusable story reader: "Read to Me" and "Read & Play".
 // One renderer for every story. Illustrations are inlined as layered SVG so the animation
 // engine can move characters and objects in time with the narration.
-import { ver } from "./version.js?v=0.9.0";
-import { T, t, L, esc, activeLangs, HTML_LANG } from "./i18n.js?v=0.9.0";
-import { getPrefs, setProgress } from "./storage.js?v=0.9.0";
-import { audio } from "./audio.js?v=0.9.0";
-import { sfx } from "./sfx.js?v=0.9.0";
-import { icons } from "./icons.js?v=0.9.0";
-import { getStory, langSwitcher, navigate } from "./app.js?v=0.9.0";
-import { notFoundView } from "./views.js?v=0.9.0";
-import { SceneAnimator, loadSVG, makeSVG } from "./animation.js?v=0.9.0";
-import { clipsFor, sentencesHTML, bindHighlight, fitText, preloadPage, vocabSrc, sceneText, pageImagesReady } from "./story-helpers.js?v=0.9.0";
-import { createActivity } from "./activities.js?v=0.9.0";
+import { ver } from "./version.js?v=0.9.1";
+import { T, t, L, esc, activeLangs, HTML_LANG } from "./i18n.js?v=0.9.1";
+import { getPrefs, setProgress } from "./storage.js?v=0.9.1";
+import { audio } from "./audio.js?v=0.9.1";
+import { sfx } from "./sfx.js?v=0.9.1";
+import { icons } from "./icons.js?v=0.9.1";
+import { getStory, langSwitcher, navigate } from "./app.js?v=0.9.1";
+import { notFoundView } from "./views.js?v=0.9.1";
+import { SceneAnimator, loadSVG, makeSVG } from "./animation.js?v=0.9.1";
+import { clipsFor, sentencesHTML, bindHighlight, fitText, preloadPage, vocabSrc, sceneText, pageImagesReady } from "./story-helpers.js?v=0.9.1";
+import { createActivity } from "./activities.js?v=0.9.1";
 
 const END_TEXT = { en: "The end!", zh: "故事讲完啦！" };
 

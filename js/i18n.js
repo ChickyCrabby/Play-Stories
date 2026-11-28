@@ -103,6 +103,8 @@ const STRINGS = {
   offError:       { en: "Couldn't download. Connect to the internet and tap “Check again”.", zh: "下载失败。请连上网络，再点“重新检查”。" },
   offOff:         { en: "Starts automatically the next time the app opens with internet.", zh: "下次有网络打开时会自动开始。" },
   offNotSupported:{ en: "This browser can't store the stories offline.", zh: "这个浏览器不支持离线保存故事。" },
+  offSaving:      { en: "Saving the stories for use without internet…", zh: "正在保存故事，供离线使用……" },
+  offSaved:       { en: "Ready to use without internet", zh: "已可离线使用" },
   offCheck:       { en: "Check again", zh: "重新检查" },
   offHint:        { en: "Tip: add Play Stories to the Home Screen (Share › Add to Home Screen). Updates download by themselves when there is internet.", zh: "提示：把故事乐园加到主屏幕（分享 › 添加到主屏幕）。有网络时会自动下载更新。" },
   version:        { en: "Version", zh: "版本" },

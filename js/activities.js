@@ -1,10 +1,10 @@
 // Play Stories – Read & Play page activities (count, find, build, tap-repeat, choose, tap-all).
 // Gentle by design: spoken instructions, big targets, unlimited retries, no timers, no "wrong" sounds.
-import { ver } from "./version.js?v=0.9.0";
-import { activeLangs, esc, L, T, HTML_LANG } from "./i18n.js?v=0.9.0";
-import { audio } from "./audio.js?v=0.9.0";
-import { sfx } from "./sfx.js?v=0.9.0";
-import { icons } from "./icons.js?v=0.9.0";
+import { ver } from "./version.js?v=0.9.1";
+import { activeLangs, esc, L, T, HTML_LANG } from "./i18n.js?v=0.9.1";
+import { audio } from "./audio.js?v=0.9.1";
+import { sfx } from "./sfx.js?v=0.9.1";
+import { icons } from "./icons.js?v=0.9.1";
 
 let phrases = null;
 export async function loadPhrases() {

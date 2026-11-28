@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.9.1 — 2026-11-28 — Offline download made reliable on iPhone
+- Owner's iPhone test (airplane mode): the app opened, but no pictures or voices had been saved. The background download relied on the service worker staying alive, which iPhone Safari doesn't guarantee, and nothing showed that the download wasn't finished.
+- Pictures and voices are now stored **while the app installs** (best effort), and **every time the app opens with internet the page itself fetches anything still missing**. It also retries when the connection comes back.
+- **Home page note for grown-ups:** "Saving the stories for use without internet… 67%", then "✓ Ready to use without internet". Parents settings show the file count (e.g. 302/302).
+
 ## v0.9.0 — 2026-11-28 — Works without internet (home-screen app)
 - **Offline:** a service worker (`sw.js`) stores the whole app and story on the device: page, code, data, all pictures, all playable narration (normal + bedtime) and sounds. That's 302 files, 7.2 MB.
   - The app itself is stored when the service worker installs; pictures and voices download in the background.

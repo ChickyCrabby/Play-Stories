@@ -1,12 +1,12 @@
 // Play Stories – Home (story library), Story detail, Parents, Coming-soon and Not-found screens.
-import { ver } from "./version.js?v=0.9.0";
-import { offlineStatus, onOfflineStatus, syncOffline } from "./offline.js?v=0.9.0";
-import { T, t, L, esc, activeLangs, getMode } from "./i18n.js?v=0.9.0";
-import { getPrefs, setPref, getProgress, resetProgress } from "./storage.js?v=0.9.0";
-import { audio } from "./audio.js?v=0.9.0";
-import { sfx } from "./sfx.js?v=0.9.0";
-import { icons } from "./icons.js?v=0.9.0";
-import { header, getLibrary, getStory, langSwitcher, APP_VERSION } from "./app.js?v=0.9.0";
+import { ver } from "./version.js?v=0.9.1";
+import { offlineStatus, onOfflineStatus, syncOffline } from "./offline.js?v=0.9.1";
+import { T, t, L, esc, activeLangs, getMode } from "./i18n.js?v=0.9.1";
+import { getPrefs, setPref, getProgress, resetProgress } from "./storage.js?v=0.9.1";
+import { audio } from "./audio.js?v=0.9.1";
+import { sfx } from "./sfx.js?v=0.9.1";
+import { icons } from "./icons.js?v=0.9.1";
+import { header, getLibrary, getStory, langSwitcher, APP_VERSION } from "./app.js?v=0.9.1";
 
 const metaLine = s => `${T("minutes", { n: s.durationMin }, { cls: "meta-part" })}`;
 
@@ -49,7 +49,23 @@ export async function homeView(root) {
     <section aria-label="${t("stories")}">
       <div class="story-grid">${lib.stories.map(card).join("")}</div>
     </section>
+    <p class="off-pill" data-offpill aria-live="polite" hidden></p>
   </main>`;
+
+  // Small note for grown-ups while stories are being saved for use without internet.
+  let wasWorking = false, pillTimer = null;
+  const pill = st => {
+    const el = root.querySelector("[data-offpill]");
+    if (!el) return;
+    const pct = st.total ? Math.round((st.done / st.total) * 100) : 0;
+    if (st.state === "working") { wasWorking = true; el.hidden = false; el.className = "off-pill"; el.innerHTML = `${T("offSaving")} ${pct}%`; }
+    else if (st.state === "ready" && wasWorking) {
+      el.hidden = false; el.className = "off-pill ok"; el.innerHTML = `✓ ${T("offSaved")}`;
+      clearTimeout(pillTimer); pillTimer = setTimeout(() => { el.hidden = true; }, 6000);
+    } else if ((st.state === "partial" || st.state === "error") && wasWorking) { el.hidden = false; el.className = "off-pill warn"; el.innerHTML = T("offPartial"); }
+  };
+  pill(offlineStatus());
+  const offPill = onOfflineStatus(pill);
 
   const onClick = e => {
     const soon = e.target.closest("[data-soon]");
@@ -57,7 +73,7 @@ export async function homeView(root) {
   };
   root.addEventListener("click", onClick);
   // No onLangChange: the router simply re-renders the home screen.
-  return { unmount: () => root.removeEventListener("click", onClick) };
+  return { unmount: () => { root.removeEventListener("click", onClick); offPill(); clearTimeout(pillTimer); } };
 }
 
 // ---------------- Story detail ----------------
@@ -161,9 +177,9 @@ export async function parentsView(root) {
     const mb = s.bytes ? (s.bytes / 1e6).toFixed(1) : "";
     const pct = s.total ? Math.round((s.done / s.total) * 100) : 0;
     const line = !s.supported ? T("offNotSupported")
-      : s.state === "ready" ? `✓ ${T("offReady", { mb })}`
+      : s.state === "ready" ? `✓ ${T("offReady", { mb })} · ${s.done}/${s.total}`
       : s.state === "working" ? `${T("offWorking")} ${pct}%`
-      : s.state === "partial" ? T("offPartial")
+      : s.state === "partial" ? `${T("offPartial")} (${s.done}/${s.total})`
       : s.state === "error" ? T("offError") : T("offOff");
     return `<h2>${T("offTitle")}</h2><p class="note">${line}</p>
       ${s.state === "working" ? `<div class="off-bar" aria-hidden="true"><span style="width:${pct}%"></span></div>` : ""}

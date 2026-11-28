@@ -1,18 +1,18 @@
 // Play Stories – app shell: hash router, language switching, shared header.
-import { setMode, getMode, T, t, LANG_MODES } from "./i18n.js?v=0.9.0";
-import { getPrefs, setPref } from "./storage.js?v=0.9.0";
-import { audio } from "./audio.js?v=0.9.0";
-import { icons } from "./icons.js?v=0.9.0";
-import { homeView, storyView, parentsView, soonView, notFoundView } from "./views.js?v=0.9.0";
-import { readerView } from "./reader.js?v=0.9.0";
-import { cinemaView, enterFullscreen } from "./cinema.js?v=0.9.0";
-import { learnView } from "./learn.js?v=0.9.0";
-import { bedtimeHomeView, bedtimeView } from "./bedtime.js?v=0.9.0";
-import { initOffline } from "./offline.js?v=0.9.0";
-import { gamesView } from "./views.js?v=0.9.0";
-import { sfx } from "./sfx.js?v=0.9.0";
-import { APP_VERSION, ver } from "./version.js?v=0.9.0";
-import { loadArtwork, resolveStory, resolveLibrary } from "./artwork.js?v=0.9.0";
+import { setMode, getMode, T, t, LANG_MODES } from "./i18n.js?v=0.9.1";
+import { getPrefs, setPref } from "./storage.js?v=0.9.1";
+import { audio } from "./audio.js?v=0.9.1";
+import { icons } from "./icons.js?v=0.9.1";
+import { homeView, storyView, parentsView, soonView, notFoundView } from "./views.js?v=0.9.1";
+import { readerView } from "./reader.js?v=0.9.1";
+import { cinemaView, enterFullscreen } from "./cinema.js?v=0.9.1";
+import { learnView } from "./learn.js?v=0.9.1";
+import { bedtimeHomeView, bedtimeView } from "./bedtime.js?v=0.9.1";
+import { initOffline } from "./offline.js?v=0.9.1";
+import { gamesView } from "./views.js?v=0.9.1";
+import { sfx } from "./sfx.js?v=0.9.1";
+import { APP_VERSION, ver } from "./version.js?v=0.9.1";
+import { loadArtwork, resolveStory, resolveLibrary } from "./artwork.js?v=0.9.1";
 
 export { APP_VERSION };
 const root = document.getElementById("app");

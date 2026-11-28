@@ -1,3 +1,10 @@
+# Test Report — v0.9.1 (2026-11-28)
+- Chrome: install stores all 302 files; offline suite 10/10 ✅
+- Interrupted download simulated (150 pictures/voices removed): opening with internet re-fetched them (home note 67% → 84% → ✓), then page 1 offline showed 11/11 pictures ✅
+- **iPhone (owner, v0.9.0): failed – no pictures/sound offline.** Fixed above; needs the owner's re-test.
+
+---
+
 # Test Report — v0.9.0 (2026-11-28) · Offline
 
 Headless Chrome with the service worker enabled. **Not tested on iPhone Safari / home-screen app yet.**

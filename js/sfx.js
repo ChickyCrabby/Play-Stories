@@ -3,7 +3,7 @@
 // • One effect at a time: a new effect fades out the previous one (no pile-ups).
 // • Web Audio when available (low latency, mixing under narration); HTMLAudio fallback.
 // • Only files marked playable in data/audio-manifest.json are used.
-import { ver } from "./version.js?v=0.9.0";
+import { ver } from "./version.js?v=0.9.1";
 const PLAYABLE = new Set(["draft", "review", "approved"]);
 const MASTER = 0.35;
 const path = name => ver(`assets/audio/sfx/${name}.mp3`);

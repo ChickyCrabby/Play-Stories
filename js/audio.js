@@ -7,8 +7,8 @@
 // • Publishes a timeline (start / pause / resume / end / stop per sentence) for text highlighting
 //   and animation sync.
 // • Mobile browsers only allow sound after a tap: unlock() runs on the first touch.
-import { ver } from "./version.js?v=0.9.0";
-import { sfx } from "./sfx.js?v=0.9.0";
+import { ver } from "./version.js?v=0.9.1";
+import { sfx } from "./sfx.js?v=0.9.1";
 
 const SILENCE = "assets/audio/silence-1s.wav";   // looped quietly in gaps so iOS keeps the audio session (Bedtime)
 const SILENT_WAV = "data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=";

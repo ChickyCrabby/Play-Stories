@@ -1,13 +1,14 @@
 // Play Stories – service worker: makes the app work without internet (and on the home screen).
 // • Install: stores the app itself (page, styles, code, data, icons) from data/offline.json.
-// • After that the app asks for the pictures and narration to be downloaded in the background
-//   (progress is reported to the page; shown in Parents settings).
+// • Install also stores the pictures and narration (best effort), and every time the app opens with
+//   internet the page itself fetches anything still missing through this worker (iPhone Safari may
+//   stop a worker's background work, so the page drives it; progress shows on the home page).
 // • Files are stored by content fingerprint, so an update downloads only what changed.
 // • Pages: internet first (to get updates), stored copy when offline. Files: stored copy first.
 // • Audio: answers "Range" requests with partial content (iPhone Safari needs this to play).
 // BUILD is stamped by tools/build_offline.py; any change to any file changes it, so the browser
 // installs the new version automatically.
-const BUILD = "d6a250c0778b";
+const BUILD = "88210a69368c";
 const CACHE = "play-stories-files";          // one cache, keys are "<path>?h=<hash>"
 const META = "play-stories-meta";            // the current offline.json
 const BASE = new URL("./", self.location).href;
@@ -58,6 +59,15 @@ self.addEventListener("install", event => {
     const meta = await caches.open(META);
     await meta.put("offline.json", new Response(JSON.stringify(list)));
     listPromise = Promise.resolve(list);
+    // Pictures and voices too (best effort: a missing file is fetched again later by the page).
+    const queue = Object.entries(list.media);
+    const worker = async () => {
+      while (queue.length) {
+        const [path, hash] = queue.shift();
+        try { if (!(await cache.match(keyFor(path, hash)))) await store(cache, list, path, hash); } catch { /* later */ }
+      }
+    };
+    await Promise.all([worker(), worker(), worker(), worker()]);
     await self.skipWaiting();
   })());
 });
