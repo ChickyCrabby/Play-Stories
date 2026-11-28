@@ -1,0 +1,2489 @@
+{
+  "note": "Provisional alpha bounds; fixed per action, never per frame. Alias uses target anchor; static uses static anchor. Props and poses need scene review.",
+  "static": {
+    "papa-bear": {
+      "file": "static/papa-bear.png",
+      "anchorPx": [
+        192,
+        366
+      ],
+      "height": 350,
+      "productionApproved": false
+    },
+    "mama-bear": {
+      "file": "static/mama-bear.png",
+      "anchorPx": [
+        192,
+        366
+      ],
+      "height": 350,
+      "productionApproved": false
+    },
+    "baby-bear": {
+      "file": "static/baby-bear.png",
+      "anchorPx": [
+        192,
+        366
+      ],
+      "height": 350,
+      "productionApproved": false
+    },
+    "goldilocks": {
+      "file": "static/goldilocks.png",
+      "anchorPx": [
+        192,
+        366
+      ],
+      "height": 350,
+      "productionApproved": false
+    }
+  },
+  "animations": [
+    {
+      "number": 1,
+      "id": "papa-bear-walking",
+      "character": "papa-bear",
+      "action": "walking",
+      "medianAlphaHeight": 326.0,
+      "anchorPx": [
+        192,
+        365
+      ],
+      "frameBounds": [
+        [
+          103,
+          39,
+          280,
+          365
+        ],
+        [
+          101,
+          42,
+          283,
+          365
+        ],
+        [
+          97,
+          35,
+          287,
+          365
+        ],
+        [
+          111,
+          37,
+          273,
+          365
+        ],
+        [
+          110,
+          38,
+          273,
+          365
+        ],
+        [
+          110,
+          39,
+          273,
+          365
+        ],
+        [
+          107,
+          41,
+          277,
+          365
+        ],
+        [
+          109,
+          39,
+          275,
+          365
+        ]
+      ],
+      "frameDurationsMs": [
+        120,
+        120,
+        120,
+        120,
+        120,
+        120,
+        120,
+        120
+      ],
+      "scaleNeedsSceneReview": false,
+      "productionApproved": false,
+      "suggestedScale": 1.0
+    },
+    {
+      "number": 2,
+      "id": "mama-bear-walking",
+      "character": "mama-bear",
+      "action": "walking",
+      "medianAlphaHeight": 350.0,
+      "anchorPx": [
+        192,
+        366
+      ],
+      "frameBounds": [
+        [
+          87,
+          16,
+          296,
+          366
+        ],
+        [
+          91,
+          16,
+          292,
+          366
+        ],
+        [
+          84,
+          16,
+          300,
+          366
+        ],
+        [
+          86,
+          16,
+          298,
+          366
+        ],
+        [
+          86,
+          16,
+          297,
+          366
+        ],
+        [
+          91,
+          16,
+          292,
+          366
+        ],
+        [
+          84,
+          16,
+          299,
+          366
+        ],
+        [
+          85,
+          16,
+          299,
+          366
+        ]
+      ],
+      "frameDurationsMs": [
+        120,
+        100,
+        110,
+        100,
+        120,
+        100,
+        110,
+        100
+      ],
+      "scaleNeedsSceneReview": false,
+      "productionApproved": false,
+      "suggestedScale": 1.0
+    },
+    {
+      "number": 3,
+      "id": "baby-bear-walking",
+      "character": "baby-bear",
+      "action": "walking",
+      "medianAlphaHeight": 326.5,
+      "anchorPx": [
+        192,
+        365
+      ],
+      "frameBounds": [
+        [
+          102,
+          36,
+          281,
+          365
+        ],
+        [
+          100,
+          39,
+          284,
+          365
+        ],
+        [
+          104,
+          37,
+          280,
+          365
+        ],
+        [
+          100,
+          43,
+          284,
+          365
+        ],
+        [
+          104,
+          38,
+          279,
+          365
+        ],
+        [
+          105,
+          43,
+          279,
+          365
+        ],
+        [
+          103,
+          41,
+          281,
+          365
+        ],
+        [
+          104,
+          35,
+          279,
+          365
+        ]
+      ],
+      "frameDurationsMs": [
+        120,
+        120,
+        120,
+        120,
+        120,
+        120,
+        120,
+        120
+      ],
+      "scaleNeedsSceneReview": false,
+      "productionApproved": false,
+      "suggestedScale": 1.0
+    },
+    {
+      "number": 4,
+      "id": "goldilocks-walking",
+      "character": "goldilocks",
+      "action": "walking",
+      "medianAlphaHeight": 326.0,
+      "anchorPx": [
+        192,
+        365
+      ],
+      "frameBounds": [
+        [
+          88,
+          37,
+          295,
+          365
+        ],
+        [
+          88,
+          40,
+          295,
+          365
+        ],
+        [
+          88,
+          39,
+          296,
+          365
+        ],
+        [
+          88,
+          35,
+          295,
+          365
+        ],
+        [
+          89,
+          40,
+          295,
+          365
+        ],
+        [
+          88,
+          44,
+          295,
+          365
+        ],
+        [
+          88,
+          39,
+          296,
+          365
+        ],
+        [
+          87,
+          37,
+          296,
+          365
+        ]
+      ],
+      "frameDurationsMs": [
+        120,
+        120,
+        120,
+        120,
+        120,
+        120,
+        120,
+        120
+      ],
+      "scaleNeedsSceneReview": false,
+      "productionApproved": false,
+      "suggestedScale": 1.0
+    },
+    {
+      "number": 5,
+      "id": "papa-bear-waving",
+      "character": "papa-bear",
+      "action": "waving",
+      "medianAlphaHeight": 335.5,
+      "anchorPx": [
+        192,
+        364
+      ],
+      "frameBounds": [
+        [
+          95,
+          24,
+          289,
+          364
+        ],
+        [
+          90,
+          28,
+          294,
+          364
+        ],
+        [
+          91,
+          29,
+          293,
+          364
+        ],
+        [
+          91,
+          28,
+          293,
+          364
+        ],
+        [
+          90,
+          29,
+          293,
+          364
+        ],
+        [
+          91,
+          29,
+          292,
+          364
+        ],
+        [
+          92,
+          29,
+          291,
+          364
+        ],
+        [
+          97,
+          28,
+          287,
+          364
+        ]
+      ],
+      "frameDurationsMs": [
+        120,
+        120,
+        120,
+        120,
+        120,
+        120,
+        120,
+        120
+      ],
+      "scaleNeedsSceneReview": false,
+      "productionApproved": false,
+      "suggestedScale": 0.9717
+    },
+    {
+      "number": 6,
+      "id": "mama-bear-waving",
+      "character": "mama-bear",
+      "action": "waving",
+      "medianAlphaHeight": 338.5,
+      "anchorPx": [
+        192,
+        365
+      ],
+      "frameBounds": [
+        [
+          88,
+          25,
+          294,
+          365
+        ],
+        [
+          85,
+          24,
+          299,
+          364
+        ],
+        [
+          84,
+          25,
+          300,
+          364
+        ],
+        [
+          84,
+          26,
+          300,
+          364
+        ],
+        [
+          84,
+          26,
+          301,
+          364
+        ],
+        [
+          83,
+          25,
+          301,
+          365
+        ],
+        [
+          84,
+          26,
+          301,
+          364
+        ],
+        [
+          89,
+          26,
+          297,
+          364
+        ]
+      ],
+      "frameDurationsMs": [
+        120,
+        120,
+        120,
+        120,
+        120,
+        120,
+        120,
+        120
+      ],
+      "scaleNeedsSceneReview": false,
+      "productionApproved": false,
+      "suggestedScale": 1.034
+    },
+    {
+      "number": 7,
+      "id": "baby-bear-waving",
+      "character": "baby-bear",
+      "action": "waving",
+      "medianAlphaHeight": 339.0,
+      "anchorPx": [
+        192,
+        365
+      ],
+      "frameBounds": [
+        [
+          95,
+          24,
+          288,
+          364
+        ],
+        [
+          89,
+          26,
+          295,
+          365
+        ],
+        [
+          87,
+          25,
+          296,
+          364
+        ],
+        [
+          85,
+          25,
+          299,
+          364
+        ],
+        [
+          86,
+          24,
+          299,
+          364
+        ],
+        [
+          88,
+          26,
+          297,
+          364
+        ],
+        [
+          89,
+          26,
+          295,
+          365
+        ],
+        [
+          97,
+          26,
+          291,
+          364
+        ]
+      ],
+      "frameDurationsMs": [
+        120,
+        120,
+        120,
+        120,
+        120,
+        120,
+        120,
+        120
+      ],
+      "scaleNeedsSceneReview": false,
+      "productionApproved": false,
+      "suggestedScale": 0.9631
+    },
+    {
+      "number": 8,
+      "id": "goldilocks-waving",
+      "character": "goldilocks",
+      "action": "waving",
+      "medianAlphaHeight": 340.0,
+      "anchorPx": [
+        192,
+        366
+      ],
+      "frameBounds": [
+        [
+          99,
+          24,
+          285,
+          364
+        ],
+        [
+          95,
+          24,
+          289,
+          364
+        ],
+        [
+          95,
+          24,
+          289,
+          364
+        ],
+        [
+          95,
+          24,
+          289,
+          364
+        ],
+        [
+          93,
+          24,
+          290,
+          364
+        ],
+        [
+          95,
+          24,
+          289,
+          364
+        ],
+        [
+          95,
+          24,
+          289,
+          364
+        ],
+        [
+          99,
+          24,
+          286,
+          364
+        ]
+      ],
+      "frameDurationsMs": [
+        180,
+        130,
+        130,
+        150,
+        150,
+        130,
+        130,
+        180
+      ],
+      "scaleNeedsSceneReview": false,
+      "productionApproved": false,
+      "suggestedScale": 0.9314,
+      "runtimeOverride": "static/goldilocks.png",
+      "candidateMetricsOnly": true
+    },
+    {
+      "number": 9,
+      "id": "papa-bear-blinking",
+      "character": "papa-bear",
+      "action": "blinking",
+      "medianAlphaHeight": 343.0,
+      "anchorPx": [
+        192,
+        364
+      ],
+      "frameBounds": [
+        [
+          97,
+          21,
+          287,
+          364
+        ],
+        [
+          99,
+          21,
+          285,
+          364
+        ],
+        [
+          99,
+          20,
+          285,
+          364
+        ],
+        [
+          99,
+          20,
+          285,
+          364
+        ],
+        [
+          99,
+          21,
+          285,
+          364
+        ],
+        [
+          99,
+          21,
+          285,
+          364
+        ],
+        [
+          99,
+          21,
+          284,
+          364
+        ],
+        [
+          102,
+          21,
+          281,
+          364
+        ]
+      ],
+      "frameDurationsMs": [
+        1200,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        1200
+      ],
+      "scaleNeedsSceneReview": false,
+      "productionApproved": false,
+      "suggestedScale": 0.9504
+    },
+    {
+      "number": 10,
+      "id": "mama-bear-blinking",
+      "character": "mama-bear",
+      "action": "blinking",
+      "medianAlphaHeight": 344.0,
+      "anchorPx": [
+        192,
+        364
+      ],
+      "frameBounds": [
+        [
+          102,
+          20,
+          281,
+          364
+        ],
+        [
+          102,
+          20,
+          281,
+          364
+        ],
+        [
+          102,
+          20,
+          281,
+          364
+        ],
+        [
+          102,
+          20,
+          281,
+          364
+        ],
+        [
+          102,
+          20,
+          281,
+          364
+        ],
+        [
+          102,
+          20,
+          281,
+          364
+        ],
+        [
+          102,
+          20,
+          282,
+          364
+        ],
+        [
+          107,
+          20,
+          277,
+          364
+        ]
+      ],
+      "frameDurationsMs": [
+        1200,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        1200
+      ],
+      "scaleNeedsSceneReview": false,
+      "productionApproved": false,
+      "suggestedScale": 1.0174
+    },
+    {
+      "number": 11,
+      "id": "baby-bear-blinking",
+      "character": "baby-bear",
+      "action": "blinking",
+      "medianAlphaHeight": 344.0,
+      "anchorPx": [
+        192,
+        365
+      ],
+      "frameBounds": [
+        [
+          77,
+          20,
+          307,
+          364
+        ],
+        [
+          77,
+          20,
+          306,
+          364
+        ],
+        [
+          77,
+          21,
+          306,
+          365
+        ],
+        [
+          78,
+          21,
+          306,
+          365
+        ],
+        [
+          78,
+          21,
+          306,
+          365
+        ],
+        [
+          78,
+          20,
+          306,
+          364
+        ],
+        [
+          77,
+          20,
+          306,
+          364
+        ],
+        [
+          77,
+          20,
+          306,
+          364
+        ]
+      ],
+      "frameDurationsMs": [
+        1200,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        1200
+      ],
+      "scaleNeedsSceneReview": false,
+      "productionApproved": false,
+      "suggestedScale": 0.9491
+    },
+    {
+      "number": 12,
+      "id": "goldilocks-blinking",
+      "character": "goldilocks",
+      "action": "blinking",
+      "medianAlphaHeight": 343.0,
+      "anchorPx": [
+        192,
+        364
+      ],
+      "frameBounds": [
+        [
+          96,
+          20,
+          287,
+          364
+        ],
+        [
+          96,
+          21,
+          287,
+          364
+        ],
+        [
+          97,
+          20,
+          287,
+          364
+        ],
+        [
+          97,
+          21,
+          287,
+          364
+        ],
+        [
+          96,
+          21,
+          287,
+          364
+        ],
+        [
+          97,
+          21,
+          287,
+          364
+        ],
+        [
+          97,
+          21,
+          287,
+          364
+        ],
+        [
+          96,
+          21,
+          287,
+          364
+        ]
+      ],
+      "frameDurationsMs": [
+        1200,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        1200
+      ],
+      "scaleNeedsSceneReview": false,
+      "productionApproved": false,
+      "suggestedScale": 0.9504
+    },
+    {
+      "number": 13,
+      "id": "papa-bear-happy",
+      "character": "papa-bear",
+      "action": "happy",
+      "medianAlphaHeight": 260.0,
+      "anchorPx": [
+        192,
+        364
+      ],
+      "frameBounds": [
+        [
+          119,
+          104,
+          264,
+          364
+        ],
+        [
+          122,
+          104,
+          262,
+          364
+        ],
+        [
+          122,
+          64,
+          261,
+          344
+        ],
+        [
+          122,
+          28,
+          262,
+          364
+        ],
+        [
+          122,
+          104,
+          261,
+          364
+        ],
+        [
+          122,
+          63,
+          262,
+          322
+        ],
+        [
+          122,
+          104,
+          261,
+          364
+        ],
+        [
+          124,
+          104,
+          259,
+          364
+        ]
+      ],
+      "frameDurationsMs": [
+        140,
+        140,
+        140,
+        140,
+        140,
+        140,
+        140,
+        140
+      ],
+      "scaleNeedsSceneReview": true,
+      "productionApproved": false,
+      "suggestedScale": null
+    },
+    {
+      "number": 14,
+      "id": "mama-bear-happy",
+      "character": "mama-bear",
+      "action": "happy",
+      "medianAlphaHeight": 246.5,
+      "anchorPx": [
+        192,
+        364
+      ],
+      "frameBounds": [
+        [
+          130,
+          55,
+          261,
+          300
+        ],
+        [
+          127,
+          117,
+          258,
+          364
+        ],
+        [
+          125,
+          118,
+          259,
+          364
+        ],
+        [
+          124,
+          117,
+          259,
+          364
+        ],
+        [
+          125,
+          97,
+          258,
+          344
+        ],
+        [
+          126,
+          117,
+          258,
+          364
+        ],
+        [
+          126,
+          78,
+          257,
+          324
+        ],
+        [
+          125,
+          118,
+          258,
+          364
+        ]
+      ],
+      "frameDurationsMs": [
+        140,
+        140,
+        140,
+        140,
+        140,
+        140,
+        140,
+        140
+      ],
+      "scaleNeedsSceneReview": true,
+      "productionApproved": false,
+      "suggestedScale": null
+    },
+    {
+      "number": 15,
+      "id": "baby-bear-happy",
+      "character": "baby-bear",
+      "action": "happy",
+      "medianAlphaHeight": 270.0,
+      "anchorPx": [
+        192,
+        364
+      ],
+      "frameBounds": [
+        [
+          115,
+          93,
+          268,
+          364
+        ],
+        [
+          115,
+          25,
+          268,
+          364
+        ],
+        [
+          115,
+          94,
+          268,
+          364
+        ],
+        [
+          115,
+          95,
+          268,
+          364
+        ],
+        [
+          114,
+          94,
+          270,
+          364
+        ],
+        [
+          115,
+          95,
+          269,
+          364
+        ],
+        [
+          117,
+          24,
+          266,
+          364
+        ],
+        [
+          115,
+          97,
+          268,
+          364
+        ]
+      ],
+      "frameDurationsMs": [
+        140,
+        140,
+        140,
+        140,
+        140,
+        140,
+        140,
+        140
+      ],
+      "scaleNeedsSceneReview": true,
+      "productionApproved": false,
+      "suggestedScale": null
+    },
+    {
+      "number": 16,
+      "id": "goldilocks-happy",
+      "character": "goldilocks",
+      "action": "happy",
+      "medianAlphaHeight": 267.5,
+      "anchorPx": [
+        192,
+        364
+      ],
+      "frameBounds": [
+        [
+          115,
+          96,
+          268,
+          364
+        ],
+        [
+          115,
+          95,
+          268,
+          364
+        ],
+        [
+          115,
+          24,
+          268,
+          364
+        ],
+        [
+          115,
+          97,
+          268,
+          364
+        ],
+        [
+          115,
+          97,
+          268,
+          364
+        ],
+        [
+          115,
+          96,
+          268,
+          363
+        ],
+        [
+          115,
+          97,
+          268,
+          364
+        ],
+        [
+          115,
+          95,
+          268,
+          364
+        ]
+      ],
+      "frameDurationsMs": [
+        140,
+        140,
+        140,
+        140,
+        140,
+        140,
+        140,
+        140
+      ],
+      "scaleNeedsSceneReview": true,
+      "productionApproved": false,
+      "suggestedScale": null
+    },
+    {
+      "number": 17,
+      "id": "papa-bear-surprised",
+      "character": "papa-bear",
+      "action": "surprised",
+      "medianAlphaHeight": 326.0,
+      "anchorPx": [
+        192,
+        364
+      ],
+      "frameBounds": [
+        [
+          107,
+          37,
+          277,
+          364
+        ],
+        [
+          95,
+          40,
+          289,
+          364
+        ],
+        [
+          116,
+          37,
+          289,
+          364
+        ],
+        [
+          105,
+          24,
+          288,
+          364
+        ],
+        [
+          106,
+          38,
+          277,
+          364
+        ],
+        [
+          105,
+          41,
+          279,
+          364
+        ],
+        [
+          105,
+          39,
+          279,
+          364
+        ],
+        [
+          103,
+          38,
+          281,
+          364
+        ]
+      ],
+      "frameDurationsMs": [
+        200,
+        140,
+        140,
+        200,
+        200,
+        140,
+        140,
+        400
+      ],
+      "scaleNeedsSceneReview": false,
+      "productionApproved": false,
+      "suggestedScale": 1.0
+    },
+    {
+      "number": 18,
+      "id": "mama-bear-surprised",
+      "character": "mama-bear",
+      "action": "surprised",
+      "medianAlphaHeight": 335.0,
+      "anchorPx": [
+        192,
+        364
+      ],
+      "frameBounds": [
+        [
+          105,
+          29,
+          278,
+          364
+        ],
+        [
+          99,
+          29,
+          285,
+          364
+        ],
+        [
+          99,
+          29,
+          285,
+          364
+        ],
+        [
+          99,
+          24,
+          285,
+          364
+        ],
+        [
+          99,
+          29,
+          285,
+          364
+        ],
+        [
+          102,
+          29,
+          285,
+          364
+        ],
+        [
+          99,
+          29,
+          285,
+          364
+        ],
+        [
+          99,
+          29,
+          285,
+          364
+        ]
+      ],
+      "frameDurationsMs": [
+        200,
+        140,
+        140,
+        200,
+        200,
+        140,
+        140,
+        400
+      ],
+      "scaleNeedsSceneReview": false,
+      "productionApproved": false,
+      "suggestedScale": 1.0448
+    },
+    {
+      "number": 19,
+      "id": "baby-bear-surprised",
+      "character": "baby-bear",
+      "action": "surprised",
+      "medianAlphaHeight": 339.0,
+      "anchorPx": [
+        192,
+        364
+      ],
+      "frameBounds": [
+        [
+          98,
+          24,
+          285,
+          364
+        ],
+        [
+          95,
+          25,
+          289,
+          364
+        ],
+        [
+          95,
+          25,
+          289,
+          364
+        ],
+        [
+          94,
+          25,
+          289,
+          364
+        ],
+        [
+          94,
+          25,
+          289,
+          364
+        ],
+        [
+          95,
+          25,
+          289,
+          364
+        ],
+        [
+          95,
+          24,
+          289,
+          364
+        ],
+        [
+          94,
+          24,
+          289,
+          364
+        ]
+      ],
+      "frameDurationsMs": [
+        200,
+        140,
+        140,
+        200,
+        200,
+        140,
+        140,
+        400
+      ],
+      "scaleNeedsSceneReview": false,
+      "productionApproved": false,
+      "suggestedScale": 0.9631
+    },
+    {
+      "number": 20,
+      "id": "goldilocks-surprised",
+      "character": "goldilocks",
+      "action": "surprised",
+      "medianAlphaHeight": 339.0,
+      "anchorPx": [
+        192,
+        364
+      ],
+      "frameBounds": [
+        [
+          94,
+          25,
+          289,
+          364
+        ],
+        [
+          95,
+          25,
+          288,
+          364
+        ],
+        [
+          95,
+          24,
+          288,
+          364
+        ],
+        [
+          95,
+          25,
+          288,
+          364
+        ],
+        [
+          95,
+          25,
+          289,
+          364
+        ],
+        [
+          95,
+          25,
+          288,
+          364
+        ],
+        [
+          95,
+          25,
+          288,
+          364
+        ],
+        [
+          95,
+          24,
+          289,
+          364
+        ]
+      ],
+      "frameDurationsMs": [
+        200,
+        140,
+        140,
+        200,
+        200,
+        140,
+        140,
+        400
+      ],
+      "scaleNeedsSceneReview": false,
+      "productionApproved": false,
+      "suggestedScale": 0.9617
+    },
+    {
+      "number": 21,
+      "id": "papa-bear-eating",
+      "character": "papa-bear",
+      "action": "eating",
+      "medianAlphaHeight": 344.0,
+      "anchorPx": [
+        192,
+        366
+      ],
+      "frameBounds": [
+        [
+          101,
+          22,
+          283,
+          366
+        ],
+        [
+          100,
+          23,
+          283,
+          366
+        ],
+        [
+          96,
+          22,
+          283,
+          366
+        ],
+        [
+          87,
+          22,
+          284,
+          366
+        ],
+        [
+          100,
+          22,
+          283,
+          366
+        ],
+        [
+          100,
+          23,
+          283,
+          366
+        ],
+        [
+          101,
+          22,
+          283,
+          366
+        ],
+        [
+          89,
+          22,
+          279,
+          366
+        ]
+      ],
+      "frameDurationsMs": [
+        250,
+        180,
+        180,
+        250,
+        300,
+        220,
+        180,
+        250
+      ],
+      "scaleNeedsSceneReview": false,
+      "productionApproved": false,
+      "suggestedScale": 0.9477
+    },
+    {
+      "number": 22,
+      "id": "mama-bear-eating",
+      "character": "mama-bear",
+      "action": "eating",
+      "medianAlphaHeight": 360.0,
+      "anchorPx": [
+        192,
+        372
+      ],
+      "frameBounds": [
+        [
+          72,
+          12,
+          311,
+          372
+        ],
+        [
+          74,
+          12,
+          309,
+          372
+        ],
+        [
+          74,
+          12,
+          310,
+          372
+        ],
+        [
+          75,
+          12,
+          309,
+          372
+        ],
+        [
+          74,
+          12,
+          310,
+          372
+        ],
+        [
+          73,
+          12,
+          310,
+          372
+        ],
+        [
+          72,
+          12,
+          311,
+          372
+        ],
+        [
+          74,
+          12,
+          309,
+          372
+        ]
+      ],
+      "frameDurationsMs": [
+        220,
+        220,
+        220,
+        250,
+        450,
+        220,
+        350,
+        250
+      ],
+      "scaleNeedsSceneReview": false,
+      "productionApproved": false,
+      "suggestedScale": 0.9722
+    },
+    {
+      "number": 23,
+      "id": "baby-bear-eating",
+      "character": "baby-bear",
+      "action": "eating",
+      "medianAlphaHeight": 346.5,
+      "anchorPx": [
+        192,
+        368
+      ],
+      "frameBounds": [
+        [
+          84,
+          21,
+          299,
+          368
+        ],
+        [
+          92,
+          18,
+          292,
+          368
+        ],
+        [
+          87,
+          23,
+          296,
+          368
+        ],
+        [
+          86,
+          24,
+          297,
+          368
+        ],
+        [
+          90,
+          22,
+          294,
+          368
+        ],
+        [
+          87,
+          22,
+          296,
+          368
+        ],
+        [
+          82,
+          21,
+          302,
+          368
+        ],
+        [
+          84,
+          21,
+          299,
+          368
+        ]
+      ],
+      "frameDurationsMs": [
+        300,
+        250,
+        250,
+        250,
+        350,
+        250,
+        400,
+        200
+      ],
+      "scaleNeedsSceneReview": false,
+      "productionApproved": false,
+      "suggestedScale": 0.9423
+    },
+    {
+      "number": 24,
+      "id": "goldilocks-eating",
+      "character": "goldilocks",
+      "action": "eating",
+      "medianAlphaHeight": 344.0,
+      "anchorPx": [
+        192,
+        366
+      ],
+      "frameBounds": [
+        [
+          96,
+          22,
+          287,
+          366
+        ],
+        [
+          97,
+          23,
+          286,
+          366
+        ],
+        [
+          93,
+          23,
+          286,
+          366
+        ],
+        [
+          97,
+          22,
+          287,
+          366
+        ],
+        [
+          97,
+          22,
+          286,
+          366
+        ],
+        [
+          94,
+          22,
+          287,
+          366
+        ],
+        [
+          93,
+          23,
+          286,
+          366
+        ],
+        [
+          98,
+          22,
+          285,
+          366
+        ]
+      ],
+      "frameDurationsMs": [
+        250,
+        180,
+        180,
+        250,
+        300,
+        220,
+        180,
+        250
+      ],
+      "scaleNeedsSceneReview": false,
+      "productionApproved": false,
+      "suggestedScale": 0.9477
+    },
+    {
+      "number": 25,
+      "id": "baby-bear-jump",
+      "character": "baby-bear",
+      "action": "jump",
+      "medianAlphaHeight": 302.5,
+      "anchorPx": [
+        192,
+        360
+      ],
+      "frameBounds": [
+        [
+          107,
+          30,
+          277,
+          360
+        ],
+        [
+          107,
+          48,
+          276,
+          360
+        ],
+        [
+          108,
+          64,
+          276,
+          360
+        ],
+        [
+          108,
+          19,
+          275,
+          324
+        ],
+        [
+          105,
+          2,
+          279,
+          282
+        ],
+        [
+          106,
+          22,
+          278,
+          321
+        ],
+        [
+          109,
+          60,
+          275,
+          360
+        ],
+        [
+          97,
+          32,
+          286,
+          360
+        ]
+      ],
+      "frameDurationsMs": [
+        120,
+        120,
+        100,
+        100,
+        130,
+        100,
+        120,
+        200
+      ],
+      "scaleNeedsSceneReview": true,
+      "productionApproved": false,
+      "suggestedScale": null
+    },
+    {
+      "number": 26,
+      "id": "baby-bear-sad",
+      "character": "baby-bear",
+      "action": "sad",
+      "medianAlphaHeight": 327.0,
+      "anchorPx": [
+        192,
+        360
+      ],
+      "frameBounds": [
+        [
+          105,
+          30,
+          279,
+          360
+        ],
+        [
+          106,
+          31,
+          277,
+          360
+        ],
+        [
+          107,
+          31,
+          276,
+          360
+        ],
+        [
+          98,
+          34,
+          285,
+          360
+        ],
+        [
+          107,
+          38,
+          276,
+          360
+        ],
+        [
+          98,
+          36,
+          286,
+          360
+        ],
+        [
+          107,
+          35,
+          276,
+          360
+        ],
+        [
+          99,
+          32,
+          284,
+          360
+        ]
+      ],
+      "frameDurationsMs": [
+        150,
+        150,
+        150,
+        150,
+        150,
+        150,
+        150,
+        400
+      ],
+      "scaleNeedsSceneReview": false,
+      "productionApproved": false,
+      "suggestedScale": 0.9985
+    },
+    {
+      "number": 27,
+      "id": "goldilocks-sitting",
+      "character": "goldilocks",
+      "action": "sitting",
+      "medianAlphaHeight": 293.5,
+      "anchorPx": [
+        192,
+        360
+      ],
+      "frameBounds": [
+        [
+          99,
+          30,
+          284,
+          360
+        ],
+        [
+          102,
+          40,
+          281,
+          360
+        ],
+        [
+          97,
+          63,
+          286,
+          360
+        ],
+        [
+          98,
+          73,
+          285,
+          360
+        ],
+        [
+          102,
+          72,
+          282,
+          360
+        ],
+        [
+          98,
+          68,
+          285,
+          360
+        ],
+        [
+          101,
+          67,
+          282,
+          360
+        ],
+        [
+          98,
+          66,
+          285,
+          360
+        ]
+      ],
+      "frameDurationsMs": [
+        180,
+        150,
+        150,
+        180,
+        200,
+        220,
+        250,
+        650
+      ],
+      "scaleNeedsSceneReview": true,
+      "productionApproved": false,
+      "suggestedScale": null
+    },
+    {
+      "number": 28,
+      "id": "goldilocks-sleeping",
+      "character": "goldilocks",
+      "action": "sleeping",
+      "medianAlphaHeight": 329.0,
+      "anchorPx": [
+        192,
+        360
+      ],
+      "frameBounds": [
+        [
+          32,
+          30,
+          351,
+          360
+        ],
+        [
+          33,
+          31,
+          350,
+          360
+        ],
+        [
+          33,
+          30,
+          351,
+          360
+        ],
+        [
+          34,
+          32,
+          350,
+          360
+        ],
+        [
+          33,
+          31,
+          351,
+          360
+        ],
+        [
+          33,
+          31,
+          350,
+          360
+        ],
+        [
+          33,
+          31,
+          350,
+          360
+        ],
+        [
+          34,
+          33,
+          350,
+          360
+        ]
+      ],
+      "frameDurationsMs": [
+        180,
+        180,
+        180,
+        180,
+        180,
+        180,
+        180,
+        600
+      ],
+      "scaleNeedsSceneReview": true,
+      "productionApproved": false,
+      "suggestedScale": null
+    },
+    {
+      "number": 29,
+      "id": "goldilocks-waking",
+      "character": "goldilocks",
+      "action": "waking",
+      "medianAlphaHeight": 273.0,
+      "anchorPx": [
+        192,
+        360
+      ],
+      "frameBounds": [
+        [
+          28,
+          109,
+          356,
+          360
+        ],
+        [
+          29,
+          108,
+          355,
+          360
+        ],
+        [
+          28,
+          106,
+          356,
+          360
+        ],
+        [
+          27,
+          102,
+          356,
+          360
+        ],
+        [
+          33,
+          72,
+          351,
+          360
+        ],
+        [
+          41,
+          56,
+          343,
+          360
+        ],
+        [
+          59,
+          42,
+          324,
+          360
+        ],
+        [
+          63,
+          30,
+          313,
+          360
+        ]
+      ],
+      "frameDurationsMs": [
+        160,
+        160,
+        160,
+        160,
+        160,
+        160,
+        160,
+        400
+      ],
+      "scaleNeedsSceneReview": true,
+      "productionApproved": false,
+      "suggestedScale": null
+    },
+    {
+      "number": 30,
+      "id": "goldilocks-apologizing",
+      "character": "goldilocks",
+      "action": "apologizing",
+      "medianAlphaHeight": 326.5,
+      "anchorPx": [
+        192,
+        360
+      ],
+      "frameBounds": [
+        [
+          80,
+          32,
+          303,
+          360
+        ],
+        [
+          70,
+          31,
+          295,
+          360
+        ],
+        [
+          81,
+          35,
+          302,
+          360
+        ],
+        [
+          68,
+          51,
+          288,
+          360
+        ],
+        [
+          91,
+          63,
+          317,
+          360
+        ],
+        [
+          80,
+          35,
+          304,
+          360
+        ],
+        [
+          78,
+          32,
+          306,
+          360
+        ],
+        [
+          65,
+          30,
+          294,
+          360
+        ]
+      ],
+      "frameDurationsMs": [
+        160,
+        160,
+        160,
+        160,
+        160,
+        160,
+        160,
+        400
+      ],
+      "scaleNeedsSceneReview": false,
+      "productionApproved": false,
+      "suggestedScale": 0.9985
+    },
+    {
+      "number": 31,
+      "id": "goldilocks-running",
+      "character": "goldilocks",
+      "action": "running",
+      "medianAlphaHeight": 334.0,
+      "anchorPx": [
+        192,
+        354
+      ],
+      "frameBounds": [
+        [
+          85,
+          19,
+          300,
+          353
+        ],
+        [
+          79,
+          19,
+          309,
+          347
+        ],
+        [
+          79,
+          19,
+          295,
+          354
+        ],
+        [
+          79,
+          19,
+          297,
+          353
+        ],
+        [
+          85,
+          19,
+          300,
+          353
+        ],
+        [
+          79,
+          19,
+          309,
+          347
+        ],
+        [
+          79,
+          19,
+          295,
+          354
+        ],
+        [
+          79,
+          19,
+          297,
+          353
+        ]
+      ],
+      "frameDurationsMs": [
+        110,
+        90,
+        110,
+        90,
+        110,
+        90,
+        110,
+        90
+      ],
+      "scaleNeedsSceneReview": true,
+      "productionApproved": false,
+      "suggestedScale": null,
+      "runtimeOverride": "goldilocks-walking",
+      "candidateMetricsOnly": true
+    },
+    {
+      "number": 32,
+      "id": "baby-bear-repair",
+      "character": "baby-bear",
+      "action": "repair",
+      "medianAlphaHeight": 357.0,
+      "anchorPx": [
+        192,
+        371
+      ],
+      "frameBounds": [
+        [
+          65,
+          14,
+          346,
+          371
+        ],
+        [
+          55,
+          15,
+          331,
+          371
+        ],
+        [
+          73,
+          14,
+          344,
+          371
+        ],
+        [
+          67,
+          14,
+          340,
+          371
+        ],
+        [
+          56,
+          14,
+          330,
+          371
+        ],
+        [
+          51,
+          15,
+          326,
+          371
+        ],
+        [
+          53,
+          14,
+          327,
+          371
+        ],
+        [
+          65,
+          14,
+          346,
+          371
+        ]
+      ],
+      "frameDurationsMs": [
+        180,
+        180,
+        180,
+        180,
+        180,
+        180,
+        180,
+        180
+      ],
+      "scaleNeedsSceneReview": true,
+      "productionApproved": false,
+      "suggestedScale": null
+    },
+    {
+      "number": 33,
+      "id": "goldilocks-repair",
+      "character": "goldilocks",
+      "action": "repair",
+      "medianAlphaHeight": 313.5,
+      "anchorPx": [
+        192,
+        366
+      ],
+      "frameBounds": [
+        [
+          47,
+          67,
+          337,
+          366
+        ],
+        [
+          48,
+          60,
+          335,
+          366
+        ],
+        [
+          49,
+          60,
+          335,
+          366
+        ],
+        [
+          48,
+          60,
+          335,
+          366
+        ],
+        [
+          48,
+          38,
+          336,
+          366
+        ],
+        [
+          48,
+          45,
+          336,
+          366
+        ],
+        [
+          44,
+          32,
+          339,
+          366
+        ],
+        [
+          45,
+          32,
+          338,
+          366
+        ]
+      ],
+      "frameDurationsMs": [
+        260,
+        180,
+        180,
+        220,
+        200,
+        240,
+        260,
+        650
+      ],
+      "scaleNeedsSceneReview": true,
+      "productionApproved": false,
+      "suggestedScale": null
+    }
+  ]
+}

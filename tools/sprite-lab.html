@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Play Stories · Sprite Lab (for grown-ups)</title>
+<link rel="icon" href="../assets/icons/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../css/sprites/sprite-player.css">
+<style>
+  :root {
+    --bg: #FFF8F0; --surface: #fff; --ink: #4A3F63; --ink-soft: #6E6488; --pink: #FFD6E0;
+    --lilac: #E6DEFF; --butter: #FFF1B8; --mint: #D6F2DC; --sky: #D9ECFF; --coral: #F29A86;
+    --tap: 44px;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font: 15px/1.45 system-ui, -apple-system, "PingFang SC", "Hiragino Sans GB", sans-serif;
+    padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  }
+  header { padding: 12px 16px; background: var(--pink); }
+  h1 { margin: 0; font-size: 20px; }
+  header p { margin: 4px 0 0; font-size: 13px; color: var(--ink-soft); }
+  .banner { margin: 8px 0 0; padding: 6px 10px; border-radius: 10px; background: var(--butter); font-size: 13px; font-weight: 600; }
+  #validation { margin: 6px 0 0; font: 12px/1.4 ui-monospace, Menlo, monospace; }
+  #validation.bad { color: #A0222E; }
+  main { display: grid; gap: 12px; padding: 12px 16px 32px; grid-template-columns: 1fr; }
+  @media (min-width: 860px), (orientation: landscape) and (min-width: 640px) {
+    main { grid-template-columns: minmax(300px, 1.1fr) minmax(320px, 1fr); align-items: start; }
+    .stage-col { position: sticky; top: 8px; }
+  }
+  .stage {
+    position: relative; width: 100%; aspect-ratio: 4 / 3; max-height: 62vh; border-radius: 18px; overflow: hidden;
+    box-shadow: 0 4px 0 rgba(74, 63, 99, .1); background: #fff;
+  }
+  @media (orientation: landscape) and (max-height: 500px) { .stage { max-height: 78vh; } }
+  .stage.bg-light { background: #FFFFFF; }
+  .stage.bg-cream { background: #FFF8F0; }
+  .stage.bg-dark { background: #1E1B2E; }
+  .stage.bg-black { background: #000; }
+  .stage.bg-checker {
+    background-color: #fff;
+    background-image: linear-gradient(45deg, #d9d4e6 25%, transparent 25%), linear-gradient(-45deg, #d9d4e6 25%, transparent 25%),
+      linear-gradient(45deg, transparent 75%, #d9d4e6 75%), linear-gradient(-45deg, transparent 75%, #d9d4e6 75%);
+    background-size: 20px 20px; background-position: 0 0, 0 10px, 10px -10px, -10px 0;
+  }
+  .stage.bg-scene { background: linear-gradient(#D9ECFF 0 70%, #CFEBC4 70% 100%); }
+  .stage.bg-magenta { background: #FF00C8; }
+  .stage-badges { position: absolute; left: 8px; top: 8px; display: flex; gap: 6px; flex-wrap: wrap; pointer-events: none; z-index: 1; }
+  .badge { padding: 2px 8px; border-radius: 999px; font: 700 12px/1.6 ui-monospace, Menlo, monospace; background: rgba(255,255,255,.9); color: var(--ink); }
+  .badge.warn { background: #FFE3A3; }
+  .badge.err { background: #FFC9CF; }
+  #review { margin: 8px 0 0; padding: 8px 10px; border-radius: 10px; background: #FFE3A3; font-size: 13px; font-weight: 600; }
+  #review[hidden] { display: none; }
+  .panel { display: grid; gap: 10px; }
+  main > * { min-width: 0; }
+  fieldset { min-inline-size: 0; min-width: 0; margin: 0; padding: 10px; border: 0; border-radius: 14px; background: var(--surface); box-shadow: 0 2px 0 rgba(74,63,99,.06); }
+  legend { padding: 0; font-weight: 700; font-size: 13px; color: var(--ink-soft); float: left; width: 100%; margin-bottom: 6px; }
+  .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; clear: both; }
+  .row + .row { margin-top: 8px; }
+  button, select, .toggle {
+    min-height: var(--tap); min-width: var(--tap); border-radius: 12px; border: 0; font: inherit; color: var(--ink);
+  }
+  button { padding: 0 14px; background: var(--lilac); font-weight: 700; cursor: pointer; touch-action: manipulation; }
+  button.primary { background: var(--mint); }
+  button:disabled { opacity: .45; cursor: default; }
+  button:focus-visible, select:focus-visible, input:focus-visible { outline: 3px solid #5B8DEF; outline-offset: 2px; }
+  select { padding: 0 10px; background: var(--sky); max-width: 100%; }
+  #action { flex: 1 1 220px; min-width: 0; width: 100%; text-overflow: ellipsis; }
+  .toggle { display: inline-flex; align-items: center; gap: 8px; padding: 0 12px; background: var(--bg); cursor: pointer; }
+  .toggle input { width: 22px; height: 22px; margin: 0; }
+  label.slider { display: inline-flex; align-items: center; gap: 8px; min-height: var(--tap); flex: 1 1 200px; }
+  label.slider input { flex: 1; min-height: var(--tap); }
+  dl { display: grid; grid-template-columns: max-content 1fr; gap: 2px 10px; margin: 0; font-size: 13px; clear: both; }
+  dt { color: var(--ink-soft); }
+  dd { margin: 0; font-family: ui-monospace, Menlo, monospace; word-break: break-word; }
+  .strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; clear: both; }
+  .strip button { position: relative; padding: 0; min-height: 0; aspect-ratio: 1; border-radius: 10px; background: #fff; overflow: hidden; border: 2px solid transparent; }
+  .strip button[aria-current="true"] { border-color: #FF4FA3; }
+  .strip canvas { width: 100%; height: 100%; display: block; }
+  .strip span { position: absolute; left: 4px; bottom: 2px; font: 700 11px ui-monospace, monospace; background: rgba(255,255,255,.85); border-radius: 6px; padding: 0 4px; }
+  /* frame thumbnails use the same background as the stage */
+  #strip.bg-cream button { background: #FFF8F0; }
+  #strip.bg-scene button { background: linear-gradient(#D9ECFF 0 70%, #CFEBC4 70% 100%); }
+  #strip.bg-dark button { background: #1E1B2E; }
+  #strip.bg-black button { background: #000; }
+  #strip.bg-magenta button { background: #FF00C8; }
+  #strip.bg-checker button {
+    background-color: #fff;
+    background-image: linear-gradient(45deg, #d9d4e6 25%, transparent 25%), linear-gradient(-45deg, #d9d4e6 25%, transparent 25%),
+      linear-gradient(45deg, transparent 75%, #d9d4e6 75%), linear-gradient(-45deg, transparent 75%, #d9d4e6 75%);
+    background-size: 12px 12px; background-position: 0 0, 0 6px, 6px -6px, -6px 0;
+  }
+  #log { margin: 0; max-height: 180px; overflow: auto; font: 12px/1.45 ui-monospace, Menlo, monospace; white-space: pre-wrap; clear: both; }
+  .help { font-size: 12px; color: var(--ink-soft); margin: 6px 0 0; clear: both; }
+  kbd { font: 11px ui-monospace, monospace; background: var(--bg); border-radius: 4px; padding: 0 4px; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Sprite Lab · 角色动画实验室</h1>
+  <p>For grown-ups checking the Three Little Bears character animations. Not linked from the app.</p>
+  <p class="banner">All pictures are candidates — productionApproved: false · 全部为候选素材，未批准上线</p>
+  <p id="validation" role="status">Loading registry…</p>
+</header>
+
+<main>
+  <section class="stage-col" aria-label="Preview">
+    <div id="stage" class="stage bg-light">
+      <div class="stage-badges" aria-hidden="true">
+        <span class="badge" id="b-id">—</span>
+        <span class="badge" id="b-frame">frame –/–</span>
+        <span class="badge" id="b-state">idle</span>
+      </div>
+    </div>
+    <p id="review" role="note" hidden></p>
+  </section>
+
+  <section class="panel" aria-label="Controls">
+    <fieldset>
+      <legend>Action · 动作</legend>
+      <div class="row">
+        <label class="sr-only" for="character">Character</label>
+        <select id="character">
+          <option value="">All characters (33)</option>
+          <option value="papa-bear">Papa Bear · 熊爸爸</option>
+          <option value="mama-bear">Mama Bear · 熊妈妈</option>
+          <option value="baby-bear">Baby Bear · 熊宝宝</option>
+          <option value="goldilocks">Goldilocks · 金发姑娘</option>
+        </select>
+        <label class="sr-only" for="action">Action</label>
+        <select id="action"></select>
+      </div>
+      <div class="row">
+        <button id="prev" aria-label="Previous action" title="Previous action (↑)">◀ Prev</button>
+        <button id="next" aria-label="Next action" title="Next action (↓)">Next ▶</button>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Playback · 播放</legend>
+      <div class="row">
+        <button id="play" class="primary" title="Play (Space)">▶ Play</button>
+        <button id="pause" title="Pause (Space)">⏸ Pause</button>
+        <button id="replay" title="Replay (R)">↻ Replay</button>
+        <button id="stop" title="Stop (S)">■ Stop</button>
+        <button id="back" aria-label="Previous frame" title="Previous frame (←)">⟨ Frame</button>
+        <button id="fwd" aria-label="Next frame" title="Next frame (→)">Frame ⟩</button>
+      </div>
+      <div class="row">
+        <label for="speed">Speed</label>
+        <select id="speed">
+          <option value="0.1">0.1×</option><option value="0.25">0.25×</option><option value="0.5">0.5×</option>
+          <option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2">2×</option>
+        </select>
+        <label for="motion">Reduce motion</label>
+        <select id="motion">
+          <option value="auto" selected>Device setting</option><option value="on">On (simulate)</option><option value="off">Off</option>
+        </select>
+      </div>
+      <p class="help">Keys: <kbd>Space</kbd> play/pause · <kbd>R</kbd> replay · <kbd>S</kbd> stop · <kbd>←</kbd>/<kbd>→</kbd> frame · <kbd>↑</kbd>/<kbd>↓</kbd> action · <kbd>O</kbd> overlay · <kbd>B</kbd> background</p>
+    </fieldset>
+
+    <fieldset>
+      <legend>View · 显示</legend>
+      <div class="row">
+        <label for="bg">Background</label>
+        <select id="bg">
+          <option value="light">Light (white)</option><option value="cream">Cream (app)</option><option value="scene">Scene (sky + grass)</option>
+          <option value="dark">Dark (bedtime)</option><option value="black">Black</option><option value="checker">Checker (alpha)</option>
+          <option value="magenta">Magenta (halo check)</option>
+        </select>
+      </div>
+      <div class="row">
+        <label class="toggle"><input type="checkbox" id="overlay"> Anchor overlay</label>
+        <label class="toggle"><input type="checkbox" id="scale" checked> Apply suggested scale</label>
+      </div>
+      <div class="row">
+        <label class="slider" for="size">Size <input type="range" id="size" min="40" max="300" step="5" value="90"> <output id="size-out">90%</output></label>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Frames · 帧（tap to inspect）</legend>
+      <div id="strip" class="strip bg-light" role="group" aria-label="All frames"></div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Diagnostics · 诊断</legend>
+      <dl id="diag"></dl>
+    </fieldset>
+
+    <fieldset>
+      <legend>Tests · 测试</legend>
+      <div class="row">
+        <label class="toggle"><input type="checkbox" id="miss-sprite"> Simulate missing sprite</label>
+        <label class="toggle"><input type="checkbox" id="miss-static"> Simulate missing static</label>
+      </div>
+      <div class="row">
+        <button id="t-rapid">Rapid switch ×50</button>
+        <button id="t-replay">Replay ×20</button>
+        <button id="t-all">Load all 33 (one by one)</button>
+      </div>
+      <p class="help">Hidden-tab test: start a walking action, switch to another tab or lock the screen for a few seconds, come back — the log shows "clock paused / resumed" and the frame continues without jumping.</p>
+    </fieldset>
+
+    <fieldset>
+      <legend>Event log · 事件</legend>
+      <div class="row"><button id="clear-log">Clear log</button></div>
+      <pre id="log" aria-live="off"></pre>
+    </fieldset>
+  </section>
+</main>
+
+<script type="module" src="./sprite-lab.js"></script>
+</body>
+</html>

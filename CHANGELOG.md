@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased — Phase 3.3 — Sprite player (isolated, not yet in any story)
+No app version change; the app, Three Little Pigs, `sw.js` and `data/offline.json` are unchanged.
+- **Sprite player** (`js/sprites/sprite-player.js`, `css/sprites/sprite-player.css`): plays one character action from a 4 × 2 sprite sheet on a canvas, with per-frame durations, loop / hold-last-frame, one completion callback per one-shot, play / pause / resume / replay / stop / destroy, static-picture fallback and an accessible error message. Pauses when the page is hidden or the player is offscreen, follows Reduce Motion, and keeps memory bounded (≈21 MB image cache, current + next action only).
+- **Sprite registry** (`js/sprites/sprite-registry.js`): reads `animations.json` + `anchor-config.json`, checks all 33 actions (31 sprite, 1 static, 1 alias), resolves the alias with cycle detection, and resolves files relative to `animations.json` (works locally and under `/Play-Stories/`).
+- **Three Little Bears candidate assets** (`assets/three-little-bears/`): 31 sprite sheets, 4 static pictures and 3 JSON files from Phase 3.2F, copied unchanged (SHA-256 verified). Previews and archives are not included. All `productionApproved: false`.
+- **Sprite Lab** (`tools/sprite-lab.html`): grown-up test page for all 33 actions — not linked from the app.
+- **Docs:** `docs/sprite-system.md`; decisions D74–D80.
+
 ## v0.9.2 — 2026-11-28 — Offline download only when a parent chooses it
 - **No automatic download** of pictures and voices (≈7.2 MB). Only the app itself (≈0.3 MB) is kept automatically, so it still opens without internet.
 - **Parents settings › Use without internet:**
