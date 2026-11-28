@@ -146,6 +146,10 @@ def main():
             err(f"manifest: {f['file']} approved without a reviewer")
         if f["status"] == "missing" and on_disk:
             warnings.append(f"manifest: {f['file']} exists but is marked missing (run tools/build_audio_manifest.py)")
+    import subprocess
+    r = subprocess.run([sys.executable, str(ROOT / "tools" / "build_offline.py"), "--check"], capture_output=True, text=True)
+    if r.returncode:
+        err((r.stdout + r.stderr).strip() or "offline list out of date")
     for w in warnings:
         print("warning:", w)
     for e in errors:

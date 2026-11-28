@@ -69,4 +69,7 @@
 | D65 | 2026-11-28 | Bedtime: calm animation profile only, no sound effects, no activities; dimmed pictures | Spec §8 | Adopted |
 | D66 | 2026-11-28 | Sleep timer finishes the current sentence, says good night, then dims (never cuts mid-word; iOS ignores volume fades) | Gentle ending | Adopted |
 | D67 | 2026-11-28 | "Listen only" may keep playing while the page is hidden; picture mode pauses in the background like the rest of the app | Audio-only bedtime is meant for a locked/dark screen | Superseded by D68 |
-| D68 | 2026-11-28 | Bedtime (both modes) keeps reading when the screen locks: silent keep-alive in gaps, auto-continue on unlock, lock-screen controls | Owner's iPhone test: locking showed "paused" | Adopted — re-test on iPhone |
+| D68 | 2026-11-28 | Bedtime (both modes) keeps reading when the screen locks: silent keep-alive in gaps, auto-continue on unlock, lock-screen controls | Owner's iPhone test: locking showed "paused" | Confirmed on iPhone by owner |
+| D69 | 2026-11-28 | Offline via a service worker; the whole story (7.2 MB) downloads automatically in the background after the first visit | Owner: works without internet; small enough to store fully | Adopted |
+| D70 | 2026-11-28 | Files cached by content fingerprint (`data/offline.json`), pages internet-first | Updates download only what changed; no stale app | Adopted |
+| D71 | 2026-11-28 | Service worker off on the local test server unless asked for | Development always sees fresh files | Adopted |

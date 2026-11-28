@@ -1,3 +1,20 @@
+# Test Report — v0.9.0 (2026-11-28) · Offline
+
+Headless Chrome with the service worker enabled. **Not tested on iPhone Safari / home-screen app yet.**
+
+| Check | Result |
+|---|---|
+| First visit stores all 302 files (7.2 MB) | ✅ ~1 s on the local server |
+| Parents shows "Ready: works without internet (7.2 MB on this device)" | ✅ |
+| Internet off: home, story page, Read to Me, Read & Play, games, Bedtime open | ✅ |
+| Internet off: all 11 pictures on page 6 load; narration MP3 plays (Range answered) | ✅ |
+| Internet off: Story Cinema plays; Bedtime plays its own recordings; refresh works | ✅ |
+| Internet off: no failed requests, no page errors | ✅ |
+| Update: one file changed → only that file downloaded again, old copy removed | ✅ |
+| v0.7 suite 19/19 · layouts OK · validate 0 errors | ✅ |
+
+---
+
 # Test Report — v0.8.1 (2026-11-28) · Bedtime with a locked screen
 - Chrome with the page hidden (simulated lock), picture mode: narration continued, silence filled the gaps, page 2 → page 3 turned by itself ✅
 - Sentence paused by the system, then the page shown again: playback continued by itself ✅

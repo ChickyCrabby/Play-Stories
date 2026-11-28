@@ -1,5 +1,15 @@
 # Changelog
 
+## v0.9.0 — 2026-11-28 — Works without internet (home-screen app)
+- **Offline:** a service worker (`sw.js`) stores the whole app and story on the device: page, code, data, all pictures, all playable narration (normal + bedtime) and sounds. That's 302 files, 7.2 MB.
+  - The app itself is stored when the service worker installs; pictures and voices download in the background.
+  - Read to Me, Read & Play, Story Cinema, mini-games and Bedtime all work with no internet.
+  - Audio "Range" requests get partial answers, as iPhone Safari needs.
+- **Updates by themselves:** every file is stored under a content fingerprint (`data/offline.json`, made by `tools/build_offline.py`). A new version is noticed automatically, only changed files are downloaded again, and old copies are removed. Pages are fetched internet-first, so updates arrive as soon as there is a connection.
+- **Parents settings › Use without internet:** status (downloading %, "Ready … 7.2 MB on this device", or what to do) and a "Check again" button. The app asks the browser to keep the stored files (persistent storage).
+- **Home-screen app:** `manifest.webmanifest` (name, colours, standalone), app icons (180 / 192 / 512 px and a maskable icon) from the Play Stories logo.
+- Tools: `bump_version.py` also rebuilds the offline list; the audio workflow rebuilds it after new recordings; `validate.py` fails if the offline list is out of date.
+
 ## v0.8.1 — 2026-11-28 — Bedtime keeps reading when the screen locks
 - Owner's iPhone test: after locking the screen, Bedtime showed "paused" and needed Play. Causes: picture mode paused on purpose in the background, and iOS can end a web page's audio in the silent gaps between sentences.
 - Bedtime (pictures **and** listen only) now keeps reading while the screen is locked:

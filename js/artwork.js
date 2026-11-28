@@ -3,7 +3,7 @@
 // learning games and covers refer to entries by path ("characters/pig-yellow/front",
 // "objects/brick-house", "covers/three-little-pigs") and are resolved here when a story loads,
 // so an outdated file can't be hard-coded in one screen and missed in another.
-import { ver } from "./version.js?v=0.8.1";
+import { ver } from "./version.js?v=0.9.0";
 
 let registry = null;
 export function loadArtwork(getJSON) {

@@ -31,7 +31,9 @@ def main(v):
     t = idx.read_text()
     t = re.sub(r'((?:href|src)="(?:css|js|assets/icons)/[\w\-./]+\.(?:css|js|svg|png))(?:\?v=[\w.\-]+)?"', rf'\1?v={v}"', t)
     idx.write_text(t)
-    print(f"version {v}: js/version.js, module imports, index.html updated")
+    import subprocess
+    subprocess.run([sys.executable, str(ROOT / "tools" / "build_offline.py")], check=True)
+    print(f"version {v}: js/version.js, module imports, index.html, offline list updated")
 
 
 if __name__ == "__main__":

@@ -4,15 +4,15 @@
 // • Optional subtitles: follow language, English, 中文, both, or off.
 // • Real full-screen where the browser allows it (iPad, Android, desktop); everywhere else a
 //   simulated full-screen layout (iPhone Safari). "Add to Home Screen" gives the cleanest view.
-import { T, t, esc, activeLangs, HTML_LANG, getMode } from "./i18n.js?v=0.8.1";
-import { getPrefs, setPref, setProgress } from "./storage.js?v=0.8.1";
-import { audio } from "./audio.js?v=0.8.1";
-import { sfx } from "./sfx.js?v=0.8.1";
-import { icons } from "./icons.js?v=0.8.1";
-import { getStory, langSwitcher, navigate } from "./app.js?v=0.8.1";
-import { notFoundView } from "./views.js?v=0.8.1";
-import { SceneAnimator, loadSVG, makeSVG } from "./animation.js?v=0.8.1";
-import { clipsFor, preloadPage, sceneText, pageImagesReady } from "./story-helpers.js?v=0.8.1";
+import { T, t, esc, activeLangs, HTML_LANG, getMode } from "./i18n.js?v=0.9.0";
+import { getPrefs, setPref, setProgress } from "./storage.js?v=0.9.0";
+import { audio } from "./audio.js?v=0.9.0";
+import { sfx } from "./sfx.js?v=0.9.0";
+import { icons } from "./icons.js?v=0.9.0";
+import { getStory, langSwitcher, navigate } from "./app.js?v=0.9.0";
+import { notFoundView } from "./views.js?v=0.9.0";
+import { SceneAnimator, loadSVG, makeSVG } from "./animation.js?v=0.9.0";
+import { clipsFor, preloadPage, sceneText, pageImagesReady } from "./story-helpers.js?v=0.9.0";
 
 const HIDE_AFTER_MS = 5000;          // controls fade after 5 s of playback without touches
 const TURN_DELAY_MS = 2800;          // time to look at the picture after the narration ends

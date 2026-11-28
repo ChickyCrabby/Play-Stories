@@ -1,11 +1,12 @@
 // Play Stories – Home (story library), Story detail, Parents, Coming-soon and Not-found screens.
-import { ver } from "./version.js?v=0.8.1";
-import { T, t, L, esc, activeLangs, getMode } from "./i18n.js?v=0.8.1";
-import { getPrefs, setPref, getProgress, resetProgress } from "./storage.js?v=0.8.1";
-import { audio } from "./audio.js?v=0.8.1";
-import { sfx } from "./sfx.js?v=0.8.1";
-import { icons } from "./icons.js?v=0.8.1";
-import { header, getLibrary, getStory, langSwitcher, APP_VERSION } from "./app.js?v=0.8.1";
+import { ver } from "./version.js?v=0.9.0";
+import { offlineStatus, onOfflineStatus, syncOffline } from "./offline.js?v=0.9.0";
+import { T, t, L, esc, activeLangs, getMode } from "./i18n.js?v=0.9.0";
+import { getPrefs, setPref, getProgress, resetProgress } from "./storage.js?v=0.9.0";
+import { audio } from "./audio.js?v=0.9.0";
+import { sfx } from "./sfx.js?v=0.9.0";
+import { icons } from "./icons.js?v=0.9.0";
+import { header, getLibrary, getStory, langSwitcher, APP_VERSION } from "./app.js?v=0.9.0";
 
 const metaLine = s => `${T("minutes", { n: s.durationMin }, { cls: "meta-part" })}`;
 
@@ -148,10 +149,28 @@ export async function parentsView(root) {
       <section class="setting"><button class="text-btn danger" data-reset>${confirmReset ? T("resetConfirm") : T("resetProgress")}</button>
         <p class="note" data-reset-msg aria-live="polite"></p></section>
       <section class="setting info"><h2>${T("privacyTitle")}</h2><p class="note">${T("privacyBody")}</p></section>
+      <section class="setting offline" data-offline>${offlineHTML()}</section>
       <section class="setting info"><h2>${T("laterTitle")}</h2><p class="note">${T("laterBody")}</p></section>
       <p class="note version">${T("version")} ${APP_VERSION}</p>
     </main>`;
   };
+
+  // Offline status (pictures + narration stored on this device)
+  const offlineHTML = () => {
+    const s = offlineStatus();
+    const mb = s.bytes ? (s.bytes / 1e6).toFixed(1) : "";
+    const pct = s.total ? Math.round((s.done / s.total) * 100) : 0;
+    const line = !s.supported ? T("offNotSupported")
+      : s.state === "ready" ? `✓ ${T("offReady", { mb })}`
+      : s.state === "working" ? `${T("offWorking")} ${pct}%`
+      : s.state === "partial" ? T("offPartial")
+      : s.state === "error" ? T("offError") : T("offOff");
+    return `<h2>${T("offTitle")}</h2><p class="note">${line}</p>
+      ${s.state === "working" ? `<div class="off-bar" aria-hidden="true"><span style="width:${pct}%"></span></div>` : ""}
+      ${s.supported && s.state !== "working" ? `<button class="text-btn" data-offline-sync>${icons.replay}${T("offCheck")}</button>` : ""}
+      <p class="note">${T("offHint")}</p>`;
+  };
+  const offOff = onOfflineStatus(() => { const el = root.querySelector("[data-offline]"); if (el) el.innerHTML = offlineHTML(); });
 
   renderGate();
 
@@ -168,6 +187,7 @@ export async function parentsView(root) {
   };
   const onClick = e => {
     if (!unlocked) return;
+    if (e.target.closest("[data-offline-sync]")) { syncOffline(); return; }
     const b = e.target.closest("[data-set]");
     if (b) {
       let v = b.dataset.val;
@@ -193,6 +213,7 @@ export async function parentsView(root) {
   return {
     unmount() {
       clearTimeout(timer);
+      offOff();
       root.removeEventListener("pointerdown", startHold);
       root.removeEventListener("pointerup", endHold);
       root.removeEventListener("pointerleave", endHold);
