@@ -80,3 +80,32 @@ Optional (smoother waving): `pig-blue-arm.png`, the same 1024 × 1280 canvas wit
 ## 5. Rights and terms
 - Check OpenAI's current terms for ownership and commercial use of generated images before public commercial release or App Store submission. Keep the chat history as a record.
 - Edge TTS narration uses Microsoft's online read-aloud voices. Its terms for commercial redistribution aren't clear. Review them (or switch to a licensed voice) before a commercial release.
+
+---
+
+## Round 2: images still needed (after page 4)
+
+Continue in the **same ChatGPT chat** (the character sheets must stay in that conversation). Ask for a **transparent background** on all character and object images. Save with these names:
+
+| # | File name | For page | What |
+|---|---|---|---|
+| 1 | pig-yellow-front-eyes-closed | 1 | EDIT the yellow pig front image: only close the eyes |
+| 2 | pig-green-front-eyes-closed | 1 | EDIT the green pig front image: only close the eyes |
+| 3 | pig-blue-front-eyes-closed | 1 | EDIT the blue pig front image: only close the eyes |
+| 4 | house-straw | 2, 5 | straw house, same style as the brick house |
+| 5 | straw-bundle | 2 | bundle of straw tied with a pink ribbon |
+| 6 | pig-yellow-straw | 2 | yellow pig holding some straw |
+| 7 | pig-yellow-straw-eyes-closed | 2 | EDIT #6: only close the eyes |
+| 8 | house-stick | 3, 5 | wooden stick house, same style |
+| 9 | sticks-pile | 3 | small neat pile of sticks |
+| 10 | pig-green-stick | 3 | green pig holding a stick |
+| 11 | pig-green-stick-eyes-closed | 3 | EDIT #10: only close the eyes |
+| 12 | background-path | 5 | same meadow with a winding path, no characters, no houses |
+| 13 | wolf-walk | 5 | wolf walking, side view facing right |
+| 14 | wolf-walk-eyes-closed | 5 | EDIT #13: only close the eyes |
+| 15 | wolf-front-eyes-closed | 6 | EDIT the wolf front pose: only close the eyes |
+| 16 | house-brick-window-pigs | 7 | EDIT the brick house: three happy pig faces in the window |
+| 17 | background-rainbow | 8 | EDIT the meadow background: add a soft pastel rainbow |
+| 18 | pig-yellow-wave / pig-green-wave / pig-blue-wave | 8 | each pig waving goodbye (3 images) |
+| 19 | wolf-wave-away | 8 | wolf walking away to the left, looking back and waving |
+| 20 | cover | Library | full scene: three pigs in front of the brick house (not transparent) |

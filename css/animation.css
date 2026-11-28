@@ -40,6 +40,11 @@
 @keyframes blinkOverlay { 0%, 94%, 97.5%, 100% { opacity: 0; } 94.5%, 97% { opacity: 1; } }
 .act-talk .c-talk { animation: talkOverlay .34s steps(1) 5 alternate; }
 @keyframes talkOverlay { 0% { opacity: 1; } 100% { opacity: 0; } }
+/* Painted characters without separate arms / mouths: express the same action with the whole body */
+.char.raster.act-wave .c-move { animation: hop 1.5s ease-in-out both; }
+.char.raster.act-talk .c-sway { animation: talkNod .45s ease-in-out 4 alternate; }
+.char.raster.act-nod .c-sway { animation: talkNod .5s ease-in-out 2 alternate; }
+@keyframes talkNod { from { transform: rotate(-1.6deg); } to { transform: rotate(1.6deg); } }
 @keyframes breathe { 0%, 100% { transform: scale(1, 1); } 50% { transform: scale(1.012, 1.025); } }
 @keyframes sway { 0%, 100% { transform: rotate(-1.1deg); } 50% { transform: rotate(1.1deg); } }
 @keyframes tilt { 0%, 30%, 100% { transform: rotate(0); } 45%, 60% { transform: rotate(-4deg); } 75% { transform: rotate(2deg); } }

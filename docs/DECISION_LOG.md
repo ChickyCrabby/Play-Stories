@@ -49,3 +49,7 @@
 | D45 | 2026-11-28 | Third-party terms: Edge TTS (Microsoft) and ChatGPT images (OpenAI) must be checked before commercial release or App Store | Owner instruction | Open |
 | D46 | 2026-11-28 | Voices chosen by owner after auditions: pigs Libby (EN) / Xiaoxiao +30 Hz (ZH); wolf Ryan (EN) / Yunxi (ZH); narrator Sonia / Xiaoxiao | Owner listening choice (resolves D39) | Agreed |
 | D47 | 2026-11-28 | All 170 spoken clips generated with Edge TTS as draft; approval requires listening review | Spec: review audio before release | Adopted |
+| D48 | 2026-11-28 | ChatGPT originals stored unchanged in `art-source/`; the app uses processed WebP layers | Permanent record + small fast files | Adopted |
+| D49 | 2026-11-28 | Blink overlay = only the eye area of the eyes-closed image, kept inside the outline | ChatGPT edits shift other pixels slightly; this keeps perfect alignment | Adopted |
+| D50 | 2026-11-28 | Painted characters: wave/talk/nod shown as gentle whole-body moves unless arm/mouth layers are supplied | Fewer images needed from ChatGPT | Proposed |
+| D51 | 2026-11-28 | Pages switch to painted art one at a time (`scene.enabled`); others keep the vector art meanwhile | Nothing breaks during the transition | Adopted |

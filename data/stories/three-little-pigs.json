@@ -138,7 +138,8 @@
   },
   "artwork": {
     "layered": true,
-    "note": "Inline SVG layers: data-id = animation target, data-tap = tap word, c-* body parts, env-* scenery, fx-* effects, .piece = building piece."
+    "note": "Inline SVG layers: data-id = animation target, data-tap = tap word, c-* body parts, env-* scenery, fx-* effects, .piece = building piece.",
+    "raster": "ChatGPT image generation (owner's ChatGPT Plus). Originals in art-source/, processed by tools/process_art.py."
   },
   "glossary": {
     "pig": {
@@ -218,10 +219,10 @@
     }
   },
   "items": {
-    "pig-yellow": "assets/images/three-little-pigs/items/pig-yellow.svg",
-    "pig-green": "assets/images/three-little-pigs/items/pig-green.svg",
-    "pig-blue": "assets/images/three-little-pigs/items/pig-blue.svg",
-    "wolf": "assets/images/three-little-pigs/items/wolf.svg",
+    "pig-yellow": "assets/images/three-little-pigs/items/pig-yellow.webp",
+    "pig-green": "assets/images/three-little-pigs/items/pig-green.webp",
+    "pig-blue": "assets/images/three-little-pigs/items/pig-blue.webp",
+    "wolf": "assets/images/three-little-pigs/items/wolf.webp",
     "straw-house": "assets/images/three-little-pigs/items/straw-house.svg",
     "stick-house": "assets/images/three-little-pigs/items/stick-house.svg",
     "brick-house": "assets/images/three-little-pigs/items/brick-house.svg",
@@ -830,8 +831,8 @@
       "id": "p04",
       "image": "assets/images/three-little-pigs/p04.svg",
       "alt": {
-        "en": "A pig in a blue cap carrying a brick next to a brick house.",
-        "zh": "戴蓝帽子的小猪拿着砖块，站在砖房子旁边。"
+        "en": "The pig in the blue cap smiles, holding a brick, next to a cosy brick house and a stack of bricks.",
+        "zh": "戴蓝帽子的小猪笑眯眯地拿着一块砖，旁边是一座温馨的砖房子和一堆砖块。"
       },
       "text": {
         "en": "The pig in the blue cap built a house of bricks. Brick by brick, slowly and carefully. “My brick house is nice and strong!”",
@@ -846,9 +847,9 @@
           },
           "pinyin": "zhuānkuài",
           "hotspot": {
-            "x": 87,
-            "y": 83,
-            "r": 10
+            "x": 89,
+            "y": 89,
+            "r": 9
           },
           "target": "bricks"
         },
@@ -860,9 +861,9 @@
           },
           "pinyin": "fángzi",
           "hotspot": {
-            "x": 59,
-            "y": 52,
-            "r": 13
+            "x": 70,
+            "y": 50,
+            "r": 15
           },
           "target": "brick-house"
         }
@@ -970,8 +971,8 @@
         }
       },
       "scene": {
-        "enabled": false,
-        "status": "awaiting ChatGPT artwork (docs/ILLUSTRATION_PROMPTS.md). Files go in assets/images/three-little-pigs/raster/p04/. Set enabled:true once uploaded and checked.",
+        "enabled": true,
+        "status": "ChatGPT artwork v1 (draft, owner review). Talk overlay and foreground not supplied yet.",
         "size": [
           800,
           600
@@ -989,47 +990,37 @@
             "type": "build",
             "id": "brick-house",
             "tap": "brick-house",
-            "src": "assets/images/three-little-pigs/raster/p04/house-brick.png",
-            "x": 315,
-            "y": 179,
-            "w": 310,
-            "h": 293,
-            "bands": 7
+            "src": "assets/images/three-little-pigs/raster/p04/house-brick.webp",
+            "x": 372,
+            "y": 122,
+            "w": 372,
+            "h": 345,
+            "bands": 8
           },
           {
             "type": "image",
             "id": "bricks",
             "tap": "bricks",
             "kind": "prop",
-            "src": "assets/images/three-little-pigs/raster/p04/bricks.png",
-            "x": 601,
-            "y": 440,
-            "w": 198,
-            "h": 132
+            "src": "assets/images/three-little-pigs/raster/p04/bricks.webp",
+            "x": 640,
+            "y": 500,
+            "w": 140,
+            "h": 75
           },
           {
             "type": "char",
             "id": "pig-blue",
             "tap": "pig",
             "kind": "pig",
-            "src": "assets/images/three-little-pigs/raster/p04/pig-blue.png",
-            "blink": "assets/images/three-little-pigs/raster/p04/pig-blue-blink.png",
-            "talk": "assets/images/three-little-pigs/raster/p04/pig-blue-talk.png",
+            "src": "assets/images/three-little-pigs/raster/p04/pig-blue.webp",
+            "blink": "assets/images/three-little-pigs/raster/p04/pig-blue-blink.webp",
             "feet": [
-              200,
-              553
+              170,
+              580
             ],
-            "w": 245,
-            "h": 306
-          },
-          {
-            "type": "image",
-            "src": "assets/images/three-little-pigs/raster/p04/foreground.png",
-            "x": 0,
-            "y": 0,
-            "w": 800,
-            "h": 600,
-            "front": true
+            "w": 214,
+            "h": 311
           }
         ]
       }

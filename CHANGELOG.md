@@ -1,5 +1,12 @@
 # Changelog
 
+## v0.5.0 — 2026-11-28 — First ChatGPT artwork (page 4)
+- **Page 4 now uses the owner's ChatGPT illustrations** as a layered scene: meadow background, brick house (built band by band in time with "built" / 盖), brick stack, and the pig in the blue cap (breathing, swaying, **blinking** with the eyes-closed version).
+- `tools/process_art.py`: keeps originals in `art-source/`, removes white backgrounds (including pale floor shadows), trims, makes face-only blink overlays that line up exactly, crops backgrounds to 4:3, writes compact WebP.
+- Game picture choices now use the new art for the three pigs and the wolf.
+- Painted characters without separate arms or mouths use whole-body versions of wave, talk and nod. Painted houses get sparkles for "shine".
+- Tests: feature 54/54, regression 13/13, layouts OK, MP3 sync on page 4 within 0.015 s.
+
 ## v0.4.1 — 2026-11-28 — Full Edge TTS narration (draft)
 - Character voices chosen by the owner: pigs **en-GB-LibbyNeural** (−4 %, +20 Hz) / **zh-CN-XiaoxiaoNeural** (−6 %, +30 Hz); wolf **en-GB-RyanNeural** (−12 %, −4 Hz) / **zh-CN-YunxiNeural** (−12 %, −4 Hz). Narrator stays Sonia / Xiaoxiao. The three pigs vary slightly in speed and pitch around the chosen settings.
 - GitHub Actions generated **all 170 spoken clips** (46 narration sentences, 42 words, 62 activity and game prompts, 16 encouragements, title and ending) with word timings; **all 36 word cues timed** in both languages.

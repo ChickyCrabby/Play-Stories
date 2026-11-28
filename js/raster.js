@@ -51,10 +51,14 @@ export function rasterSceneSVG(scene, label = "") {
         pieces += `<g class="piece" data-in="drop" style="--i:${i}"><g clip-path="url(#${id})">${img(l.src, l.x, l.y, l.w, l.h)}</g></g>`;
       }
       const shadow = `<ellipse cx="${num(l.x + l.w / 2)}" cy="${num(l.y + l.h - 6)}" rx="${num(l.w * 0.52)}" ry="${num(l.h * 0.05)}" fill="url(#softShadow)"/>`;
+      // Sparkles around the building for the "shine" action (hidden until used).
+      const star = (x, y, s) => `<path d="M${num(x)} ${num(y - s)} L${num(x + s * .3)} ${num(y - s * .3)} L${num(x + s)} ${num(y)} L${num(x + s * .3)} ${num(y + s * .3)} L${num(x)} ${num(y + s)} L${num(x - s * .3)} ${num(y + s * .3)} L${num(x - s)} ${num(y)} L${num(x - s * .3)} ${num(y - s * .3)}Z" fill="#FFE07A"/>`;
+      const spots = [[l.x - 8, l.y + l.h * .35], [l.x + l.w + 6, l.y + l.h * .5], [l.x + l.w * .3, l.y - 6], [l.x + l.w * .85, l.y + l.h * .1], [l.x + l.w * .55, l.y + l.h + 2]];
+      const sparkles = spots.map(([x, y], i) => `<g class="fx-sparkle" style="--i:${i}" opacity="0">${pv("c-pop", x, y, star(x, y, 11))}</g>`).join("");
       // Wrap so the house's own origin is its base centre (for squash/bounce reactions).
       const bx = l.x + l.w / 2, by = l.y + l.h;
       return `<g class="house raster"${attrs(l)} transform="translate(${num(bx)} ${num(by)})">${`<g transform="translate(${num(-bx)} ${num(-by)})">${shadow}</g>`}
-        <g class="c-move"><g transform="translate(${num(-bx)} ${num(-by)})">${pieces}</g></g></g>`;
+        <g class="c-move"><g transform="translate(${num(-bx)} ${num(-by)})">${pieces}</g></g><g transform="translate(${num(-bx)} ${num(-by)})">${sparkles}</g></g>`;
     }
     // Plain image layer (background, prop, scenery, foreground).
     const cls = l.class ? ` class="${esc(l.class)}"` : "";

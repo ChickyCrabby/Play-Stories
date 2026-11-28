@@ -1,3 +1,13 @@
+# Test Report — v0.5.0 (2026-11-28) · ChatGPT art on page 4
+
+- Page 4 painted scene renders on iPad and iPhone sizes; no missing files (no HTTP errors) ✅
+- Whole story with MP3s: page 4 build at +0.002 s (EN) / +0.006 s (中文) after the word; shine within 0.015 s ✅
+- Blink overlay: both eyes close, no rim around the head (visual check) ✅
+- Feature suite 54/54 · regression 13/13 · layouts at 5 sizes, no overflow ✅
+- **Not done:** real iPhone/iPad; the owner's review of the art in motion.
+
+---
+
 # Test Report — v0.4.1 (2026-11-28) · Full narration
 
 - GitHub Actions run *Generate audio (Edge TTS)*: 156 generated + 14 unchanged = 170 clips; 36 cue times set; validate 0 errors ✅

@@ -1,4 +1,4 @@
-# Asset Checklist — The Three Little Pigs (v0.4.1)
+# Asset Checklist — The Three Little Pigs (v0.5.0)
 
 Status key: ✅ done & reviewed · 🟡 draft (exists, needs your review) · ⬜ missing
 
@@ -39,7 +39,10 @@ Made by `tools/make_sfx.py` from simple waveforms, so there are no licensing iss
 
 ## C. Illustrations
 
-**ChatGPT artwork (target):** ⬜ not created yet. Prompts, sizes and names are in `docs/ILLUSTRATION_PROMPTS.md`. Page 4 is first (7 files in `assets/images/three-little-pigs/raster/p04/`).
+**ChatGPT artwork:** see `docs/ILLUSTRATION_PROMPTS.md` (Round 2 list).
+- ✅ received: meadow background, brick house, brick stack, pig in blue cap with brick (+ eyes closed), three pigs front, wolf sheet (front, 3/4, blowing)
+- 🟡 in use: **page 4** (painted scene enabled); game choices for pigs and wolf
+- ⬜ still needed: Round 2 list (blink versions, straw and stick houses and props, pigs holding straw/stick, wolf walking, path background, rainbow background, house with pigs in the window, waving pigs, cover)
 
 **Current vector art (fallback):** 🟡 draft v0.3 (layered SVG, original)
 
