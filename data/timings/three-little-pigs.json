@@ -1,0 +1,723 @@
+{
+  "note": "Edge TTS word boundaries (seconds). Generated - do not edit.",
+  "files": {
+    "assets/audio/en/three-little-pigs/page-04-s1.mp3": {
+      "hash": "2a69e8310e8b",
+      "voice": "en-GB-SoniaNeural",
+      "rate": "-10%",
+      "pitch": "+0Hz",
+      "text": "The pig in the blue cap built a house of bricks.",
+      "duration": 3.48,
+      "words": [
+        {
+          "text": "The",
+          "start": 0.147,
+          "end": 0.286,
+          "char": 0
+        },
+        {
+          "text": "pig",
+          "start": 0.3,
+          "end": 0.564,
+          "char": 4
+        },
+        {
+          "text": "in",
+          "start": 0.578,
+          "end": 0.703,
+          "char": 8
+        },
+        {
+          "text": "the",
+          "start": 0.717,
+          "end": 0.828,
+          "char": 11
+        },
+        {
+          "text": "blue",
+          "start": 0.842,
+          "end": 1.203,
+          "char": 15
+        },
+        {
+          "text": "cap",
+          "start": 1.217,
+          "end": 1.606,
+          "char": 20
+        },
+        {
+          "text": "built",
+          "start": 1.619,
+          "end": 1.883,
+          "char": 24
+        },
+        {
+          "text": "a",
+          "start": 1.897,
+          "end": 1.953,
+          "char": 30
+        },
+        {
+          "text": "house",
+          "start": 1.967,
+          "end": 2.286,
+          "char": 32
+        },
+        {
+          "text": "of",
+          "start": 2.3,
+          "end": 2.425,
+          "char": 38
+        },
+        {
+          "text": "bricks",
+          "start": 2.439,
+          "end": 3.064,
+          "char": 41
+        }
+      ]
+    },
+    "assets/audio/en/three-little-pigs/page-04-s2.mp3": {
+      "hash": "4f63d321b614",
+      "voice": "en-GB-SoniaNeural",
+      "rate": "-10%",
+      "pitch": "+0Hz",
+      "text": "Brick by brick, slowly and carefully.",
+      "duration": 3.38,
+      "words": [
+        {
+          "text": "Brick",
+          "start": 0.147,
+          "end": 0.439,
+          "char": 0
+        },
+        {
+          "text": "by",
+          "start": 0.453,
+          "end": 0.633,
+          "char": 6
+        },
+        {
+          "text": "brick",
+          "start": 0.647,
+          "end": 1.147,
+          "char": 9
+        },
+        {
+          "text": "slowly",
+          "start": 1.439,
+          "end": 2.064,
+          "char": 16
+        },
+        {
+          "text": "and",
+          "start": 2.078,
+          "end": 2.272,
+          "char": 23
+        },
+        {
+          "text": "carefully",
+          "start": 2.286,
+          "end": 2.981,
+          "char": 27
+        }
+      ]
+    },
+    "assets/audio/en/three-little-pigs/page-04-s3.mp3": {
+      "hash": "4b4a03feadd6",
+      "voice": "en-GB-SoniaNeural",
+      "rate": "-10%",
+      "pitch": "+12Hz",
+      "text": "“My brick house is nice and strong!”",
+      "duration": 2.88,
+      "words": [
+        {
+          "text": "My",
+          "start": 0.101,
+          "end": 0.365,
+          "char": 1
+        },
+        {
+          "text": "brick",
+          "start": 0.379,
+          "end": 0.699,
+          "char": 4
+        },
+        {
+          "text": "house",
+          "start": 0.713,
+          "end": 1.157,
+          "char": 10
+        },
+        {
+          "text": "is",
+          "start": 1.171,
+          "end": 1.365,
+          "char": 16
+        },
+        {
+          "text": "nice",
+          "start": 1.379,
+          "end": 1.796,
+          "char": 19
+        },
+        {
+          "text": "and",
+          "start": 1.81,
+          "end": 1.935,
+          "char": 24
+        },
+        {
+          "text": "strong",
+          "start": 1.949,
+          "end": 2.504,
+          "char": 28
+        }
+      ]
+    },
+    "assets/audio/en/vocab/bricks.mp3": {
+      "hash": "c26cd7a420e3",
+      "voice": "en-GB-SoniaNeural",
+      "rate": "-10%",
+      "pitch": "+0Hz",
+      "text": "bricks",
+      "duration": 1.87,
+      "words": [
+        {
+          "text": "bricks",
+          "start": 0.101,
+          "end": 0.824,
+          "char": 0
+        }
+      ]
+    },
+    "assets/audio/en/vocab/house.mp3": {
+      "hash": "0c3fa8e1e185",
+      "voice": "en-GB-SoniaNeural",
+      "rate": "-10%",
+      "pitch": "+0Hz",
+      "text": "house",
+      "duration": 1.87,
+      "words": [
+        {
+          "text": "house",
+          "start": 0.119,
+          "end": 0.731,
+          "char": 0
+        }
+      ]
+    },
+    "assets/audio/en/three-little-pigs/activity-04-prompt.mp3": {
+      "hash": "bbce3b55c5ab",
+      "voice": "en-GB-SoniaNeural",
+      "rate": "-10%",
+      "pitch": "+0Hz",
+      "text": "Tap the bricks to help build the house!",
+      "duration": 2.9,
+      "words": [
+        {
+          "text": "Tap",
+          "start": 0.103,
+          "end": 0.464,
+          "char": 0
+        },
+        {
+          "text": "the",
+          "start": 0.478,
+          "end": 0.603,
+          "char": 4
+        },
+        {
+          "text": "bricks",
+          "start": 0.617,
+          "end": 1.047,
+          "char": 8
+        },
+        {
+          "text": "to",
+          "start": 1.061,
+          "end": 1.172,
+          "char": 15
+        },
+        {
+          "text": "help",
+          "start": 1.186,
+          "end": 1.506,
+          "char": 18
+        },
+        {
+          "text": "build",
+          "start": 1.519,
+          "end": 1.825,
+          "char": 23
+        },
+        {
+          "text": "the",
+          "start": 1.839,
+          "end": 1.936,
+          "char": 29
+        },
+        {
+          "text": "house",
+          "start": 1.95,
+          "end": 2.506,
+          "char": 33
+        }
+      ]
+    },
+    "assets/audio/en/three-little-pigs/activity-04-praise.mp3": {
+      "hash": "cf1954cbec11",
+      "voice": "en-GB-SoniaNeural",
+      "rate": "-10%",
+      "pitch": "+0Hz",
+      "text": "You built a strong brick house!",
+      "duration": 2.57,
+      "words": [
+        {
+          "text": "You",
+          "start": 0.147,
+          "end": 0.342,
+          "char": 0
+        },
+        {
+          "text": "built",
+          "start": 0.356,
+          "end": 0.717,
+          "char": 4
+        },
+        {
+          "text": "a",
+          "start": 0.731,
+          "end": 0.814,
+          "char": 10
+        },
+        {
+          "text": "strong",
+          "start": 0.828,
+          "end": 1.328,
+          "char": 12
+        },
+        {
+          "text": "brick",
+          "start": 1.342,
+          "end": 1.606,
+          "char": 19
+        },
+        {
+          "text": "house",
+          "start": 1.619,
+          "end": 2.161,
+          "char": 25
+        }
+      ]
+    },
+    "assets/audio/en/three-little-pigs/activity-04-hint.mp3": {
+      "hash": "363aaeb23a5d",
+      "voice": "en-GB-SoniaNeural",
+      "rate": "-10%",
+      "pitch": "+0Hz",
+      "text": "Tap the pile of bricks.",
+      "duration": 2.14,
+      "words": [
+        {
+          "text": "Tap",
+          "start": 0.103,
+          "end": 0.436,
+          "char": 0
+        },
+        {
+          "text": "the",
+          "start": 0.45,
+          "end": 0.561,
+          "char": 4
+        },
+        {
+          "text": "pile",
+          "start": 0.575,
+          "end": 0.908,
+          "char": 8
+        },
+        {
+          "text": "of",
+          "start": 0.922,
+          "end": 1.061,
+          "char": 13
+        },
+        {
+          "text": "bricks",
+          "start": 1.075,
+          "end": 1.728,
+          "char": 16
+        }
+      ]
+    },
+    "assets/audio/zh/three-little-pigs/page-04-s1.mp3": {
+      "hash": "ceb21a3acea6",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-12%",
+      "pitch": "+0Hz",
+      "text": "戴蓝帽子的小猪，用砖块盖了一座房子。",
+      "duration": 4.44,
+      "words": [
+        {
+          "text": "戴",
+          "start": 0.107,
+          "end": 0.32,
+          "char": 0
+        },
+        {
+          "text": "蓝帽子",
+          "start": 0.32,
+          "end": 0.902,
+          "char": 1
+        },
+        {
+          "text": "的",
+          "start": 0.902,
+          "end": 1.002,
+          "char": 4
+        },
+        {
+          "text": "小猪",
+          "start": 1.016,
+          "end": 1.627,
+          "char": 5
+        },
+        {
+          "text": "用",
+          "start": 1.911,
+          "end": 2.11,
+          "char": 8
+        },
+        {
+          "text": "砖块",
+          "start": 2.124,
+          "end": 2.55,
+          "char": 9
+        },
+        {
+          "text": "盖",
+          "start": 2.55,
+          "end": 2.763,
+          "char": 11
+        },
+        {
+          "text": "了",
+          "start": 2.763,
+          "end": 2.834,
+          "char": 12
+        },
+        {
+          "text": "一",
+          "start": 2.848,
+          "end": 2.99,
+          "char": 13
+        },
+        {
+          "text": "座",
+          "start": 2.99,
+          "end": 3.175,
+          "char": 14
+        },
+        {
+          "text": "房子",
+          "start": 3.189,
+          "end": 3.786,
+          "char": 15
+        }
+      ]
+    },
+    "assets/audio/zh/three-little-pigs/page-04-s2.mp3": {
+      "hash": "15fb965cab40",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-12%",
+      "pitch": "+0Hz",
+      "text": "一块又一块，慢慢地、仔细地盖。",
+      "duration": 4.06,
+      "words": [
+        {
+          "text": "一块",
+          "start": 0.107,
+          "end": 0.49,
+          "char": 0
+        },
+        {
+          "text": "又",
+          "start": 0.519,
+          "end": 0.718,
+          "char": 2
+        },
+        {
+          "text": "一块",
+          "start": 0.718,
+          "end": 1.186,
+          "char": 3
+        },
+        {
+          "text": "慢慢",
+          "start": 1.499,
+          "end": 1.953,
+          "char": 6
+        },
+        {
+          "text": "地",
+          "start": 1.953,
+          "end": 2.252,
+          "char": 8
+        },
+        {
+          "text": "仔细",
+          "start": 2.507,
+          "end": 2.976,
+          "char": 10
+        },
+        {
+          "text": "地",
+          "start": 2.976,
+          "end": 3.104,
+          "char": 12
+        },
+        {
+          "text": "盖",
+          "start": 3.104,
+          "end": 3.402,
+          "char": 13
+        }
+      ]
+    },
+    "assets/audio/zh/three-little-pigs/page-04-s3.mp3": {
+      "hash": "65031db343e4",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-12%",
+      "pitch": "+12Hz",
+      "text": "“我的砖房子又漂亮又结实！”",
+      "duration": 3.36,
+      "words": [
+        {
+          "text": "我",
+          "start": 0.107,
+          "end": 0.263,
+          "char": 1
+        },
+        {
+          "text": "的",
+          "start": 0.263,
+          "end": 0.377,
+          "char": 2
+        },
+        {
+          "text": "砖房子",
+          "start": 0.391,
+          "end": 1.229,
+          "char": 3
+        },
+        {
+          "text": "又",
+          "start": 1.343,
+          "end": 1.485,
+          "char": 6
+        },
+        {
+          "text": "漂亮",
+          "start": 1.499,
+          "end": 1.882,
+          "char": 7
+        },
+        {
+          "text": "又",
+          "start": 1.911,
+          "end": 2.081,
+          "char": 9
+        },
+        {
+          "text": "结实",
+          "start": 2.095,
+          "end": 2.692,
+          "char": 10
+        }
+      ]
+    },
+    "assets/audio/zh/vocab/bricks.mp3": {
+      "hash": "1b064e6f86f0",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-12%",
+      "pitch": "+0Hz",
+      "text": "砖块",
+      "duration": 1.87,
+      "words": [
+        {
+          "text": "砖块",
+          "start": 0.107,
+          "end": 0.789,
+          "char": 0
+        }
+      ]
+    },
+    "assets/audio/zh/vocab/house.mp3": {
+      "hash": "2573891860ec",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-12%",
+      "pitch": "+0Hz",
+      "text": "房子",
+      "duration": 1.87,
+      "words": [
+        {
+          "text": "房子",
+          "start": 0.107,
+          "end": 0.789,
+          "char": 0
+        }
+      ]
+    },
+    "assets/audio/zh/three-little-pigs/activity-04-prompt.mp3": {
+      "hash": "131b1bab6c38",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-12%",
+      "pitch": "+0Hz",
+      "text": "点一点砖块，帮小猪盖房子！",
+      "duration": 3.48,
+      "words": [
+        {
+          "text": "点",
+          "start": 0.107,
+          "end": 0.32,
+          "char": 0
+        },
+        {
+          "text": "一点",
+          "start": 0.32,
+          "end": 0.647,
+          "char": 1
+        },
+        {
+          "text": "砖块",
+          "start": 0.661,
+          "end": 1.186,
+          "char": 3
+        },
+        {
+          "text": "帮",
+          "start": 1.485,
+          "end": 1.669,
+          "char": 6
+        },
+        {
+          "text": "小猪",
+          "start": 1.684,
+          "end": 2.053,
+          "char": 7
+        },
+        {
+          "text": "盖",
+          "start": 2.081,
+          "end": 2.266,
+          "char": 9
+        },
+        {
+          "text": "房子",
+          "start": 2.266,
+          "end": 2.834,
+          "char": 10
+        }
+      ]
+    },
+    "assets/audio/zh/three-little-pigs/activity-04-praise.mp3": {
+      "hash": "c96b9ff22084",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-12%",
+      "pitch": "+0Hz",
+      "text": "你盖了一座结实的砖房子！",
+      "duration": 2.98,
+      "words": [
+        {
+          "text": "你",
+          "start": 0.107,
+          "end": 0.263,
+          "char": 0
+        },
+        {
+          "text": "盖",
+          "start": 0.263,
+          "end": 0.505,
+          "char": 1
+        },
+        {
+          "text": "了",
+          "start": 0.505,
+          "end": 0.576,
+          "char": 2
+        },
+        {
+          "text": "一",
+          "start": 0.59,
+          "end": 0.746,
+          "char": 3
+        },
+        {
+          "text": "座",
+          "start": 0.746,
+          "end": 0.945,
+          "char": 4
+        },
+        {
+          "text": "结实",
+          "start": 0.973,
+          "end": 1.385,
+          "char": 5
+        },
+        {
+          "text": "的",
+          "start": 1.385,
+          "end": 1.499,
+          "char": 7
+        },
+        {
+          "text": "砖房子",
+          "start": 1.513,
+          "end": 2.309,
+          "char": 8
+        }
+      ]
+    },
+    "assets/audio/zh/three-little-pigs/activity-04-hint.mp3": {
+      "hash": "feb282c15c19",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-12%",
+      "pitch": "+0Hz",
+      "text": "点一点那堆砖块。",
+      "duration": 2.33,
+      "words": [
+        {
+          "text": "点",
+          "start": 0.107,
+          "end": 0.362,
+          "char": 0
+        },
+        {
+          "text": "一点",
+          "start": 0.362,
+          "end": 0.718,
+          "char": 1
+        },
+        {
+          "text": "那",
+          "start": 0.746,
+          "end": 0.888,
+          "char": 3
+        },
+        {
+          "text": "堆",
+          "start": 0.888,
+          "end": 1.059,
+          "char": 4
+        },
+        {
+          "text": "砖块",
+          "start": 1.073,
+          "end": 1.669,
+          "char": 5
+        }
+      ]
+    }
+  }
+}

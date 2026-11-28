@@ -52,9 +52,9 @@ _Generated from the story JSON by `tools/export_audio_script.py` – do not edit
 ### Page 4
 | File | Speaker | English | 中文 | Cue words (mark these) | Status en / zh |
 |---|---|---|---|---|---|
-| `page-04-s1.mp3` | Narrator | The pig in the blue cap built a house of bricks. | 戴蓝帽子的小猪，用砖块盖了一座房子。 | built / 盖 | ⬜ missing / ⬜ missing |
-| `page-04-s2.mp3` | Narrator | Brick by brick, slowly and carefully. | 一块又一块，慢慢地、仔细地盖。 | — | ⬜ missing / ⬜ missing |
-| `page-04-s3.mp3` | Pig in the blue cap | “My brick house is nice and strong!” | “我的砖房子又漂亮又结实！” | strong / 结实 | ⬜ missing / ⬜ missing |
+| `page-04-s1.mp3` | Narrator | The pig in the blue cap built a house of bricks. | 戴蓝帽子的小猪，用砖块盖了一座房子。 | built / 盖 | 🟡 draft / 🟡 draft |
+| `page-04-s2.mp3` | Narrator | Brick by brick, slowly and carefully. | 一块又一块，慢慢地、仔细地盖。 | — | 🟡 draft / 🟡 draft |
+| `page-04-s3.mp3` | Pig in the blue cap | “My brick house is nice and strong!” | “我的砖房子又漂亮又结实！” | strong / 结实 | 🟡 draft / 🟡 draft |
 
 ### Page 5
 | File | Speaker | English | 中文 | Cue words (mark these) | Status en / zh |
