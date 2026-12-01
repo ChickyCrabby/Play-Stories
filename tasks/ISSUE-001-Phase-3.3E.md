@@ -1,0 +1,20 @@
+## Project / objective
+Play-Stories — Three Little Bears / Goldilocks. Prepare a targeted implementation plan for Phase 3.3E; preserve existing work and unblock later device QA. Owner authorized this issue only, not implementation.
+
+## Baseline and evidence
+Existing branch feature/phase-3.3-sprite-player at 77aca8f2fac40481d99e62dcc4628cc207d021a1, containing 68ca0c666635e0a00291c87c3c20728da160759d. Production main e51c4f03f94627fae62fab9936cb605a762be7bb was independently verified unchanged during recovery. Review pinned to 77aca8f. ChatGPT independently inspected sprite-player.js, sprite-registry.js, docs/sprite-system.md and three asset JSON files. This is static review, not runtime or visual verification. Reuse existing evidence; report only deltas.
+
+## Required plan
+- QA-01 (P1): SpriteImageCache._load replaces reservation with actual decoded size without enforcing budget again. Propose safe reconciliation, eviction/refusal, cleanup of invalid geometry and tests for oversized/malformed images, concurrent loads and fallback. Distinguish accounted bytes from actual browser transient memory.
+- QA-02 (P2): _showStill uses frameAt(totalMs), returning frame zero for non-looping holdLastFrame=false, contrary to documented final-frame behavior. No current sprite uses that combination. Plan regression tests for both hold settings, loops and completion once.
+- QA-03 (P2): synchronous callbacks in _finish and other lifecycle events may destroy or supersede a player mid-operation. Assess generation/state guards and callback reentrancy, including load/frame/state/complete events; test action switch and destruction without stale callbacks or duplicate completion.
+- QA-04 (P2): canvas memory is reported and DPR capped, but aggregate canvas allocation is not capped. Propose four-character memory/rotation/cleanup tests and justified mitigation only if needed; distinguish decoded cache and canvas memory.
+- Config/docs: 33 IDs match across animations, anchors and manifest (31 sprite, 1 static, 1 alias); 11 null suggestedScale entries versus 12 documented. Reconcile count and review provisional scale/relative character sizes. Preserve all productionApproved=false flags.
+- Visual QA (P1): existing manifest records 27 Goldilocks sitting (squat/chair alignment), 32 Baby Bear repair (repeated frame), 33 Goldilocks repair (chair drift and abrupt transition). Plan scene checks using existing assets only; retain 08 static waving and 31 walking alias. Preserve other recorded defects; do not claim visual pass from metadata.
+- Review remaining Lab code and existing test evidence; identify gaps, prepare isolated browser and physical iPhone/iPad test approach, including dark/light backgrounds, alpha edges, anchors, rotation, reduced motion, rapid switches, lifecycle and memory. No deployment authorization.
+
+## Acceptance criteria for plan
+Map each finding to proposed minimal files/changes, reproducible tests and expected results; distinguish confirmed static findings, hypotheses, developer-reported evidence and independently verified evidence. Include regression checks for existing stories, offline/service-worker isolation, unchanged main/workflows, no audio changes, and explicit approval checkpoints. List blockers and any unresolved visual defects; no blanket production approval. Original ZIP/SHA-256 independent verification, permanent archive, Pages source and third-party deployment safety evidence remain unresolved; reuse valid evidence without retrying denied paths. Do not treat missing evidence as PASS.
+
+## Restrictions / approval
+Planning only. No code edits, commits, branches, PRs, pushes, merges, deployments, asset generation/replacement, installs, tokens, permission expansion, /web-setup, Auto-fix, risk acceptance or gate closure. No other repository access. Audio Freeze remains. Additional cost SGD 0. Preserve original assets and history. Owner must approve implementation plan before any implementation. Return plan for ChatGPT/owner review; no implementation or additional GitHub writes authorized by this issue itself.
