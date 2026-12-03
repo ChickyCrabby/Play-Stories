@@ -567,7 +567,9 @@ export class SpritePlayer {
     this._releasePreload();
     let d;
     try { d = this.registry.resolve(id); } catch (e) { this._emit("preload-error", { id, message: e.message }); return; }
-    const h = this.cache.acquire(d.url, { bytes: estimateBytes(d), optional: true });
+    // same decoded-geometry rule as the primary load (the cache checks it before the budget)
+    const expect = expectedGeometry(d);
+    const h = this.cache.acquire(d.url, { bytes: estimateBytes(d), optional: true, expect });
     if (!h) {
       this._deferredPreload = id;
       this._roomOff = this.cache.onRoom(() => {
@@ -580,8 +582,20 @@ export class SpritePlayer {
       return;
     }
     this._preloadHandle = h; this._preloadId = id;
-    h.promise.then(() => { if (this._preloadHandle === h) this._emit("preload", { id }); },
-      e => { if (this._preloadHandle === h) this._emit("preload-error", { id, message: e.message }); });
+    // A failed preload never reports success and keeps nothing: the cache has already removed the
+    // entry and its reserved bytes; the player releases its handle and forgets the preload.
+    const failed = e => {
+      if (this._preloadHandle !== h) return;
+      this._releasePreload();
+      this._emit("preload-error", { id, message: e.message, code: e.code || null });
+    };
+    h.promise.then(img => {
+      if (this._preloadHandle !== h) return;
+      // the URL may have been loaded earlier by another request: re-check against this description
+      const bad = geometryProblem(img.naturalWidth, img.naturalHeight, expect);
+      if (bad) return failed(new SpriteGeometryError(bad));
+      this._emit("preload", { id });
+    }, failed);
   }
 
   _releasePending() { this._pendingHandle?.release(); this._pendingHandle = null; }
