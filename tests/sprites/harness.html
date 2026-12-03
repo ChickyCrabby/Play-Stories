@@ -1,0 +1,14 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Sprite tests (grown-up / CI only)</title>
+<link rel="stylesheet" href="../../css/sprites/sprite-player.css">
+<style>body{margin:0}.g{display:grid;grid-template-columns:1fr 1fr;width:100vw;height:100vh}.g>div{min-height:0}</style>
+<script type="module">
+// ?player=baseline loads the 77aca8f player served by run_all.mjs (comparison runs only).
+const which = new URLSearchParams(location.search).get("player");
+const src = which === "baseline" ? "/__ref__/77aca8f2fac40481d99e62dcc4628cc207d021a1/js/sprites/sprite-player.js"
+                                 : "../../js/sprites/sprite-player.js";
+window.mod = await import(src);
+window.regmod = await import("../../js/sprites/sprite-registry.js");
+window.ready = true;
+</script>
