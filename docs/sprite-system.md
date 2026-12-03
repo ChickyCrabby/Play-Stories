@@ -1,6 +1,6 @@
 # Sprite system — Three Little Bears (Phase 3.3)
 
-Status: **isolated** (Phase 3.3 + 3.3D corrections). The player and the two lab pages exist, but no story, game or bedtime screen uses them yet. All assets are candidates (`productionApproved: false`).
+Status: **isolated** (Phase 3.3 + 3.3D corrections + 3.3E CP2-RB-1 R1). The player and the two lab pages exist, but no story, game or bedtime screen uses them yet. All assets are candidates (`productionApproved: false`).
 
 ## 1. Files
 
@@ -33,7 +33,7 @@ reg.resolve("goldilocks-running");                   // → plays goldilocks-wal
 - **Paths:** `animations.json` is resolved against the module URL (or a URL you pass); `anchor-config.json` and every PNG are resolved against `animations.json`. Nothing is root-relative, so it works at `http://localhost:8000/` and at `https://<user>.github.io/Play-Stories/`. Pass `{ cacheKey: APP_VERSION }` to add `?v=` when integrating.
 - **Alias:** resolved first (cycle and unknown-target detection), then the file and anchor of the target are used. 31 `goldilocks-running` → 04 `goldilocks-walking`.
 - **Static:** 08 `goldilocks-waving` → `static/goldilocks.png`, static anchor `[192, 366]`, scale 1.0, one frame, no timer.
-- **Scale:** `suggestedScale`, or **1.0** when it is `null` (12 actions), flagged `scaleNeedsReview` (decision D75). The scale is fixed per action, never per frame.
+- **Scale:** `suggestedScale`, or **1.0** when it is `null`, flagged `scaleNeedsReview` (decision D75). The scale is fixed per action, never per frame. Current files (D101): **11** `null` entries — 13, 14, 15, 16, 25, 27, 28, 29, 31, 32, 33, all `scaleNeedsSceneReview: true`. Ten sprite actions play at 1.0; alias 31 uses its target 04's scale (1.0) and keeps the flag; static 08 plays at 1.0 (0.9314 is candidate-only). The earlier count of 12 is not reproduced by the files. All eleven remain unresolved.
 - **Frame order:** row-major 0–7. `sourceFrameOrder` (provenance) is never applied — it is not present in the 3.2F files anyway.
 - **Scene review notes** (`SCENE_REVIEW`): 27 sitting and 33 repair (chair alignment, scale), 32 baby-bear repair, 31 alias, 08 static.
 
@@ -56,20 +56,32 @@ p.on("complete" | "load" | "error" | "fallback" | "failed" | "frame" | "state" |
 | Static | drawn once, no timer, `complete` once |
 | Drawing | canvas cleared before every frame; one scale for x and y (aspect never changes); bottom anchor fixed per action; never mirrored; drawn on whole device pixels |
 | Hidden / offscreen | clock stops (`visibilitychange`, `IntersectionObserver`); on return the first tick counts 0 ms, so nothing is skipped |
-| Reduce Motion | loops show frame 0; one-shots show their final frame and complete once; live switch when the setting changes |
-| Failure | same-character static picture → else bilingual message (`role="status"`), canvas `aria-hidden` |
+| Reduce Motion | loops show frame 0; a one-shot shows its **final** frame (whatever `holdLastFrame` says) and emits completion once if the run remains current (D98, D100); live switch when the setting changes |
+| Failure | same-character static picture → else bilingual message (`role="status"`), canvas `aria-hidden`. `lastError.code`: `geometry` (malformed picture), `budget` (memory), else load/decode error |
 | Memory | see §3.1 |
 | Lifecycle | `stop()` / `pause()` while loading cancel the pending autoplay (the picture appears stopped / paused); `play()` / `resume()` / `replay()` while loading re-arm it. A newer `setAction()` or `destroy()` cancels older loads; a destroyed or superseded player never reports `load`, `complete` or errors again |
+| Listeners (re-entrancy) | Listeners run synchronously and may call `setAction`, `replay`, `stop` or `destroy`. The player tracks the action (`_gen`) and the playback run (`_run`); the newer action wins, with no stale timer, no duplicate completion and no revival after `destroy()` (D99). Checks happen at the continuation points: `setAction()` after `resolve`, `fallback`, the first `frame` and `load`; `play()` after the static `frame` and after `state`; `resume()` after `state`; `replay()` and `stop()` after their frame-0 `frame`; `seekFrame()` after its internal `pause()`; each clock tick after `frame`; `_finish()` after `state` and after `complete` (before `onComplete`); the Reduce Motion still after `frame`. A run is marked complete before listeners run; if a final `state` listener starts a newer run, the old run's `complete` is not delivered (D100, pending owner review) |
+| Event delivery | Type listeners run first, then wildcard (`"*"`) listeners, then `opts.onEvent`. The type list and the wildcard list are copied separately, each when its turn starts. Destroying the player during any non-`destroy` event stops the remaining delivery. Event details describe the moment of emission; read `p.state` / `p.info()` for the current state |
 
 ### 3.1 Memory (Phase 3.3D)
-- **Decoded images** live in one shared `SpriteImageCache` with an **enforced** budget (default 20.25 MiB = 4 sheets + 4 statics). A load reserves its estimated size when it starts (sheet 4.5 MiB, static 0.56 MiB); the real size replaces it after decoding.
+- **Decoded images** live in one shared `SpriteImageCache` with an **enforced** budget (default 20.25 MiB = 4 sheets + 4 statics). Memory is reserved at admission: a new load reserves its estimated size (sheet 4.5 MiB, static 0.56 MiB) and is refused if in-use + estimate would exceed the budget.
+- **After decoding (D93):** (1) geometry first — a sheet must be exactly columns × frameWidth by rows × frameHeight, a static at most **1536 px per side** (D94); otherwise `SpriteGeometryError` (code `geometry`, counter `geometry`); (2) only a valid picture is reconciled with its real size, evicting unused pictures if needed; if it still does not fit, `SpriteBudgetError` (code `budget`, counter `refusedAfterDecode`); (3) the real bytes and the ready state are committed; (4) the load resolves. A failed load removes its entry and releases its reserved bytes before room waiters are notified (microtask). A successful reconciliation that shrinks the reservation also wakes room waiters.
+- **Preloads** use the same geometry check (D95). A rejected preload reports `preload-error` with its code — never `preload` — and releases its handle. If the cache load failed, the entry and its reserved bytes are already gone; if the picture was already cached by another request and only fails this preload's check, only this preload's handle is released and the other request's valid entry stays.
 - **Never evicted while in use.** Unused images are evicted oldest-first only when room is needed.
 - **Required load that cannot fit** (in-use + loading + new > budget) is refused with code `budget` → the same-character static picture → otherwise the error message.
 - **Optional preload that cannot fit** is skipped (`preload-skipped`) and retried automatically when another player releases an image.
 - Each player holds at most **one current image + one preload**. On `setAction()` the old image is released first; the canvas keeps its last pixels until the new picture is drawn.
-- **Canvas backing stores** are reported separately (`spriteMemoryReport()`, `player.canvasBytes()`) and capped by `maxPixelRatio` (default 2 — the sheets have 384 px per cell, so a 3× canvas adds memory but no detail).
+- **Accounting (D96):** `cache.stats()` gives `refs` / `inUse` (live references), `retained` / `retainedBytes` (unused pictures kept for reuse — legitimate retention, not a leak), `bytes` (accounted decoded bytes), and counters `refused` (at admission), `refusedAfterDecode`, `geometry`, `failed`; `cache.audit()` checks consistency. These are page-level accounting figures; the browser's real memory use cannot be measured from page code.
+- **Canvas backing stores** are reported separately (`spriteMemoryReport()`, `player.canvasBytes()`) and capped by `maxPixelRatio` (default 2 — the sheets have 384 px per cell, so a 3× canvas adds memory but no detail). They are measured only; there is no canvas budget (D97).
 - **Scene cleanup:** `const scene = new SpriteScene({ registry }); scene.add(host, opts); … scene.destroy();` destroys every player of the scene and then releases all unused cached images (`cache.clearUnused()`). Destroying one player only releases that player's references; others keep playing.
 - With the default budget, four characters can each play a sheet (18 MiB); preloads are then skipped until memory frees. A screen that needs more must create its own cache with an explicit budget.
+
+### 3.2 Verification status (Phase 3.3E R1)
+Evidence for the R1 code (`js/sprites/sprite-player.js` at `da48900`): **developer-run** 74/74 targeted checks PASS in headless Chromium 158 (Playwright), run 2026-12-03 12:19 UTC on a tree identical to `da48900` — cache geometry / budget / eviction / ordering 12, player fallback 4, preload 5, end states and Reduce Motion 14, lifecycle 2, listener re-entrancy 36 (8 events × 4 actions + `seekFrame` × 4), all 33 real actions 1. The temporary harness is not in the repository (results file SHA-256 `e30b92b41ef504b5ed3296dcf6d2705fa0ca88e3f3c5718ea7528aa253575d03`); a persistent suite is R3 and needs separate approval. **Independently verified:** three focused preload checks with mocked image decoding (independent review, 2026-12-03); not a browser or device run.
+
+Four walking characters, Chromium device emulation, canvas memory (measured, D97): iPhone SE 2.77 MiB · iPhone 13 3.95 MiB (DPR 3 capped to 2) · iPad Mini 12.0 MiB · iPad Pro 11 15.19 MiB · iPad Pro 12.9 21.34 MiB; unchanged over 10 rotations; 0 after `scene.destroy()`. Decoded images 18.0 MiB on every profile; references 4 → 3 → 0 when one player and then the scene are destroyed.
+
+**Open (not PASS):** WebKit / Safari, physical iPhone / iPad, actual device memory, screen lock, real sound output, the 11 unresolved scales, and recovery / independent integrity of the original CP2 artefacts (BLOCKED).
 
 Placement: `anchorAt` (default `[0.5, 0.94]` of the box) is where the character's anchor lands; `cellSize` (CSS px of one 384 cell at scale 1.0) or `cellFraction` (default 0.9 × the smaller side).
 
@@ -96,4 +108,4 @@ Note: `http://` from another device is not a secure context; the lab and player 
 3. **Story data:** a Three Little Bears story JSON with per-page `sprites: [{ id, action, at, next }]`; validate those action IDs in `tools/validate.py` using the registry rules.
 4. **Reader / Cinema / Bedtime:** mount one player per character layer; call `preload()` for the next page's actions only; `destroy()` on unmount / route change; Bedtime uses Reduce-Motion-style stills or slow loops only.
 5. **Repair game:** assembly by taps; play the repair one-shot once on completion, then hold the final pose; no automatic progression.
-6. **Before release:** scene review of 27 / 32 / 33, real scales for the 12 `null` actions, owner approval of every candidate, physical iPhone/iPad results.
+6. **Before release:** scene review of 27 / 32 / 33, real scales for the 11 `null` actions (D101), owner approval of every candidate, physical iPhone/iPad results.

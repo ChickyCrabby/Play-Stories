@@ -13,6 +13,12 @@ No app version change; the app, Three Little Pigs, `sw.js` and `data/offline.jso
   - Lifecycle: `stop()` / `pause()` during loading cancel the pending autoplay; switching action releases the old image first; a player destroyed while its picture fails no longer starts loading the fallback.
   - New grown-up page `tools/sprite-scene-lab.html` (four characters at once; not linked from the app).
   - Decisions D81–D85.
+- **Phase 3.3E CP2-RB-1 R1** (branch `feature/phase-3.3e-qa-fixes-r2`; only `js/sprites/sprite-player.js` changed; app, assets, Labs, `sw.js`, offline list and audio unchanged):
+  - Image cache: memory is reserved when a load is admitted (estimated size, within the 20.25 MiB budget). After decoding, the picture's size is checked first (static at most 1536 px per side); only a valid picture is then reconciled with its real size against the budget. A failed load removes its cache entry and releases its reserved memory before anyone is told; a reconciliation that shrinks the reservation wakes requests waiting for room. Preloads use the same check and never report success for a rejected picture; if an already-cached picture fails a preload's check, only that preload's hold is released and the other request's valid entry stays.
+  - Memory report: live references, retained (reusable) pictures and accounted bytes are reported separately; canvas memory is still reported on its own and is measured only, with no new limit.
+  - Reduce Motion: a one-shot action shows its final frame and reports completion once, if that run is still current (decision D100, pending owner review).
+  - Listeners that switch, replay, stop or destroy a character mid-event (including during frame stepping) no longer cause stale playback, a second completion or a revived player.
+  - Docs: `docs/sprite-system.md` §2, §3, §3.1, §3.2; decisions D93–D101; scale count corrected to 11. Checks: 74/74 Chromium checks are developer-run; three focused preload checks with mocked image decoding were independently verified; Safari and physical devices still open.
 
 ## v0.9.2 — 2026-11-28 — Offline download only when a parent chooses it
 - **No automatic download** of pictures and voices (≈7.2 MB). Only the app itself (≈0.3 MB) is kept automatically, so it still opens without internet.
